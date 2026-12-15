@@ -25,7 +25,7 @@ Codes for generating the figures presented in the manuscript are available in th
 
 For more information about the GTOP resource as well as analyses performed using this resource, please see our paper:
 
-**A long-read multi-omics atlas broadens discovery of regulatory variation across 33 human tissues** (*submitted)
+**A long-read multi-omics atlas broadens discovery of regulatory variation across human tissues** (*submitted)
 <br>Xudong Zou, Xing Li, Ting Zhang, Gang Xu, Chao Xue, Yinuo Wang, Shuxin Chen, Xin Meng, Dinglin Luo, Guangwen Ai, Hui Chen, Huanjun Wu, Ziruoyu Wang, Renwen Long, Jian Yang, Jiayin Yang, Lei Li</br>
  
 
