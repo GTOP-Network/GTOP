@@ -1,3 +1,0 @@
-x_label	count	plot_status
-False	544599	passed
-True	37964	filtered
