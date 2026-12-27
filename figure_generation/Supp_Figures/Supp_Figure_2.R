@@ -13,7 +13,7 @@ library(ggpubr)
 library(magrittr)
 library(ggExtra)
 
-setwd("/path/to/GTOP_code/supp/supp_fig2/input")
+setwd("/path/to/GTOP_code/supp/supp_fig25678/input")
 
 
 # Supp.Fig.2a-c:  LRS WGS QC Statistics ------------------------------------------------------------------

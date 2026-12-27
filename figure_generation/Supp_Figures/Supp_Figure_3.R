@@ -106,7 +106,7 @@ ggplot(qc_data, aes(x = `Median_3'_bias`)) +
   )
 
 
-# Supp.Figure.3j Mapped reads-------------------------------------------
+# Supp.Figure.3j total reads-------------------------------------------
 
 
 library(ggplot2)
@@ -131,7 +131,8 @@ names(tissue_colors) <- unique(plot_data$Tissue)
 
 
 # violin -----------------------------------------------------------------
-
+median(plot_data[plot_data$Dataset=="gtop",]$total_reads)
+median(plot_data[plot_data$Dataset=="gtex",]$total_reads)
 p <- ggplot(plot_data, aes(x = Tissue, y = total_reads, fill = Tissue, alpha = Dataset)) +
   geom_violin(trim = FALSE, scale = "width", 
               color = "black", linewidth = 0.3, adjust = 1.2,
@@ -140,7 +141,7 @@ p <- ggplot(plot_data, aes(x = Tissue, y = total_reads, fill = Tissue, alpha = D
                color = "black", linewidth = 0.2,
                position = position_dodge(width = 0.8)) +
   geom_hline(yintercept = 82, color = "blue", linetype = "dashed", linewidth = 0.8, alpha = 0.6) +
-  geom_hline(yintercept = 193.347085, color = "blue", linetype = "dashed", linewidth = 0.8, alpha = 0.7) +
+  geom_hline(yintercept = 193.3471, color = "blue", linetype = "dashed", linewidth = 0.8, alpha = 0.7) +
   
   scale_fill_manual(values = tissue_colors) +
   scale_alpha_manual(values = c("gtex" = 0.4, "gtop" = 1)) +  

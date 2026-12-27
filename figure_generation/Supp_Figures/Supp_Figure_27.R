@@ -1,5 +1,5 @@
 #==============================================#
-# LRS specific QTL tagged by nearby samll variant #
+# MAJIQTL repliaction #
 # Supp-Figure-27#
 #==============================================#
 library(data.table)
@@ -15,57 +15,55 @@ library(scales)
 library(ggrastr)
 library(ggupset)
 
-setwd("/path/to/GTOP_code/supp/supp_fig27/input/")
+setwd("/path/to/GTOP_code/supp/supp_fig27. R3.2.MAJIQTL-replication")
 
-# Supp.Fig.27a: SV eQTL --------------------------------------------------------
-
-dat <- fread("Supp_Fig27a.sv_eqtl.txt") %>% mutate(R2=ifelse(is.na(R2),0,R2))%>%
-  mutate(combo_group = case_when( Class == "Overlap"  ~ "Overlap (all)",Class == "Specific" & R2 >= 0.8 ~ "Specific_HighLD",
-                                  Class == "Specific" & R2 < 0.8  ~ "Specific_LowLD", TRUE    ~ NA_character_ )) %>%
-  distinct(tissue, phenotype_id, variant_id, combo_group) %>%
-  group_by(tissue, combo_group) %>%
-  summarise(n_pairs = n(), .groups = "drop") %>%
-  group_by(tissue) %>%
-  mutate(total_pairs_tissue = sum(n_pairs),proportion = n_pairs / total_pairs_tissue) %>%
-  ungroup()
-
-ggplot(dat %>% mutate(tissue = factor(tissue, levels = dat %>%
-                                                  group_by(tissue) %>%
-                                                  summarise(total_variants = sum(n_pairs), .groups = "drop") %>%
-                                                  arrange(desc(total_variants)) %>%
-                                                  pull(tissue)),
-                                combo_group  = factor(combo_group, levels = c( "Specific_LowLD","Specific_HighLD","Overlap (all)"))), 
-       aes(x = tissue, y = n_pairs, fill = combo_group)) +
-  geom_bar(stat = "identity", position = "stack") +
-  labs(x = "",y = "Number of eQTLs",fill = "Class" ) +
-  theme_classic(base_size = 14) +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1),legend.position = "right")+
-  scale_fill_manual(values = c("Specific_HighLD"="#cf928f","Specific_LowLD"="#933628","Overlap (all)"= "#8b9dc5"))
-
-# Supp.Fig.27b: TR eQTL --------------------------------------------------------
-
-dat <- fread("Supp_Fig27b.tr_eqtl.txt") %>% mutate(R2=ifelse(is.na(R2),0,R2))%>%
-  mutate(combo_group = case_when( Class == "Overlap"  ~ "Overlap (all)",Class == "Specific" & R2 >= 0.8 ~ "Specific_HighLD",
-                                  Class == "Specific" & R2 < 0.8  ~ "Specific_LowLD", TRUE    ~ NA_character_ )) %>%
-  distinct(tissue, phenotype_id, variant_id, combo_group) %>%
-  group_by(tissue, combo_group) %>%
-  summarise(n_pairs = n(), .groups = "drop") %>%
-  group_by(tissue) %>%
-  mutate(total_pairs_tissue = sum(n_pairs),proportion = n_pairs / total_pairs_tissue) %>%
-  ungroup()
-
-
-ggplot(dat %>% mutate(tissue = factor(tissue, levels = dat %>%
-                                                             group_by(tissue) %>%
-                                                             summarise(total_variants = sum(n_pairs), .groups = "drop") %>%
-                                                             arrange(desc(total_variants)) %>%
-                                                             pull(tissue)),
-                                           combo_group  = factor(combo_group, levels = c( "Specific_LowLD","Specific_HighLD","Overlap (all)"))), 
-                  aes(x = tissue, y = n_pairs, fill = combo_group)) +
-  geom_bar(stat = "identity", position = "stack") +
-  labs(x = "",y = "Number of eQTLs",fill = "Class" ) +
-  theme_classic(base_size = 14) +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1),legend.position = "right")+
-  scale_fill_manual(values = c("Specific_HighLD"="#cf928f","Specific_LowLD"="#933628","Overlap (all)"= "#8b9dc5"))
-
+# Supp.Fig.27a: sGene overlapping --------------------------------------------------------
+df <- fread("./input/Supp_Fig27a.txt")
+df$category <- factor(
+  df$category,
+  levels = c( "Tensor-QTL Unique", "majiQTL Unique","Overlap")
+)
+ggplot(df, aes(x = tissue, y = proportion, fill = category)) +
+    geom_bar(stat = "identity", width = 0.75) +
+    geom_hline(yintercept = 0, linewidth = 0.4) +
+    scale_y_continuous(labels = function(x) abs(x),name = "Proportion (%)") +
+    scale_fill_manual(
+      values = c("Overlap" = "#C48A6B","Tensor-QTL Unique" = "#7A8B8B","majiQTL Unique" = "#8B9A6E")) +
+    facet_wrap(.~ gtype, ncol = 1, labeller = as_labeller(c(
+    "SNP" = "Small variant",
+    "TR"  = "TR",
+    "SV"  = "SV"
+  )))+
+    labs(x = "Tissue",fill = "Category") +
+    theme_pubr() +
+    theme(
+      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+      legend.position = "bottom",
+      plot.title = element_text(hjust = 0.5, size = 14)
+    )
+# Supp.Fig.27b: lead sQTL overlapping --------------------------------------------------------
+df <- fread("./input/Supp_Fig27b.txt")
+unique(df$category)
+df$category <- factor(
+  df$category,
+  levels = c( "TensorQTL Unique", "MAJIQTL Unique","Overlap")
+)
+ggplot(df, aes(x = tissue, y = direction*proportion, fill = category)) +
+    geom_bar(stat = "identity", width = 0.75) +
+    geom_hline(yintercept = 0, linewidth = 0.4) +
+    scale_y_continuous(labels = function(x) abs(x),name = "Proportion (%)") +
+    scale_fill_manual(
+      values = c("Overlap" = "#C48A6B","TensorQTL Unique" = "#7A8B8B","MAJIQTL Unique" = "#8B9A6E")) +
+    facet_wrap(.~ genotype, ncol = 1, labeller = as_labeller(c(
+    "SNP" = "Small variant",
+    "TR"  = "TR",
+    "SV"  = "SV"
+  )))+
+    labs(x = "Tissue",fill = "Category") +
+    theme_pubr() +
+    theme(
+      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),
+      legend.position = "bottom",
+      plot.title = element_text(hjust = 0.5, size = 14)
+    )
 

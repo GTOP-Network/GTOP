@@ -1,75 +1,196 @@
-#====================================#
-# join finemapping res of sQTL #
-# # Supp-Figure-36 # #
-#===================================#
+#===============================================#
+# Assessment of eQTL sharing between GTOP and GTEx #
+# Supp-Figure-36#
+#===============================================#
 
+library(tidyverse)
 library(data.table)
-library(dplyr)
-library(magrittr)
-library(ggplot2)
-library(ggpubr)
+library(patchwork)
+library(ggrastr)
 
-setwd("/path/to/GTOP_code/supp/supp_fig36")
-df_plotall <- fread("./input/Figure S36.txt")
-
-# supp.Figure.36a join finemapping res of juQTL ---------------------------
-
-
-df_plot <- df_plotall %>% dplyr::filter(qtltype=="juQTL")
-order <- c(
-  "Adrenal_Gland","Adipose",  "Pancreas_Tail", "Pancreas_Head","Pancreas_Body",
-  "Liver", "Gallbladder",  "Whole_Blood", "Spleen", "Muscle", "Skin"
+setwd(
+    "/path/to/GTOP_code/supp/supp_fig36.Portability_correction"
 )
-df_plot$Var1<-factor(df_plot$Var1,levels = order )
-p1 <- ggplot(df_plot,aes(x=Var1,y=Freq,fill=Var2)) + geom_bar(stat = "identity",position = "stack", fill="#8090b4") +
-  theme_pubr() +
-  theme(axis.text.x = element_text(angle = 90,hjust = 1,vjust = .5)) + 
-  xlab("Tissues") + ylab("# of credible sets");p1
-
-library(reshape2)
-df_plot.w <- dcast(df_plot,Var1 ~ Var2, value.var = "Freq")
-names(df_plot.w) <- c("Tissue","SNV","SV_TR","SV_TR_lead")
-df_plot.w$total <- apply(df_plot.w[,-1],1,sum)
-
-df_plot.w %<>% mutate(PC_snv = SNV/total, PC_sv_tr=SV_TR/total, PC_sv_trLead=SV_TR_lead/total) %>% select(Tissue,PC_snv,PC_sv_tr,PC_sv_trLead)
-
-df_plot.wl <- melt(df_plot.w,id.vars = "Tissue")
-df_plot.wl$Tissue <- as.character(df_plot.wl$Tissue)
-df_plot.wl$Tissue <- factor(df_plot.wl$Tissue, levels = order)
-p2 <- ggplot(df_plot.wl,aes(x=Tissue,y=value,fill=variable)) + geom_bar(stat = "identity",position = "stack") + theme_pubr() + 
-  scale_fill_manual(breaks = c("PC_snv","PC_sv_tr","PC_sv_trLead"),values = c("#bdbdbd","#fc9272","#de2d26")) + 
-  theme(axis.text.x = element_text(angle = 90,hjust = 1,vjust = .5)) + 
-  xlab("Tissues") + ylab("# of credible sets");p2
 
 
-
-# supp.Figure.36b join finemapping res of tuQTL ---------------------------
-
-
-df_plot <- df_plotall %>% dplyr::filter(qtltype=="tuQTL")
-order <- c(
-  "Adrenal_Gland","Adipose","Liver","Gallbladder","Pancreas_Tail","Pancreas_Body",
-  "Pancreas_Head","Whole_Blood", "Spleen", "Muscle", "Skin"
+## Panel A
+color_df <- fread(
+    "input/GMTiP_tissue_code_and_colors.csv"
 )
-df_plot$Var1<-factor(df_plot$Var1,levels = order )
-p3 <- ggplot(df_plot,aes(x=Var1,y=Freq)) + geom_bar(stat = "identity",position = "stack", fill="#8090b4") + 
-  theme_pubr() + 
-  theme(axis.text.x = element_text(angle = 90,hjust = 1,vjust = .5)) + 
-  xlab("Tissues") + ylab("# of credible sets");p3
+color_vec <- paste0("#", color_df$Tissue_Color_Code)
+names(color_vec) <- color_df$Tissue
 
-library(reshape2)
-df_plot.w <- dcast(df_plot,Var1 ~ Var2, value.var = "Freq")
-names(df_plot.w) <- c("Tissue","SNV","SV_TR","SV_TR_lead")
-df_plot.w$total <- apply(df_plot.w[,-1],1,sum)
+count_df <- fread("input/Fig36a_data.txt")
 
-df_plot.w %<>% mutate(PC_snv = SNV/total, PC_sv_tr=SV_TR/total, PC_sv_trLead=SV_TR_lead/total) %>% select(Tissue,PC_snv,PC_sv_tr,PC_sv_trLead)
-df_plot.wl <- melt(df_plot.w,id.vars = "Tissue")
-df_plot.wl$Tissue <- as.character(df_plot.wl$Tissue)
-df_plot.wl$Tissue <- factor(df_plot.wl$Tissue, levels = order)
-p4 <- ggplot(df_plot.wl,aes(x=Tissue,y=value,fill=variable)) + geom_bar(stat = "identity",position = "stack") + theme_pubr() + 
-  scale_fill_manual(breaks = c("PC_snv","PC_sv_tr","PC_sv_trLead"),values = c("#bdbdbd","#fc9272","#de2d26")) + 
-  theme(axis.text.x = element_text(angle = 90,hjust = 1,vjust = .5)) + 
-  xlab("Tissues") + ylab("# of credible sets");p4
+ggplot(
+    count_df,
+    aes(type, value, fill = type)
+) +
+    geom_boxplot() +
+    geom_point(
+        aes(group = tissue, color = tissue),
+        position = position_dodge(width = 0.4)
+    ) +
+    scale_color_manual(values = color_vec) +
+    geom_line(
+        aes(group = tissue, color = tissue),
+        position = position_dodge(width = 0.4),
+        alpha = 0.5
+    ) +
+    labs(x = "", y = "Proportion of portable eQTLs") +
+    ggpubr::stat_compare_means(
+        comparisons = list(c("raw", "sample_size+MAF")),
+        method = "t.test",
+        paired = T
+    ) +
+    scale_fill_manual(values = c("#6874b4", "#e9bd76"))
 
 
+## Panel B
+calc_accuracy <- function(pred_sig, observed_sig) {
+    mean(pred_sig == observed_sig)
+}
 
+plot_portability <- function(
+    df,
+    xvar,
+    yvar,
+    class_var,
+    tissue,
+    xlab,
+    ylab,
+    accuracy,
+    xlim = c(0, 100),
+    ylim = c(0, 100)
+) {
+    ggplot(
+        df,
+        aes(x = .data[[xvar]], y = .data[[yvar]])
+    ) +
+        rasterise(
+            geom_point(
+                aes(color = .data[[class_var]]),
+                size = 1,
+                alpha = 0.7
+            ),
+            dpi = 600
+        ) +
+        scale_color_manual(
+            values = c(
+                "Both Significant" = "#3b52a7",
+                "Predicted Only" = "#bd5a45",
+                "Observed Only" = "#e7c798",
+                "Neither Significant" = "#18c4c2"
+            )
+        ) +
+        coord_cartesian(
+            xlim = xlim,
+            ylim = ylim,
+            expand = FALSE
+        ) +
+        scale_x_continuous(
+            breaks = seq(xlim[1], xlim[2], length.out = 5)
+        ) +
+        scale_y_continuous(
+            breaks = seq(ylim[1], ylim[2], length.out = 5)
+        ) +
+        theme_classic() +
+        theme(
+            axis.text = element_text(color = "black"),
+            axis.ticks = element_line(color = "black"),
+            legend.position = "none",
+            plot.title = element_text(face = "bold")
+        ) +
+        labs(
+            title = tissue,
+            x = xlab,
+            y = ylab
+        ) +
+        annotate(
+            "text",
+            x = xlim[1] + diff(xlim) * 0.98,
+            y = ylim[1] + diff(ylim) * 0.05,
+            label = sprintf(
+                "Accuracy: %.1f%%",
+                accuracy * 100
+            ),
+            hjust = 1,
+            size = 3.5
+        )
+}
+
+portable_info_list <- readRDS("input/Fig36b_data.rds")
+
+df <- portable_info_list[["Adrenal_Gland"]]$data
+
+# Unadjusted prediction
+p1 <- plot_portability(
+    df = df,
+    xvar = "minus_log10p_gtex",
+    yvar = "minus_log10p_raw",
+    class_var = "raw_type",
+    tissue = "Unadjusted",
+    xlab = expression(GTEx ~ -log[10](P)),
+    ylab = expression(GTOP ~ -log[10](P)),
+    accuracy = calc_accuracy(
+        df$raw_pred_sig,
+        df$replication_sig
+    )
+)
+
+# Sample size and MAF-adjusted prediction
+p2 <- plot_portability(
+    df = df,
+    xvar = "minus_log10p_gtex",
+    yvar = "minus_log10p_pred3",
+    class_var = "n_maf_type",
+    tissue = "Sample size + MAF",
+    xlab = expression(GTEx ~ -log[10](P)),
+    ylab = expression(GTOP ~ -log[10](P)),
+    accuracy = calc_accuracy(
+        df$n_maf_sig,
+        df$replication_sig
+    )
+)
+
+# Combine plots
+(p1 | p2)
+
+
+### Panel C
+library(ggrepel)
+
+df <- data.frame(
+    ID = c("FDR", "ratio_wc", "ratio_mash", "ratio_ua", "coloc", "FDR gene"),
+    Original = c(0.723, 0.703, 0.770, 0.398, 0.586, 0.790) * 100,
+    Adjusted = c(0.714, 0.697, 0.765, 0.394, 0.582, 0.786) * 100
+)
+
+ggplot(df, aes(x = Original, y = Adjusted)) +
+    geom_abline(
+        slope = 1,
+        intercept = 0,
+        linetype = "dashed",
+        colour = "grey60"
+    ) +
+    geom_point(size = 3, colour = "#262c33") +
+    geom_text_repel(
+        aes(label = ID),
+        size = 3.5,
+        box.padding = 0.5,
+        point.padding = 0.3,
+        min.segment.length = 0,
+        segment.colour = "grey60",
+        segment.size = 0.3,
+        max.overlaps = Inf,
+        seed = 123
+    ) +
+    coord_equal(
+        xlim = c(35, 85),
+        ylim = c(35, 85)
+    ) +
+    labs(
+        x = "Original QTL sharing (%)",
+        y = "Adjusted QTL sharing (%)"
+    ) +
+    theme_classic(base_size = 12)

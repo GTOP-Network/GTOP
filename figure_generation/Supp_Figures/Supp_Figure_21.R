@@ -1,76 +1,97 @@
-#==============================================#
-#  isolaser resault #
-# Supp-Figure-21#
-#==============================================#
-library(data.table)
-library(dplyr)
-library(magrittr)
-library(tidyverse)
-library(magrittr)
-library(dplyr)
+#===============================================#
+# ASE longcallR #
+# Supp-Figure-21                         #
+#===============================================#
+library(ggplot2)
 library(ggpubr)
-library(patchwork)
-setwd("/path/to/GTOP_code/supp/supp_fig21")
+library(ComplexUpset)
+library(tidyverse)
+library(data.table)
+
+setwd("/path/to/GTOP_code/supp/supp_fig21.ASE-longcallR/input")
 
 
-# Supp.Fig.21a  Number of unique cis-directed events and the numbe --------
-
-df_count_by_sample <- fread("./input/Figure S21a.txt")
-df_count_long <- melt(df_count_by_sample,id.vars = c("sample","donorID","Tissue","Tissue_Color_Code"))
-df_count_long$sample <- factor(df_count_long$sample,levels = df_count_by_sample$sample)
-
-p1 <- ggplot(df_count_long,aes(x=sample,y=value,fill=variable)) + 
-  geom_bar(stat = "identity",width=.8,position = position_dodge()) + 
-  geom_hline(yintercept = c(median(df_count_by_sample$eventCount),median(df_count_by_sample$geneCount)),linetype="dashed") +
-  xlab("Number of events/genes")+
-  theme_pubr() + 
-  scale_fill_manual(
-    values = c(eventCount = "#b9aece", geneCount = "#1d76b3")) +
-  theme(
-    axis.title.x = element_blank(),
-    axis.text.x  = element_blank(),
-    axis.ticks.x = element_blank()
-  ) + ylab("Count");p1
-
-df_count_by_sample$sample <- factor(df_count_by_sample$sample,levels = df_count_by_sample$sample)
-p2 <- ggplot(df_count_by_sample,aes(x=sample,y=1,fill=Tissue)) + geom_tile() +
-  theme_void() + scale_fill_manual(breaks = df_count_long$Tissue,values = paste0("#",df_count_long$Tissue_Color_Code)) + 
-  theme(legend.position = "none");p2
-library(patchwork)
-
-p1 / p2  + plot_layout(heights = c(5, 0.5))
+# Supp.Fig.21a --the overlap of genes with significant ASE or ASTS events----------------------------
+library(ggVennDiagram)
+df_list<-readRDS("supp21a.RDS")
+p4 <- ggVennDiagram(df_list,force_upset = T,order.set.by = "name");p4
 
 
-###Fig. S21b  Number of variants, exonic parts, and genes detected by mergingsamples of the same tissue type using isoLASER-joint
+# Supp.Fig.21b --comparison of allelic fold change for overlapped ASE events--------------------------
+
+m12.nna<-readRDS("supp21b.RDS")
+p5 <- ggplot(m12.nna,aes(x=logafc,y=logFC_trans,color=Significant)) + geom_point(size=2.5) + theme_classic() + 
+  xlab("Loras aFC") + ylab("LongcallR aFC") + geom_hline(yintercept = 0,linetype="dashed") + geom_vline(xintercept = 0,linetype="dashed") + 
+  scale_color_manual(values = c("grey","darkblue"));p5
 
 
-df_count_m <- fread("./input/Figure S21b.txt")
-
-df_count_m$Tissue <- factor(df_count_m$Tissue,levels=unique(df_count_m$Tissue))
-
-p3 <- ggplot(df_count_m,aes(x=Tissue,y=value,fill=variable)) + 
-  geom_bar(stat = "identity",width=.8,position = position_dodge()) + 
-  geom_hline(yintercept = c(median(df_count_m$Count_Variants),median(df_count_m$Count_exon),median(df_count_m$Count_gene)),
-             linetype="dashed")  + theme_pubr() + 
-  scale_fill_manual(
-    values = c(Count_Variants = "#deebf7", Count_exon = "#9ecae1",Count_gene="#3182bd")) +
-  theme(
-    axis.title.x = element_blank(),
-    axis.text.x  = element_blank(),
-    axis.ticks.x = element_blank()
-  ) + ylab("Count");p3
+# Supp.Fig.21c --the proportion of single-donor ASE events--------------------
+df_stat.ase3<-readRDS("supp21c.RDS")
+df_g1 <- df_stat.ase3 %>% filter(count == 1)
 
 
-color <- df_count_m %>% distinct(Tissue, Tissue_Color_Code)
+group_2 <- df_g1 %>% filter(count_total == 1)   
+group_3 <- df_g1 %>% filter(count_total > 1)    
+
+group_2_4 <- group_2 %>% filter(count_sample == 1)  
+group_2_5 <- group_2 %>% filter(count_sample > 1)   
+
+group_3_4 <- group_3 %>% filter(count_sample == 1)
+group_3_5 <- group_3 %>% filter(count_sample > 1)
+
+cat("group_1 -> group_2:", nrow(group_2), "\n")   
+cat("group_1 -> group_3:", nrow(group_3), "\n")   
+cat("group_2 -> group_4:", nrow(group_2_4), "\n") 
+cat("group_2 -> group_5:", nrow(group_2_5), "\n") 
+cat("group_3 -> group_4:", nrow(group_3_4), "\n") 
+cat("group_3 -> group_5:", nrow(group_3_5), "\n") #
+
+# group_1: ASE sig in one donor; group_2: tested in one donor; group_3:tested in >1 donors; group_4: test in one tissue; group_5: test in > 1 tissues 
+links <- data.frame(
+  source=c("group_1","group_1", "group_2", "group_2", "group_3", "group_3"), 
+  target=c("group_2","group_3", "group_4", "group_5", "group_4", "group_5"), 
+  value  = c(
+    nrow(group_2),
+    nrow(group_3),
+    nrow(group_2_4),
+    nrow(group_2_5),
+    nrow(group_3_4),
+    nrow(group_3_5)
+  )
+)
+
+nodes <- data.frame(
+  name=c(as.character(links$source), 
+         as.character(links$target)) %>% unique()
+)
+
+links$IDsource <- match(links$source, nodes$name)-1 
+links$IDtarget <- match(links$target, nodes$name)-1
+
+# Make the Network
+library(networkD3)
+p <- sankeyNetwork(Links = links, Nodes = nodes,
+                   Source = "IDsource", Target = "IDtarget",
+                   Value = "value", NodeID = "name", 
+                   sinksRight=FALSE)
+
+p
 
 
-p4 <- ggplot(color,aes(x=Tissue,y=1,fill=Tissue)) + geom_tile() +
-  theme_void() + 
-  scale_fill_manual(breaks = color$Tissue,
-                    values = setNames(paste0("#",color$Tissue_Color_Code),
-                                      color$Tissue)) + 
-  theme(legend.position = "none");p4
+# Supp.Fig.21d -----Enrichment of genes with ASE or ASTS events-----------------------------------
 
+load("supp21d.RData")
 
-p3 / p4  + plot_layout(heights = c(5, 0.5))
-
+p<-ggplot(df_plot, aes(x = group, y = OR)) +
+  geom_pointrange(
+    aes(ymin = CI_low, ymax = CI_high),
+    size = 0.8
+  ) +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "grey50") +
+  coord_flip() +
+  theme_classic(base_size = 12) +
+  labs(
+    x = NULL,
+    y = "Odds Ratio (95% CI)",
+    title = "Enrichment of ASE / ASTS signals in QTLs"
+  );p

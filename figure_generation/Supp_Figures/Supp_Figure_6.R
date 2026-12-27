@@ -15,9 +15,9 @@ library(scales)
 library(ggrastr)
 library(ggupset)
 
-
-setwd("/path/to/GTOP_code/supp/supp_fig6/input")
 source("geom_boxplot2.R")
+setwd("/path/to/GTOP_code/supp/supp_fig6/input")
+
 
 # Supp.Fig.6a: Small variant number for deepvariant vs clair3  --------------------------------------------------------
 library(VennDiagram)
@@ -42,6 +42,7 @@ dat <- dat[grepl("difficult|Genome",dat$Region),]%>%
                                                        "Genome-wide"))))%>%
   dplyr::filter(!(VarType_new) %in% "INDEL_all")
 
+
 make_plot <- function(dat, cols, name, keep){
   d <- melt(dat, id.vars=c("Category"), measure.vars=keep, variable.name="Class", value.name="Count")
   d$Class <- factor(d$Class, levels=keep)
@@ -55,6 +56,7 @@ make_plot <- function(dat, cols, name, keep){
     labs(x=NULL, y=paste0(name," count")) +
     scale_y_continuous(limits = c(0,16500000))+ 
     theme(axis.text.x=element_blank(), axis.ticks.x=element_blank(), legend.position="top")
+  d$Class <- factor(d$Class, levels=rev(keep))
   p2 <- ggplot(d, aes(Category, Prop, fill=Class)) + geom_col(width=0.8) +
     scale_fill_manual(values=cols) + scale_y_continuous(expand=c(0,0)) +
     theme_classic(base_size=13) +

@@ -1,83 +1,77 @@
 #==============================================#
-#  ASE ASTS#
+# LRS vs SRS phased SNP comparation #
 # Supp-Figure-19#
 #==============================================#
-
-library(dplyr)
 library(data.table)
-library(tidyverse)
-library(ggplot2)
+library(dplyr)
 library(ggpubr)
-library(ggrastr)
+library(ggplot2)
+library(tidyverse)
 
-setwd("/path/to/GTOP_code/supp/supp_fig19/input")
+setwd("/path/to/GTOP_code/supp/supp_fig19")
 
+# Supp.Fig.19a ------------------------------------------------------------
+dat.m <- fread("./input/Figure S19.txt") %>% 
+  mutate(chromosome=factor(chromosome, levels=seq(1:22)))
 
-#Supp.Fig.19a the number of significant ase/asts -------------------------------
+# phased counts
+p1 <- ggplot(dat.m,aes(x=chromosome,y=phased,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p1
 
-df_plot.m <- fread("Figure S19a.txt")
-df_plot.m$Significance<-factor(df_plot.m$Significance,levels = c("yes","no"))
-df_plot.m$group<-factor(df_plot.m$group,levels = c("Event-level:ase","Gene-level:ase","Event-level:asts","Gene-level:asts"))
-ggplot(df_plot.m,aes(x=group,y=Count,fill=Significance)) + geom_bar(stat="identity",width=.8) + theme_pubr() + 
-  scale_fill_manual(breaks = c("no","yes"),values = c("#D3DCE5","#C0B5D7"))
+# blocks
+p2 <- ggplot(dat.m,aes(x=chromosome,y=blocks,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p2
 
+# variant_per_block_avg
+p3 <- ggplot(dat.m,aes(x=chromosome,y=variant_per_block_avg,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p3
 
-# Supp.Fig.19b comparation bewteen SRS ASE and LRS ASE
-df_plot <- fread("Figure S19b.txt")
-ggplot(df_plot)+
-  # geom_point(size=3, aes(x=logafc, y=as.numeric(log2_aFC)), alpha=0.6, color="grey80") +
-  geom_point_rast(size=3, aes(x=logafc, y=as.numeric(log2_aFC)), alpha=0.6, color="#5d86af") +
-  xlab("LRS log2aFC") + ylab("SRS log2aFC") +
-  theme_pubr()
+# bp_per_block_avg
+p4 <- ggplot(dat.m,aes(x=chromosome,y=bp_per_block_avg,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p4
 
-# Supp.Fig.19c concordance of ASE direction between LRS and SRS across thresholds
-
-df_plot <- fread("Figure S19c.txt")
-
-ggplot(df_plot)+
-  geom_point(aes(x=thresh, y=ratio, fill=dir, color=dir))+
-  geom_line(aes(x=thresh, y=ratio, fill=dir, color=dir))+
-  scale_fill_manual(values=c("diff"="grey", "same"="#d8bbb3"))+
-  scale_color_manual(values=c("diff"="grey", "same"="#d8bbb3"))+
-  scale_y_continuous(limits = c(0, 1))+
-  theme_pubr()+
-  xlab("Threshold of ASE")+
-  ylab("Proportion of significanct ASE")
+# heterozygous_variants
+p5 <- ggplot(dat.m,aes(x=chromosome,y=heterozygous_variants,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p5
 
 
-# Supp.Fig.19d the distribution of ASE/ASTS events for donors
-df_plot <- fread("Figure S19d.txt")
-ggplot(df_plot,aes(x=count,y=Freq,color=group)) + 
-  scale_color_manual(
-  values = c(
-    "ASE" = "#bcb3d1",
-    "ASTS" = "#a4c48a"
-  ))+
-    geom_point(size=3) + theme_pubr()
-
-# Supp.Fig.19e log2aFC in ASE events for donor 1 and donor 2
-
-df_plot <- fread("Figure S19e.txt")
-ggplot(df_plot,aes(x=logafc.x,y=logafc.y)) + geom_point(color="steelblue") + 
-  xlab("log aFC in donor-1")+
-  ylab("log aFC in donor-2")+
-  theme_pubr()
+# phased fraction
+p6 <- ggplot(dat.m,aes(x=chromosome,y=phased_fraction,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a")) ;p6
 
 
-# S19 f-g the distribution of ASE/ASTS genes
+cowplot::plot_grid(p1, p6, p2,p3,p4,p5,ncol=1,align = "v")
 
-df_plot <- fread("Figure S19f-g.txt")
 
-p1 <- ggplot(df_plot,aes(x=ase_tissues))+
-  geom_bar(aes(y = after_stat(count / 1000)), stat = "count")+
-  xlab("Number of tissues")+
-  ylab("Number of ASE genes (x10³)")+
-  theme_pubr()
+# Supp.Fig.19b plot phased variants by individuals ------------------------
 
-p2 <- ggplot(df_plot,aes(x=asts_tissues))+
-  geom_bar(aes(y = after_stat(count / 1000)), stat = "count")+
-  xlab("Number of tissues")+
-  ylab("Number of ASTS genes (x10³)")+
-  theme_pubr()
 
-cowplot::plot_grid(p1, p2, ncol = 2)
+df_plot <- dat.m %>% dplyr::select(Indis, chromosome, variants, phased, unphased, group) %>% 
+  dplyr::group_by(Indis, group) %>% 
+  dplyr::summarise(total_var=sum(variants),total_phased=sum(phased),total_unphased=sum(unphased)) %>% ungroup()
+  # rbind(df_plot.l,df_plot.s)
+
+p8 <- ggplot(df_plot,aes(x=group,y=total_phased,color=group)) + geom_boxplot() + geom_jitter(width = .2,aes(color=group)) + theme_pubr() + 
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p8
+
+
+
+df_plot <- dat.m %>% dplyr::select(Indis, chromosome, variants, blocks, group) %>% 
+  dplyr::group_by(Indis, group) %>% 
+  dplyr::summarise(total_block=sum(blocks)) %>% ungroup()
+  # rbind(df_plot.l,df_plot.s)
+p9 <- ggplot(df_plot,aes(x=group,y=total_block,color=group)) + geom_boxplot() + geom_jitter(width = .2,aes(color=group)) + theme_pubr() + 
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a")) + scale_y_log10();p9
+
+
+
+df_plot <- dat.m %>% dplyr::select(Indis, chromosome, variants, heterozygous_variants, group) %>% 
+  dplyr::group_by(Indis, group) %>% 
+  dplyr::summarise(total_het=sum(heterozygous_variants)) %>% ungroup()
+  # rbind(df_plot.l,df_plot.s)
+p10 <- ggplot(df_plot,aes(x=group,y=total_het,color=group)) + geom_boxplot() + geom_jitter(width = .2,aes(color=group)) + theme_pubr() + 
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p10
+
+
+cowplot::plot_grid(p8,p9,p10,ncol=1,align="v")
+

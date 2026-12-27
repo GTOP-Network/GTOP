@@ -1,77 +1,137 @@
-#==============================================#
-# LRS vs SRS phased SNP comparation #
-# Supp-Figure-18#
-#==============================================#
-library(data.table)
+#====================================#
+# Cross-tissue co-expression module#
+# # Supp-Figure-18 # #
+#===================================#
+
+setwd("/path/to/GTOP_code/supp/supp_fig18/input")
+
+
+# supp.Figure.18a  -----number of transcripts in module----------
+
 library(dplyr)
-library(ggpubr)
+library(stringr)
 library(ggplot2)
-library(tidyverse)
 
-setwd("/path/to/GTOP_code/supp/supp_fig18")
+load("suppfig.a.RData")
 
-# Supp.Fig.18a ------------------------------------------------------------
-dat.m <- fread("./input/Figure S18.txt") %>% 
-  mutate(chromosome=factor(chromosome, levels=seq(1:22)))
+tissue_order <- plot_df_long %>%
+  filter(category == "annotated") %>%
+  arrange(desc(count)) %>%
+  pull(Tissue)
 
-# phased counts
-p1 <- ggplot(dat.m,aes(x=chromosome,y=phased,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p1
+plot_df_long$Tissue <- factor(plot_df_long$Tissue, levels = tissue_order)
 
-# blocks
-p2 <- ggplot(dat.m,aes(x=chromosome,y=blocks,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p2
+plot_df_long <- plot_df_long %>%
+  mutate(count_k = count / 1000)
 
-# variant_per_block_avg
-p3 <- ggplot(dat.m,aes(x=chromosome,y=variant_per_block_avg,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p3
+p_gtop <- ggplot(plot_df_long, aes(x = Tissue, y = count_k, fill = category)) +
+  geom_col(width = 0.7, position = position_dodge(width = 0.8)) +
+  scale_fill_manual(values = c("annotated" = "#a1a7bd", "novel" = "#a0523e"),
+                    labels = c("annotated" = "Annotated", "novel" = "Novel")) +
+  labs(x = NULL, y = expression("Number of transcripts in modules (10"^3*")"), fill = NULL) +
+  theme_classic(base_size = 12) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = c(0.85, 0.9),
+    legend.background = element_blank(),
+    axis.line = element_line(colour = "black", linewidth = 0.5)
+  )
 
-# bp_per_block_avg
-p4 <- ggplot(dat.m,aes(x=chromosome,y=bp_per_block_avg,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p4
-
-# heterozygous_variants
-p5 <- ggplot(dat.m,aes(x=chromosome,y=heterozygous_variants,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p5
-
-
-# phased fraction
-p6 <- ggplot(dat.m,aes(x=chromosome,y=phased_fraction,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a")) ;p6
+p_gtop
 
 
-cowplot::plot_grid(p1, p6, p2,p3,p4,p5,ncol=1,align = "v")
+# Supp.Figure.18b  --------number of modules------------------------------------------------
 
+bar_width <- 0.5
+offset <- 0
+load("suppfig.b.RData")
+tissue_order <- plot_long %>%
+  group_by(Tissue) %>%
+  summarise(total = sum(Count)) %>%
+  arrange(desc(total)) %>%
+  pull(Tissue)
 
-# Supp.Fig.18b plot phased variants by individuals ------------------------
+plot_long$Tissue <- factor(plot_long$Tissue, levels = tissue_order)
+plot_long$Fill_group<-factor(plot_long$Fill_group,levels = c("GTOP_Annotated_modules","GTOP_Unannotated_modules"))
+n_module <- ggplot(plot_long, aes(x = Tissue, y = Count, fill = Fill_group)) +
+  geom_col(width = 0.5) +
+  scale_fill_manual(
+    values = c(
+      "GTOP_Unannotated_modules" = "#bfbfbf",
+      "GTOP_Annotated_modules"   = "#7d8bad"
+    ),
+    breaks = c("GTOP_Annotated_modules", "GTOP_Unannotated_modules"),
+    labels = c("Annotated modules", "Unannotated modules")
+  ) +
+  labs(x = NULL, y = "Number of modules", fill = NULL) +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1))
 
+n_module
+# Supp.Figure.18c ---------------------------------------------------------
+load("suppfig.c.RData")
+ggplot(plot_df, aes(x = tissue, y = count, fill = group)) +
+  geom_col(width = 0.8) +
+  scale_fill_manual(
+    values = c(
+      "g1" = "#87a2cb",  
+      "g2"   = "#8cae6a",
+      "g3"   = "#c8c8c8"
+    )
+  ) +
+  labs(
+    x = NULL,
+    y = "Number of genes (10³)",
+    fill = NULL
+  ) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = 1)
+    #axis.line.x = element_blank()
+  )
+# supp.Figure.18d  -------heatmap of novel transcripts in heart---------------------------
 
-df_plot <- dat.m %>% dplyr::select(Indis, chromosome, variants, phased, unphased, group) %>% 
-  dplyr::group_by(Indis, group) %>% 
-  dplyr::summarise(total_var=sum(variants),total_phased=sum(phased),total_unphased=sum(unphased)) %>% ungroup()
-  # rbind(df_plot.l,df_plot.s)
+load("heart_go_use_novel.RData")
+load("merged_expr_novel.RData")
 
-p8 <- ggplot(df_plot,aes(x=group,y=total_phased,color=group)) + geom_boxplot() + geom_jitter(width = .2,aes(color=group)) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p8
+my_colors <- c(colorRampPalette(c("#8089a9", "white"))(50),
+               colorRampPalette(c("white", "#bb4633"))(50))
+my_breaks <- c(seq(-1.5, 0, length.out = 51), seq(0.01, 1.5, length.out = 50))
 
+library(pheatmap)
+p<-pheatmap(merged_expr_norm,
+            color = my_colors,
+            breaks = my_breaks,
+            cluster_rows = T,
+            cluster_cols = T,
+            border_color = NA,
+            show_rownames = T,
+            show_colnames = T
+)
 
+p
 
-df_plot <- dat.m %>% dplyr::select(Indis, chromosome, variants, blocks, group) %>% 
-  dplyr::group_by(Indis, group) %>% 
-  dplyr::summarise(total_block=sum(blocks)) %>% ungroup()
-  # rbind(df_plot.l,df_plot.s)
-p9 <- ggplot(df_plot,aes(x=group,y=total_block,color=group)) + geom_boxplot() + geom_jitter(width = .2,aes(color=group)) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a")) + scale_y_log10();p9
+row_order <- p$tree_row$order
+row_names_sorted <- rownames(merged_expr_norm)[row_order]
 
+go_result_bar$log10p<- -log10(go_result_bar$p.adjust)
+library(ggplot2)
+go_result_bar<-go_result_bar[match(row_names_sorted,go_result_bar$Module),]
+go_result_bar$Description <- factor(go_result_bar$Description, levels = rev(go_result_bar$Description))
 
+p<-ggplot(go_result_bar, aes(x = Description, y = log10p)) +
+  geom_bar(stat = "identity", width = 0.7, fill = "#56B4E9") +  
+  coord_flip() +  
+  labs(x = "GO Term", y = "-log10(p.adjust)", title = "GO Enrichment") +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid = element_blank(),          
+    axis.text.y = element_text(size = 12),
+    axis.text.x = element_text(size = 12),
+    axis.title.x = element_text(size = 14, face = "bold"),
+    axis.title.y = element_text(size = 14, face = "bold"),
+    plot.title = element_text(size = 16, face = "bold", hjust = 0.5)
+  )
+p
 
-df_plot <- dat.m %>% dplyr::select(Indis, chromosome, variants, heterozygous_variants, group) %>% 
-  dplyr::group_by(Indis, group) %>% 
-  dplyr::summarise(total_het=sum(heterozygous_variants)) %>% ungroup()
-  # rbind(df_plot.l,df_plot.s)
-p10 <- ggplot(df_plot,aes(x=group,y=total_het,color=group)) + geom_boxplot() + geom_jitter(width = .2,aes(color=group)) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p10
-
-
-cowplot::plot_grid(p8,p9,p10,ncol=1,align="v")
 

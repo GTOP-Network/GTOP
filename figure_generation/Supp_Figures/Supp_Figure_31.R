@@ -1,84 +1,75 @@
 #==============================================#
-# GTOP-GTEX-eQTL-correlation-SNV #
+# ASE-eQTL-correlation #
 # Supp-Figure-31#
 #==============================================#
+
 library(ggplot2)
-library(tidyverse)
 library(ggpubr)
 library(data.table)
+library(tidyverse)
+library(cowplot)
 
 setwd("/path/to/GTOP_code/supp/supp_fig31")
-# Supp.Fig.31a (GTOP lead to GTEx)correlation of eQTL effects between GTOP and GTEx -----------
 
 
-plotdf <- fread("./input/Figure S31a.txt.gz")
+# Supp.Fig.31 ASE-eQTL-correlation ----------------------------------------
+
+
+df_plot <- fread("./input/Figure S31.txt", sep = "\t")
+
+
 figlist <- list()
-for (tispair in unique(plotdf$tissuepairs)) {
-  plotdf_t <- plotdf %>% dplyr::filter(tissuepairs==tispair)
+for (tis in unique(df_plot$tissue)) {
+  df_tmp <- df_plot %>% dplyr::filter(tissue==tis)
+  cor_test <- cor.test(df_tmp$slope, df_tmp$logafc,method="spearman")
+  rho <- cor_test$estimate[1]
+  p_value <- cor_test$p.value[1]
 
-    figlist[[tispair]] <- ggplot(plotdf_t ) +
-    geom_point(aes(x = slope_gtop, y = slope_gtex, color = match_type), size = 1, alpha = 0.75) +
-    geom_vline(xintercept = 0, color = "black", linetype="dashed") +
-    geom_hline(yintercept = 0, color = "black", linetype="dashed") +
-    scale_color_manual(values = c("direct" = "#cb9b5e","ld_proxy" = "#6B8E9F"),drop = FALSE) +
-    stat_cor(aes(x = slope_gtop, y = slope_gtex), method = "spearman",label.x = .1,label.y = -1.5) +
-    scale_x_continuous(limits = c(-2, 2)) +
-    scale_y_continuous(limits = c(-2, 2)) +
-    xlab("Slope of eQTL from GTOP") +
-    ylab("Slope of eQTL from GTEx / LD-proxy aligned GTEx") +
-    ggtitle(tispair) +
-    theme_pubr() +
-    theme(
-      panel.grid = element_blank(),
-      aspect.ratio = 1,
-      legend.title = element_blank()
-    )
+  
+  
+  figlist[[tis]] <- ggplot(df_tmp)+
+    geom_point(aes(x=logafc,y=slope),
+               fill="grey", size=2.5, shape=21)+
+    geom_text(
+      aes(x=0, y=max(slope)-0.5),
+      label = paste("rho =", round(rho, 2), ", p =", format(p_value, scientific = TRUE, digits = 3)),
+      hjust = 1, vjust = 1, size = 3, color = "black")+
+    geom_smooth(aes(x = logafc, y = slope),
+                method = "lm", se = FALSE,
+                color = "black", size = 0.5, linetype = "dashed") +
+    xlab("ASE aFC") + 
+    ylab("Tensorqtl slope")+
+    theme_pubr()+
+    ggtitle(sprintf("%s", tis))
+  
 }
 
+plot_grid(plotlist = figlist, cols = 3)
 
-cowplot::plot_grid(plotlist = figlist, ncol = 3)
-
-
-# Supp.Fig.31a (GTEx lead to GTOP)correlation of eQTL effects between GTOP and GTEx -----------
+# Supp.Fig.31 ASTS-sQTL-correlation ----------------------------------------
 
 
-plotdf <- fread("./input/Figure S31b.txt.gz")
-figlist <- list()
-for (tispair in unique(plotdf$tissuepairs)) {
-  plotdf_t <- plotdf %>% dplyr::filter(tissuepairs==tispair)
+df_plot <- fread("./input/ASTS_sQTL.txt", sep = "\t")
+stat <- df_plot %>%
+  summarise(N=n(),Concordant=sum(Direction=="Concordant"),
+            Rate=mean(Direction=="Concordant")*100,.groups="drop") 
 
-    figlist[[tispair]] <- ggplot(plotdf_t) +
-    geom_point(aes(x = slope_gtex, y = slope_gtop, color = match_type), size = 1, alpha = 0.75) +
-    geom_vline(xintercept = 0, color = "black", linetype="dashed") +
-    geom_hline(yintercept = 0, color = "black", linetype="dashed") +
-    scale_color_manual(values = c("direct" = "#cb9b5e","ld_proxy" = "#6B8E9F"),drop = FALSE) +
-    stat_cor(aes(x = slope_gtex, y = slope_gtop), method = "spearman",label.x = .1,label.y = -1.5) +
-    scale_x_continuous(limits = c(-2, 2)) +
-    scale_y_continuous(limits = c(-2, 2)) +
-    xlab("Slope of eQTL from GTEx") +
-    ylab("Slope of eQTL from GTOP / LD-proxy aligned GTOP") +
-    ggtitle(tispair) +
-    theme_pubr() +
-    theme( panel.grid = element_blank(), aspect.ratio = 1, legend.title = element_blank())
+ggplot(df_plot,aes(QTL_beta,ASTS_beta,color=Direction))+
+  geom_hline(yintercept=0,linetype=2,color="grey55",linewidth=0.4)+
+  geom_vline(xintercept=0,linetype=2,color="grey55",linewidth=0.4)+
+  geom_point(size=2,stroke=0)+
+  geom_text(data=stat,aes(x=-Inf,y=Inf,label=Rate),inherit.aes=FALSE,
+            hjust=-0.1,vjust=1.2,size=3.5,lineheight=1.1)+
+  scale_color_manual(values=c("Concordant"="#D6604D","Discordant"="grey80"))+
+  labs(x=expression("Short-read sQTL effect ("*beta*")"),
+       y=expression("Long-read allelic "*Delta*"usage"),color=NULL)+
+  theme_classic(base_size=12)+
+  theme(strip.background=element_blank(),
+        strip.text=element_text(face="bold"),
+        legend.position="bottom",
+        aspect.ratio=1)
 
-}
 
 
-cowplot::plot_grid(plotlist = figlist, ncol = 3)
 
-# Supp.Fig.31c rb of eQTL between GTOP and GTEx -----------
-
-df <- fread("./input/Figure S31c.txt")
-df$class<-factor(df$class,levels = c("GTOP2GTEx","GTEx2GTOP"))
-p <- ggplot(
-  df,
-  aes(x = xlabel, y = r, color = class)) +
-  geom_errorbar( aes(ymin = ci_low, ymax = ci_high), width = 0.15, position = position_dodge(width = 0.45), linewidth = 0.5) +
-  geom_point( position = position_dodge(width = 0.45), size = 2.6) +
-  scale_color_manual(
-    values = c( "GTOP2GTEx" = "#A66A5B", "GTEx2GTOP" = "#4E6E8E")) +
-  coord_cartesian(ylim = c(0.78, 0.92)) +
-  theme_pubr(base_size = 12) +
-  labs( x = NULL, y = expression(R[b]), color = NULL) +
-  theme( axis.text.x = element_text(angle = 45, hjust = 1), legend.position = "top");p
 

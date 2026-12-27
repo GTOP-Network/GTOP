@@ -1,7 +1,8 @@
 #==============================================#
-# phenotype-pca-sQTL #
+# expression PCA #
 # Supp-Figure-23#
 #==============================================#
+
 library(data.table)
 library(dplyr)
 library(magrittr)
@@ -9,10 +10,11 @@ library(PCAForQTL)
 library(cowplot)
 
 setwd("/path/to/GTOP_code/supp/supp_fig23")
-# Supp.Fig.23 splicing PCA ------------------------------------------------
+
+# Supp.Fig.23 expression PCA ----------------------------------------------
 
 
-reslist <- readRDS("./input/Figure.S23.rds")
+reslist <- readRDS("./input/Figure.S23.rds.gz")#Too large, not provided
 
 figlist <- list()
 
@@ -22,3 +24,5 @@ for (i in 1:length(reslist)) {
 }
 
 cowplot::plot_grid(plotlist = figlist, ncol = 3)
+
+

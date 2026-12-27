@@ -71,8 +71,7 @@ ggplot(data_long, aes(x = V3, y = Count, fill = Type)) +
 
 # Supp.Fig.7d-f: LRS SV mutation pattern ---------------------------------------------------
 
-dat <- fread("Supp_Fig7d-f.LRS_SV_info.txt",header = T)
-
+dat <- fread("Supp_Fig7d-e.LRS_SV_info.txt",header = T)
 #Supp.Fig.7d: maf
 ggplot(dat, aes(maf)) +
   geom_histogram(binwidth = 0.01, fill = "#A2B5CD", color = "black",alpha=0.8) + 

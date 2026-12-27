@@ -1,97 +1,83 @@
-#===============================================#
-# ASE longcallR #
-# Supp-Figure-20                         #
-#===============================================#
+#==============================================#
+#  ASE ASTS#
+# Supp-Figure-20#
+#==============================================#
+
+library(dplyr)
+library(data.table)
+library(tidyverse)
 library(ggplot2)
 library(ggpubr)
-library(ComplexUpset)
-library(tidyverse)
-library(data.table)
+library(ggrastr)
 
 setwd("/path/to/GTOP_code/supp/supp_fig20/input")
 
 
-# Supp.Fig.20a --the overlap of genes with significant ASE or ASTS events----------------------------
-library(ggVennDiagram)
-df_list<-readRDS("supp20a.RDS")
-p4 <- ggVennDiagram(df_list,force_upset = T,order.set.by = "name");p4
+#Supp.Fig.20a the number of significant ase/asts -------------------------------
+
+df_plot.m <- fread("Figure S20a.txt")
+df_plot.m$Significance<-factor(df_plot.m$Significance,levels = c("yes","no"))
+df_plot.m$group<-factor(df_plot.m$group,levels = c("Event-level:ase","Gene-level:ase","Event-level:asts","Gene-level:asts"))
+ggplot(df_plot.m,aes(x=group,y=Count,fill=Significance)) + geom_bar(stat="identity",width=.8) + theme_pubr() + 
+  scale_fill_manual(breaks = c("no","yes"),values = c("#D3DCE5","#C0B5D7"))
 
 
-# Supp.Fig.20b --comparison of allelic fold change for overlapped ASE events--------------------------
+# Supp.Fig.20b comparation bewteen SRS ASE and LRS ASE
+df_plot <- fread("Figure S20b.txt")
+ggplot(df_plot)+
+  # geom_point(size=3, aes(x=logafc, y=as.numeric(log2_aFC)), alpha=0.6, color="grey80") +
+  geom_point_rast(size=3, aes(x=logafc, y=as.numeric(log2_aFC)), alpha=0.6, color="#5d86af") +
+  xlab("LRS log2aFC") + ylab("SRS log2aFC") +
+  theme_pubr()
 
-m12.nna<-readRDS("supp20b.RDS")
-p5 <- ggplot(m12.nna,aes(x=logafc,y=logFC_trans,color=Significant)) + geom_point(size=2.5) + theme_classic() + 
-  xlab("Loras aFC") + ylab("LongcallR aFC") + geom_hline(yintercept = 0,linetype="dashed") + geom_vline(xintercept = 0,linetype="dashed") + 
-  scale_color_manual(values = c("grey","darkblue"));p5
+# Supp.Fig.20c concordance of ASE direction between LRS and SRS across thresholds
 
+df_plot <- fread("Figure S20c.txt")
 
-# Supp.Fig.20c --the proportion of single-donor ASE events--------------------
-df_stat.ase3<-readRDS("supp20c.RDS")
-df_g1 <- df_stat.ase3 %>% filter(count == 1)
-
-
-group_2 <- df_g1 %>% filter(count_total == 1)   
-group_3 <- df_g1 %>% filter(count_total > 1)    
-
-group_2_4 <- group_2 %>% filter(count_sample == 1)  
-group_2_5 <- group_2 %>% filter(count_sample > 1)   
-
-group_3_4 <- group_3 %>% filter(count_sample == 1)
-group_3_5 <- group_3 %>% filter(count_sample > 1)
-
-cat("group_1 -> group_2:", nrow(group_2), "\n")   
-cat("group_1 -> group_3:", nrow(group_3), "\n")   
-cat("group_2 -> group_4:", nrow(group_2_4), "\n") 
-cat("group_2 -> group_5:", nrow(group_2_5), "\n") 
-cat("group_3 -> group_4:", nrow(group_3_4), "\n") 
-cat("group_3 -> group_5:", nrow(group_3_5), "\n") #
-
-# group_1: ASE sig in one donor; group_2: tested in one donor; group_3:tested in >1 donors; group_4: test in one tissue; group_5: test in > 1 tissues 
-links <- data.frame(
-  source=c("group_1","group_1", "group_2", "group_2", "group_3", "group_3"), 
-  target=c("group_2","group_3", "group_4", "group_5", "group_4", "group_5"), 
-  value  = c(
-    nrow(group_2),
-    nrow(group_3),
-    nrow(group_2_4),
-    nrow(group_2_5),
-    nrow(group_3_4),
-    nrow(group_3_5)
-  )
-)
-
-nodes <- data.frame(
-  name=c(as.character(links$source), 
-         as.character(links$target)) %>% unique()
-)
-
-links$IDsource <- match(links$source, nodes$name)-1 
-links$IDtarget <- match(links$target, nodes$name)-1
-
-# Make the Network
-library(networkD3)
-p <- sankeyNetwork(Links = links, Nodes = nodes,
-                   Source = "IDsource", Target = "IDtarget",
-                   Value = "value", NodeID = "name", 
-                   sinksRight=FALSE)
-
-p
+ggplot(df_plot)+
+  geom_point(aes(x=thresh, y=ratio, fill=dir, color=dir))+
+  geom_line(aes(x=thresh, y=ratio, fill=dir, color=dir))+
+  scale_fill_manual(values=c("diff"="grey", "same"="#d8bbb3"))+
+  scale_color_manual(values=c("diff"="grey", "same"="#d8bbb3"))+
+  scale_y_continuous(limits = c(0, 1))+
+  theme_pubr()+
+  xlab("Threshold of ASE")+
+  ylab("Proportion of significanct ASE")
 
 
-# Supp.Fig.20d -----Enrichment of genes with ASE or ASTS events-----------------------------------
+# Supp.Fig.20d the distribution of ASE/ASTS events for donors
+df_plot <- fread("Figure S20d.txt")
+ggplot(df_plot,aes(x=count,y=Freq,color=group)) + 
+  scale_color_manual(
+  values = c(
+    "ASE" = "#bcb3d1",
+    "ASTS" = "#a4c48a"
+  ))+
+    geom_point(size=3) + theme_pubr()
 
-load("supp20d.RData")
+# Supp.Fig.20e log2aFC in ASE events for donor 1 and donor 2
 
-p<-ggplot(df_plot, aes(x = group, y = OR)) +
-  geom_pointrange(
-    aes(ymin = CI_low, ymax = CI_high),
-    size = 0.8
-  ) +
-  geom_hline(yintercept = 1, linetype = "dashed", color = "grey50") +
-  coord_flip() +
-  theme_classic(base_size = 12) +
-  labs(
-    x = NULL,
-    y = "Odds Ratio (95% CI)",
-    title = "Enrichment of ASE / ASTS signals in QTLs"
-  );p
+df_plot <- fread("Figure S20e.txt")
+ggplot(df_plot,aes(x=logafc.x,y=logafc.y)) + geom_point(color="steelblue") + 
+  xlab("log aFC in donor-1")+
+  ylab("log aFC in donor-2")+
+  theme_pubr()
+
+
+# S20 f-g the distribution of ASE/ASTS genes
+
+df_plot <- fread("Figure S20f-g.txt")
+
+p1 <- ggplot(df_plot,aes(x=ase_tissues))+
+  geom_bar(aes(y = after_stat(count / 1000)), stat = "count")+
+  xlab("Number of tissues")+
+  ylab("Number of ASE genes (x10³)")+
+  theme_pubr()
+
+p2 <- ggplot(df_plot,aes(x=asts_tissues))+
+  geom_bar(aes(y = after_stat(count / 1000)), stat = "count")+
+  xlab("Number of tissues")+
+  ylab("Number of ASTS genes (x10³)")+
+  theme_pubr()
+
+cowplot::plot_grid(p1, p2, ncol = 2)

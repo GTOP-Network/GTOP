@@ -291,7 +291,7 @@ data$status <- "all"
 ggplot(data, aes(x_center, y, fill = status)) +
   geom_col(aes(width = x_width), color = "black", linewidth = 0.2) +
   scale_fill_manual(values = c("all" = "#7f8080"), drop = FALSE) +
-  labs(x = "Total unique reads", y = "Count") +
+  labs(x = "log10(Total read count + 1)", y = "Count") +
   theme_gtop() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5))
 # Supp.Fig.9i number of samples with >=5 reads for novel junctions----------
