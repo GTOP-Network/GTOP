@@ -161,19 +161,25 @@ ggplot(plot_df, aes(-log10(GWAS_p), -log10(QTL_p))) +
 ## Fig.6e, enrichment in GWAS and TPMI -----------------------------------------
 data <- fread("./input/Fig6e.txt")
 
-data$type <- factor(
-    data$type,
-    levels = unique(data$type)
-)
-data$variable <- factor(
-    data$variable,
-    levels = unique(data$variable)
-)
-ggplot(data, aes(x = value, y = type, fill = variable)) +
+df <- data %>% 
+  pivot_longer(
+    cols = ends_with("overlap"),
+    names_to = c("population", "variable"),
+    names_pattern = "(EAS|EUR)_(.*)",
+    values_to = "value"
+  ) %>% 
+  mutate(
+    type = paste(cohort, population),
+    type = factor(type, levels = unique(type)),
+    variable = factor(variable, levels = c("non_overlap", "overlap"))
+  )
+df$type<-factor(df$type,levels = rev(c("GTOP EAS","GTOP EUR","GTEx EAS","GTEx EUR")))
+ggplot(df, aes(x = value, y = type, fill = variable)) +
     geom_bar(stat = "identity", position = "fill", alpha = 0.8) +
-    labs(y = "", x = "Percentage of significant variants (%)") +
+    labs(y = "", x = "Percentage of lead GWAS variants (%)") +
     theme_classic() +
-    scale_fill_manual(values = c("tested" = "#e7c798", "signif" = "#bd5a45")) +
+    scale_fill_manual(values = c("non_overlap" = "#e7c798", "overlap" = "#bd5a45"), 
+                      label = c("notinCS", "inCS")) +
     theme(axis.text = element_text(colour = "black"), legend.position = "none")
 
 
@@ -390,3 +396,4 @@ wrap_plots(
     ncol = 1,
     heights = c(3, 3, 3, 3, 1)
 )
+

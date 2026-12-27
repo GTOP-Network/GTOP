@@ -147,8 +147,6 @@ if(ncol(expr_by_tissue) > 1) {
          xlim = c(0, max_h),
          cex.main = 1.2, cex.lab = 1.1, cex.axis = 0.9, lwd = 1.5)
     
-    mtext("b", side = 3, line = 0.5, at = par("usr")[1], adj = 1.5, cex = 1.4, font = 2)
-    
     yticks <- seq_along(labels_dend)
     dot_x <- par("usr")[1] + 0.01 * diff(par("usr")[1:2])
     
@@ -209,8 +207,8 @@ cowplot::plot_grid(p2,p1)
 
 # Fig.1f: LRS/SRS per Genome variant number --------------------------------
 source("geom_boxplot2.R")
-plot <- fread("Fig1f.txt") %>% dplyr::filter(Major_Type %in% c("STR","VNTR","SV","Total"))
-plot$Major_Type <- factor(plot$Major_Type,levels = c("Total","SV","STR","VNTR"))
+plot <- fread("Fig1f.txt") %>% dplyr::filter(Major_Type %in% c("STR","VNTR","SV","SNV"))
+plot$Major_Type <- factor(plot$Major_Type,levels = c("SNV","SV","STR","VNTR"))
 ggplot(plot, aes(x = tec, y = Total_count, fill = tec)) +
   geom_boxplot2(width = 0.7, width.errorbar = 0.5) +
   scale_fill_manual(values = c("LRS"="#913628","SRS"="#227e85")) +
@@ -228,7 +226,6 @@ ggplot(plot, aes(x = tec, y = Total_count, fill = tec)) +
     legend.position = "none",
     strip.background = element_rect(fill = "grey95", color = "grey70"),
     strip.text = element_text(face = "bold"))
-
 
 
 # Fig.1g: compare SV between GTOP LRS and external and internal datasets ---------------

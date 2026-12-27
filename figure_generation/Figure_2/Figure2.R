@@ -330,16 +330,14 @@ ggplot(go_result_bar, aes(x = Description, y = log10p)) +
 library(data.table)
 
 load("Fig2g.p_novel.RData")
-p_novel <- p_novel %>%
-  group_by(Var1) %>%
-  mutate(Proportion = Freq / sum(Freq)) %>%
-  ungroup()
-my_colors <- c("annotated" = "white", "novel" = "#CCB1CC")
+
+my_colors <- c("novel" = "#CCB1CC")
 p_novel$Var1<-factor(p_novel$Var1,levels = rev(row_names_sorted))
 
 ggplot(p_novel, aes(x = Var1, y = Proportion, fill = Var2)) +
   geom_bar(stat = "identity", position = "stack") +
   scale_fill_manual(values = my_colors) +  
+  scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) + 
   labs(
     x = "Var1",
     y = "Proportion",

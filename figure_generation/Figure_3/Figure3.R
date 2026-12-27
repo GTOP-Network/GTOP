@@ -74,32 +74,35 @@ cowplot::plot_grid(p1,p2,p3,ncol = 1,align = "v")
 
 
 # Fig.3c: effect compare between GTEx and GTOP ----------------------------
-
+library(ggrastr)
 
 df_plot <- fread("Fig 3c.txt")
 
-ggplot(df_plot, aes(x=slope_gtop, y=slope_gtex) ) +
-  scale_fill_continuous(type = "viridis") +
-  ggpointdensity::geom_pointdensity( alpha=.8, size=2, adjust=1, shape=21 )+
-  scale_color_viridis_b()+
-  ggdensity::geom_hdr_lines( linetype="dashed", linewidth=0.5)+
-  labs(x="GTOP effect size", y="GTEx effect size")+
-  theme_classic()+
-  stat_cor(aes(x=slope_gtop, y=slope_gtex),method = "spearman", label.x =-3, label.y = 3)+
-  theme(
-    axis.line = element_line(color="black", linewidth=1),
-    axis.ticks = element_line(color="black", linewidth=1),
-    axis.text.x = element_text(size=rel(2), color="black"),
-    axis.text.y=element_text(size=rel(2), color="black"),
-    axis.title = element_text(size=rel(1.7)),
-    legend.title = element_blank(),
-    legend.text = element_text(size=rel(1.2)),
-    legend.position = "right",
-    panel.grid = element_blank(),
-    plot.margin=unit(c(0.3,0.3,0.3,0.3),"cm")
-  ) +
-  ggh4x::coord_axes_inside(labels_inside = F)
+plotdf <- df_plot %>%
+  dplyr::filter(is.finite(slope_gtop),
+    is.finite(slope_gtex)) %>%
+  mutate(alignment_sign = if_else(slope_gtop < 0, -1, 1),
+    beta_gtop_inc = slope_gtop * alignment_sign,
+    beta_gtex_inc = slope_gtex * alignment_sign)
 
+
+test <- cor.test(plotdf$beta_gtop_inc, plotdf$beta_gtex_inc, method = "spearman", exact = FALSE)
+
+cor_overall <- tibble(estimate = unname(test$estimate),
+    p_value = test$p.value)
+
+ggplot(plotdf, aes(x = beta_gtop_inc, y = beta_gtex_inc)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  ggrastr::rasterise(
+    ggpointdensity::geom_pointdensity(alpha = 0.8, size = 0.5, adjust = 1),
+    dpi = 300
+  ) +
+  scale_color_viridis_c(name = "Density") +
+  labs(
+    subtitle = sprintf("Spearman rho = %.3f; %s", cor_overall$estimate, cor_overall$p_value),
+    x = "eQTL effect size in GTOP", y = "eQTL effect size in GTEx"
+  ) +
+  ggpubr::theme_pubr()
 
 # Fig.3d: venn plot- eGenes sharing by different variant types ----------------------
 
@@ -136,7 +139,8 @@ count <- fread("Fig3f.pathogenic_TR-xQTL.txt") %>%dplyr::select(QTL, Tissue, TR_
   summarise(Class = case_when(all(QTL == "eQTL") ~ "eQTL",all(QTL == "sQTL") ~ "sQTL",
                               any(QTL == "eQTL") & any(QTL == "sQTL") ~ "eQTL & sQTL",
                               TRUE ~ "Other"),.groups = "drop")
-dosage <- fread("Fig3f.pathogenic_TR_dosage.txt")
+dosage <- fread("Fig3f.pathogenic_TR_dosage.txt")#
+## Individual-level TR genotype data are not publicly available but can be accessed through an approved data-access application.
 dosage <- dosage %>% mutate(TR_GeneName=factor(TR_GeneName,levels=c(dosage %>% group_by(TR_GeneName) %>% 
                                                    summarise(cnv=median(CNV,na.rm = TRUE))%>% 
                                                    arrange(cnv) %>% pull(TR_GeneName))))
@@ -190,7 +194,7 @@ ggplot(data = dat1, aes(x = CNV_f, y = pheno,colour = Tissue)) +
   labs(y = paste0( "Normalized Junction Usage", " | ", unique(dat1$pheno)))
 
 
-# Fig.3g:  MASH -------------------------------------------------------------
+# Fig.3h:  MASH -------------------------------------------------------------
 
 plot_data_all <- fread("Fig3h.MASH.txt")
 plot_data_all$Group <- factor(plot_data_all$Group,

@@ -1,94 +1,94 @@
 tissue	validate_status	count	ratio	tissue_label	tissue_color
-Abdominal_Aorta	No peptide	893	0.46149870801033593	Abdominal aorta	#cbc5d3
-Abdominal_Aorta	Shared peptide	850	0.4392764857881137	Abdominal aorta	#cbc5d3
-Abdominal_Aorta	Unique peptide	192	0.09922480620155039	Abdominal aorta	#cbc5d3
-Adipose	No peptide	1749	0.3824622785917341	Adipose	#E59525
-Adipose	Shared peptide	2509	0.5486551497922589	Adipose	#E59525
-Adipose	Unique peptide	315	0.068882571616007	Adipose	#E59525
-Adrenal_Gland	No peptide	1991	0.3616055212495459	Adrenal gland	#A8D650
-Adrenal_Gland	Shared peptide	3005	0.5457682528151108	Adrenal gland	#A8D650
-Adrenal_Gland	Unique peptide	510	0.09262622593534327	Adrenal gland	#A8D650
-Aortic_Arch	No peptide	864	0.38348868175765644	Aortic arch	#758E90
-Aortic_Arch	Shared peptide	1142	0.5068797159343098	Aortic arch	#758E90
-Aortic_Arch	Unique peptide	247	0.10963160230803373	Aortic arch	#758E90
-Colon	No peptide	1026	0.37901736239379386	Colon	#E7C08D
-Colon	Shared peptide	1412	0.5216106390838566	Colon	#E7C08D
-Colon	Unique peptide	269	0.09937199852234946	Colon	#E7C08D
-Common_Iliac_Artery	No peptide	586	0.44393939393939397	Common iliac artery	#d0d1e6
-Common_Iliac_Artery	Shared peptide	560	0.42424242424242425	Common iliac artery	#d0d1e6
-Common_Iliac_Artery	Unique peptide	174	0.1318181818181818	Common iliac artery	#d0d1e6
-Esophagus	No peptide	1238	0.34755755193711396	Esophagus	#AF8C5C
-Esophagus	Shared peptide	2026	0.5687815833801235	Esophagus	#AF8C5C
-Esophagus	Unique peptide	298	0.08366086468276249	Esophagus	#AF8C5C
-Gallbladder	No peptide	1447	0.37741262389149716	Gallbladder	#8F8495
-Gallbladder	Shared peptide	2074	0.5409494001043297	Gallbladder	#8F8495
-Gallbladder	Unique peptide	313	0.08163797600417319	Gallbladder	#8F8495
-Heart_Left_Atrium	No peptide	1751	0.46668443496801704	Heart left atrium	#6F1F71
-Heart_Left_Atrium	Shared peptide	1671	0.44536247334754797	Heart left atrium	#6F1F71
-Heart_Left_Atrium	Unique peptide	330	0.08795309168443496	Heart left atrium	#6F1F71
-Heart_Left_Ventricle	No peptide	981	0.39572408229124645	Heart left ventricle	#9C5CA1
-Heart_Left_Ventricle	Shared peptide	1280	0.5163372327551432	Heart left ventricle	#9C5CA1
-Heart_Left_Ventricle	Unique peptide	218	0.08793868495361033	Heart left ventricle	#9C5CA1
-Heart_Mitral_Valve	No peptide	2324	0.51875	Heart mitral valve	#BA91BC
-Heart_Mitral_Valve	Shared peptide	1907	0.42566964285714287	Heart mitral valve	#BA91BC
-Heart_Mitral_Valve	Unique peptide	249	0.05558035714285714	Heart mitral valve	#BA91BC
-Heart_Right_Atrium	No peptide	1136	0.41734019103600295	Heart right atrium	#8466A6
-Heart_Right_Atrium	Shared peptide	1321	0.485304922850845	Heart right atrium	#8466A6
-Heart_Right_Atrium	Unique peptide	265	0.0973548861131521	Heart right atrium	#8466A6
-Heart_Right_Ventricle	No peptide	1098	0.413715146948003	Heart right ventricle	#A780A0
-Heart_Right_Ventricle	Shared peptide	1332	0.5018839487565938	Heart right ventricle	#A780A0
-Heart_Right_Ventricle	Unique peptide	224	0.08440090429540316	Heart right ventricle	#A780A0
-Heart_Tricuspid_Valve	No peptide	2613	0.5910427505089346	Heart tricuspid valve	#9F98BF
-Heart_Tricuspid_Valve	Shared peptide	1591	0.3598733318253789	Heart tricuspid valve	#9F98BF
-Heart_Tricuspid_Valve	Unique peptide	217	0.0490839176656865	Heart tricuspid valve	#9F98BF
-Liver	No peptide	905	0.28414442700156983	Liver	#69AE6A
-Liver	Shared peptide	1967	0.6175824175824176	Liver	#69AE6A
-Liver	Unique peptide	313	0.09827315541601256	Liver	#69AE6A
-Lung_Apex	No peptide	452	0.31719298245614036	Lung apex	#76ADB8
-Lung_Apex	Shared peptide	744	0.5221052631578947	Lung apex	#76ADB8
-Lung_Apex	Unique peptide	229	0.1607017543859649	Lung apex	#76ADB8
-Lung_Base	No peptide	1749	0.40561224489795916	Lung base	#AECBD1
-Lung_Base	Shared peptide	2199	0.5099721706864564	Lung base	#AECBD1
-Lung_Base	Unique peptide	364	0.08441558441558442	Lung base	#AECBD1
-Lymph_node	No peptide	484	0.3723076923076923	Lymph node	#ACAA95
-Lymph_node	Shared peptide	595	0.4576923076923077	Lymph node	#ACAA95
-Lymph_node	Unique peptide	221	0.17	Lymph node	#ACAA95
-Muscle	No peptide	1222	0.4537690308206461	Muscle	#7080BD
-Muscle	Shared peptide	1322	0.4909023393984404	Muscle	#7080BD
-Muscle	Unique peptide	149	0.05532862978091348	Muscle	#7080BD
-Ovary	No peptide	604	0.3647342995169082	Ovary	#DF898D
-Ovary	Shared peptide	838	0.5060386473429952	Ovary	#DF898D
-Ovary	Unique peptide	214	0.1292270531400966	Ovary	#DF898D
-Pancreas_Body	No peptide	553	0.3289708506841166	Pancreas body	#902222
-Pancreas_Body	Shared peptide	938	0.5580011897679953	Pancreas body	#902222
-Pancreas_Body	Unique peptide	190	0.11302795954788816	Pancreas body	#902222
-Pancreas_Head	No peptide	339	0.349124613800206	Pancreas head	#AB5F2C
-Pancreas_Head	Shared peptide	537	0.553038105046344	Pancreas head	#AB5F2C
-Pancreas_Head	Unique peptide	95	0.09783728115345006	Pancreas head	#AB5F2C
-Pancreas_Tail	No peptide	291	0.27349624060150374	Pancreas tail	#E59276
-Pancreas_Tail	Shared peptide	647	0.6080827067669173	Pancreas tail	#E59276
-Pancreas_Tail	Unique peptide	126	0.11842105263157894	Pancreas tail	#E59276
-Prostate	No peptide	1448	0.44843604831217093	Prostate	#0CE3C3
-Prostate	Shared peptide	1445	0.4475069681015794	Prostate	#0CE3C3
-Prostate	Unique peptide	336	0.10405698358624961	Prostate	#0CE3C3
-Skin	No peptide	2731	0.4979033728350046	Skin	#3A71A4
-Skin	Shared peptide	2481	0.45232452142206014	Skin	#3A71A4
-Skin	Unique peptide	273	0.04977210574293528	Skin	#3A71A4
-Small_Intestine	No peptide	1005	0.34871616932685634	Small intestine	#535426
-Small_Intestine	Shared peptide	1582	0.5489243580846634	Small intestine	#535426
-Small_Intestine	Unique peptide	295	0.10235947258848022	Small intestine	#535426
-Spleen	No peptide	1333	0.42077020202020204	Spleen	#768454
-Spleen	Shared peptide	1566	0.4943181818181818	Spleen	#768454
-Spleen	Unique peptide	269	0.08491161616161616	Spleen	#768454
-Stomach	No peptide	2500	0.43713936002797693	Stomach	#F8D895
-Stomach	Shared peptide	2810	0.49134464067144606	Stomach	#F8D895
-Stomach	Unique peptide	409	0.07151599930057702	Stomach	#F8D895
-Thoracic_Aorta	No peptide	1621	0.46195497292675974	Thoracic aorta	#7e888e
-Thoracic_Aorta	Shared peptide	1626	0.46337988030778	Thoracic aorta	#7e888e
-Thoracic_Aorta	Unique peptide	262	0.07466514676546024	Thoracic aorta	#7e888e
-Trachea	No peptide	226	0.30376344086021506	Trachea	#D285A5
-Trachea	Shared peptide	377	0.5067204301075269	Trachea	#D285A5
-Trachea	Unique peptide	141	0.18951612903225806	Trachea	#D285A5
-Uterus	No peptide	759	0.5128378378378379	Uterus	#E35656
-Uterus	Shared peptide	558	0.377027027027027	Uterus	#E35656
-Uterus	Unique peptide	163	0.11013513513513513	Uterus	#E35656
+Abdominal_Aorta	No peptide	795	0.4108527131782946	Abdominal aorta	#cbc5d3
+Abdominal_Aorta	Shared peptide	906	0.4682170542635659	Abdominal aorta	#cbc5d3
+Abdominal_Aorta	Unique peptide	234	0.12093023255813953	Abdominal aorta	#cbc5d3
+Adipose	No peptide	1570	0.34331948392739997	Adipose	#E59525
+Adipose	Shared peptide	2626	0.5742401049639186	Adipose	#E59525
+Adipose	Unique peptide	377	0.08244041110868139	Adipose	#E59525
+Adrenal_Gland	No peptide	1848	0.33563385397747914	Adrenal gland	#A8D650
+Adrenal_Gland	Shared peptide	3111	0.5650199782055939	Adrenal gland	#A8D650
+Adrenal_Gland	Unique peptide	547	0.09934616781692698	Adrenal gland	#A8D650
+Aortic_Arch	No peptide	777	0.3448735019973369	Aortic arch	#758E90
+Aortic_Arch	Shared peptide	1198	0.5317354638260098	Aortic arch	#758E90
+Aortic_Arch	Unique peptide	278	0.12339103417665336	Aortic arch	#758E90
+Colon	No peptide	887	0.3276690062800148	Colon	#E7C08D
+Colon	Shared peptide	1512	0.5585519024750647	Colon	#E7C08D
+Colon	Unique peptide	308	0.11377909124492058	Colon	#E7C08D
+Common_Iliac_Artery	No peptide	541	0.40984848484848485	Common iliac artery	#d0d1e6
+Common_Iliac_Artery	Shared peptide	573	0.4340909090909091	Common iliac artery	#d0d1e6
+Common_Iliac_Artery	Unique peptide	206	0.15606060606060607	Common iliac artery	#d0d1e6
+Esophagus	No peptide	1149	0.32257158899494665	Esophagus	#AF8C5C
+Esophagus	Shared peptide	2097	0.5887142055025266	Esophagus	#AF8C5C
+Esophagus	Unique peptide	316	0.08871420550252666	Esophagus	#AF8C5C
+Gallbladder	No peptide	1276	0.332811684924361	Gallbladder	#8F8495
+Gallbladder	Shared peptide	2201	0.5740740740740741	Gallbladder	#8F8495
+Gallbladder	Unique peptide	357	0.09311424100156494	Gallbladder	#8F8495
+Heart_Left_Atrium	No peptide	1629	0.4341684434968017	Heart left atrium	#6F1F71
+Heart_Left_Atrium	Shared peptide	1752	0.4669509594882729	Heart left atrium	#6F1F71
+Heart_Left_Atrium	Unique peptide	371	0.09888059701492537	Heart left atrium	#6F1F71
+Heart_Left_Ventricle	No peptide	887	0.3578055667607906	Heart left ventricle	#9C5CA1
+Heart_Left_Ventricle	Shared peptide	1344	0.5421540943929004	Heart left ventricle	#9C5CA1
+Heart_Left_Ventricle	Unique peptide	248	0.100040338846309	Heart left ventricle	#9C5CA1
+Heart_Mitral_Valve	No peptide	2112	0.4714285714285714	Heart mitral valve	#BA91BC
+Heart_Mitral_Valve	Shared peptide	2067	0.46138392857142857	Heart mitral valve	#BA91BC
+Heart_Mitral_Valve	Unique peptide	301	0.0671875	Heart mitral valve	#BA91BC
+Heart_Right_Atrium	No peptide	1008	0.37031594415870683	Heart right atrium	#8466A6
+Heart_Right_Atrium	Shared peptide	1406	0.5165319617927994	Heart right atrium	#8466A6
+Heart_Right_Atrium	Unique peptide	308	0.11315209404849376	Heart right atrium	#8466A6
+Heart_Right_Ventricle	No peptide	999	0.37641296156744536	Heart right ventricle	#A780A0
+Heart_Right_Ventricle	Shared peptide	1405	0.5293896006028636	Heart right ventricle	#A780A0
+Heart_Right_Ventricle	Unique peptide	250	0.09419743782969103	Heart right ventricle	#A780A0
+Heart_Tricuspid_Valve	No peptide	2407	0.5444469577018775	Heart tricuspid valve	#9F98BF
+Heart_Tricuspid_Valve	Shared peptide	1768	0.3999095227324135	Heart tricuspid valve	#9F98BF
+Heart_Tricuspid_Valve	Unique peptide	246	0.055643519565709114	Heart tricuspid valve	#9F98BF
+Liver	No peptide	821	0.2577708006279435	Liver	#69AE6A
+Liver	Shared peptide	2025	0.6357927786499215	Liver	#69AE6A
+Liver	Unique peptide	339	0.10643642072213501	Liver	#69AE6A
+Lung_Apex	No peptide	394	0.27649122807017545	Lung apex	#76ADB8
+Lung_Apex	Shared peptide	784	0.5501754385964912	Lung apex	#76ADB8
+Lung_Apex	Unique peptide	247	0.17333333333333334	Lung apex	#76ADB8
+Lung_Base	No peptide	1579	0.3661873840445269	Lung base	#AECBD1
+Lung_Base	Shared peptide	2316	0.5371057513914657	Lung base	#AECBD1
+Lung_Base	Unique peptide	417	0.09670686456400743	Lung base	#AECBD1
+Lymph_node	No peptide	436	0.3353846153846154	Lymph node	#ACAA95
+Lymph_node	Shared peptide	605	0.4653846153846154	Lymph node	#ACAA95
+Lymph_node	Unique peptide	259	0.19923076923076924	Lymph node	#ACAA95
+Muscle	No peptide	1118	0.41515038989974007	Muscle	#7080BD
+Muscle	Shared peptide	1410	0.5235796509468994	Muscle	#7080BD
+Muscle	Unique peptide	165	0.061269959153360566	Muscle	#7080BD
+Ovary	No peptide	533	0.3218599033816425	Ovary	#DF898D
+Ovary	Shared peptide	883	0.5332125603864735	Ovary	#DF898D
+Ovary	Unique peptide	240	0.14492753623188406	Ovary	#DF898D
+Pancreas_Body	No peptide	499	0.29684711481261156	Pancreas body	#902222
+Pancreas_Body	Shared peptide	983	0.5847709696609161	Pancreas body	#902222
+Pancreas_Body	Unique peptide	199	0.11838191552647234	Pancreas body	#902222
+Pancreas_Head	No peptide	311	0.32028836251287335	Pancreas head	#AB5F2C
+Pancreas_Head	Shared peptide	555	0.5715756951596292	Pancreas head	#AB5F2C
+Pancreas_Head	Unique peptide	105	0.10813594232749743	Pancreas head	#AB5F2C
+Pancreas_Tail	No peptide	268	0.2518796992481203	Pancreas tail	#E59276
+Pancreas_Tail	Shared peptide	659	0.6193609022556391	Pancreas tail	#E59276
+Pancreas_Tail	Unique peptide	137	0.1287593984962406	Pancreas tail	#E59276
+Prostate	No peptide	1306	0.4044595850108393	Prostate	#0CE3C3
+Prostate	Shared peptide	1555	0.48157324248993494	Prostate	#0CE3C3
+Prostate	Unique peptide	368	0.11396717249922576	Prostate	#0CE3C3
+Skin	No peptide	2528	0.46089334548769373	Skin	#3A71A4
+Skin	Shared peptide	2630	0.479489516864175	Skin	#3A71A4
+Skin	Unique peptide	327	0.059617137648131265	Skin	#3A71A4
+Small_Intestine	No peptide	873	0.3029146426092991	Small intestine	#535426
+Small_Intestine	Shared peptide	1660	0.5759888965995836	Small intestine	#535426
+Small_Intestine	Unique peptide	349	0.12109646079111729	Small intestine	#535426
+Spleen	No peptide	1228	0.38762626262626265	Spleen	#768454
+Spleen	Shared peptide	1656	0.5227272727272727	Spleen	#768454
+Spleen	Unique peptide	284	0.08964646464646464	Spleen	#768454
+Stomach	No peptide	2255	0.3942997027452352	Stomach	#F8D895
+Stomach	Shared peptide	2976	0.5203706941773037	Stomach	#F8D895
+Stomach	Unique peptide	488	0.0853296030774611	Stomach	#F8D895
+Thoracic_Aorta	No peptide	1467	0.41806782559133654	Thoracic aorta	#7e888e
+Thoracic_Aorta	Shared peptide	1743	0.49672271302365345	Thoracic aorta	#7e888e
+Thoracic_Aorta	Unique peptide	299	0.08520946138500997	Thoracic aorta	#7e888e
+Trachea	No peptide	208	0.27956989247311825	Trachea	#D285A5
+Trachea	Shared peptide	389	0.5228494623655914	Trachea	#D285A5
+Trachea	Unique peptide	147	0.1975806451612903	Trachea	#D285A5
+Uterus	No peptide	719	0.4858108108108108	Uterus	#E35656
+Uterus	Shared peptide	581	0.39256756756756755	Uterus	#E35656
+Uterus	Unique peptide	180	0.12162162162162163	Uterus	#E35656
