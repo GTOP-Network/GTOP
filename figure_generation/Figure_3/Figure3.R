@@ -140,7 +140,6 @@ count <- fread("Fig3f.pathogenic_TR-xQTL.txt") %>%dplyr::select(QTL, Tissue, TR_
                               any(QTL == "eQTL") & any(QTL == "sQTL") ~ "eQTL & sQTL",
                               TRUE ~ "Other"),.groups = "drop")
 dosage <- fread("Fig3f.pathogenic_TR_dosage.txt")#
-## Individual-level TR genotype data are not publicly available but can be accessed through an approved data-access application.
 dosage <- dosage %>% mutate(TR_GeneName=factor(TR_GeneName,levels=c(dosage %>% group_by(TR_GeneName) %>% 
                                                    summarise(cnv=median(CNV,na.rm = TRUE))%>% 
                                                    arrange(cnv) %>% pull(TR_GeneName))))
@@ -172,7 +171,7 @@ ggplot(dosage, aes(x = TR_GeneName, y = CNV)) +
 
 
 # Fig.3g: pathogenic TR-example --------------------------------------------------------------
-
+## Donors with CNV ≥10 were grouped into the ≥10 category for visualization.
 dat2 <- fread("./Fig3g.junction2.txt") %>% mutate(CNV_f = factor(as.character(CNV), levels = sort(unique(CNV))))
 ggplot(data = dat2, aes(x = CNV_f, y = pheno,colour = Tissue)) +
   geom_boxplot(width = 0.5, outlier.shape = NA) +
@@ -200,11 +199,11 @@ plot_data_all <- fread("Fig3h.MASH.txt")
 plot_data_all$Group <- factor(plot_data_all$Group,
                               levels = c("sv_eQTL", "tr_eQTL", "snv_eQTL"))
 ggplot(plot_data_all, aes(x = factor(Number, levels = c("1","2","3","4","5","6","7","8","9","10","11")),
-                                y = Density_sum, fill = Group)) +
+                                y = proportion, fill = Group)) +
   geom_bar(stat = "identity", position = position_dodge(width=0.9), color="black") +
   scale_x_discrete() +
   labs(x="Number of Tissues", y="Proportion of eQTLs", fill="Variant") +
-  scale_y_continuous(limits = c(0, max(plot_data_all$Density_sum)+0.1)) +
+  scale_y_continuous(limits = c(0, max(plot_data_all$proportion)+0.1)) +
   scale_fill_manual(values = c("sv_eQTL"="#c88565","tr_eQTL"="#931e2a","snv_eQTL"="#ebd1bf"))+
   theme_classic(base_size = 12) +
   theme(legend.position = "top")

@@ -1,4 +1,4 @@
-Group	Number	Density_sum
+Group	Number	proportion
 snv_eQTL	1	0.239383523672247
 snv_eQTL	2	0.0106441955870939
 snv_eQTL	3	0.0256125956314447

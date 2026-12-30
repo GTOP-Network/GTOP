@@ -131,10 +131,10 @@ compare_ratio_df <- fread("./input/Fig6c.txt")
 
 ggradar::ggradar(
     compare_ratio_df,
-    values.radar = c("0", "30", "60"),
+    values.radar = c("0", "40", "80"),
     grid.min = 0,
-    grid.mid = 30,
-    grid.max = 60,
+    grid.mid = 40,
+    grid.max = 80,
     group.line.width = 1,
     group.point.size = 3,
     group.colours = c("#5baab8", "#dbb938", "#e15f28"),

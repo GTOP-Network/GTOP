@@ -376,7 +376,7 @@ ggplot(
 ## Fig.4f, fd-eQTL example -----------------------------------------------------
 library(EnsDb.Hsapiens.v86)
 
-load("./input/Fig4e.RData")
+load("./input/Fig4f.RData")
 
 SNP_name <- "rs74971849"
 loci_start <- SNV_eQTL_data$pos[which.min(SNV_eQTL_data$p)] - 250000
@@ -595,7 +595,7 @@ p3 <- ggplot(
     scale_fill_manual(
         values = c("#e9bd76", "#3e71a6")
     ) +
-    labs(x = "", y = "Number of eVariants")
+    labs(x = "", y = "proption of eVariants")
 
 
 p4 <- ggplot(
@@ -624,7 +624,7 @@ p4 <- ggplot(
     scale_fill_manual(
         values = c("#e9bd76", "#3e71a6")
     ) +
-    labs(x = "", y = "Number of eGenes")
+    labs(x = "", y = "proption of eGenes")
 
 p3 +
     p4 +

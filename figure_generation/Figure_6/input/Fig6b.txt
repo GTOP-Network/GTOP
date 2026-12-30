@@ -1,243 +1,243 @@
-Phecode	Trait_class	type	trait_class_loci_count	trait_loci_count	qtl_loci_count	gene_count
-MCV	Quantitative_trait	eQTL	351	47	23	89
-MCV	Quantitative_trait	eQTL,sQTL	351	47	15	89
-MCV	Quantitative_trait	sQTL	351	47	9	89
-PLT	Quantitative_trait	eQTL	351	42	22	70
-PLT	Quantitative_trait	eQTL,sQTL	351	42	11	70
-PLT	Quantitative_trait	sQTL	351	42	9	70
-MCH	Quantitative_trait	eQTL	351	34	14	76
-MCH	Quantitative_trait	eQTL,sQTL	351	34	14	76
-MCH	Quantitative_trait	sQTL	351	34	6	76
-WT	Quantitative_trait	eQTL	351	27	13	54
-WT	Quantitative_trait	eQTL,sQTL	351	27	7	54
-WT	Quantitative_trait	sQTL	351	27	7	54
-RBC	Quantitative_trait	eQTL	351	22	10	71
-RBC	Quantitative_trait	eQTL,sQTL	351	22	12	71
-ALT	Quantitative_trait	eQTL	351	18	13	33
-ALT	Quantitative_trait	eQTL,sQTL	351	18	1	33
-ALT	Quantitative_trait	sQTL	351	18	4	33
-HT	Quantitative_trait	eQTL	351	18	9	31
-HT	Quantitative_trait	eQTL,sQTL	351	18	5	31
-HT	Quantitative_trait	sQTL	351	18	4	31
-MCHC	Quantitative_trait	eQTL	351	17	11	29
-MCHC	Quantitative_trait	eQTL,sQTL	351	17	5	29
-MCHC	Quantitative_trait	sQTL	351	17	1	29
-BMI	Quantitative_trait	eQTL	351	15	7	24
-BMI	Quantitative_trait	eQTL,sQTL	351	15	3	24
-BMI	Quantitative_trait	sQTL	351	15	5	24
-TC	Quantitative_trait	eQTL	351	15	9	26
-TC	Quantitative_trait	eQTL,sQTL	351	15	5	26
-TC	Quantitative_trait	sQTL	351	15	1	26
-WBC	Quantitative_trait	eQTL	351	14	11	17
-WBC	Quantitative_trait	eQTL,sQTL	351	14	1	17
-WBC	Quantitative_trait	sQTL	351	14	2	17
-MC	Quantitative_trait	eQTL	351	13	4	15
-MC	Quantitative_trait	eQTL,sQTL	351	13	5	15
-MC	Quantitative_trait	sQTL	351	13	4	15
-HDL-C	Quantitative_trait	eQTL	351	11	6	19
-HDL-C	Quantitative_trait	eQTL,sQTL	351	11	2	19
-HDL-C	Quantitative_trait	sQTL	351	11	3	19
-HCT	Quantitative_trait	eQTL	351	10	5	21
-HCT	Quantitative_trait	eQTL,sQTL	351	10	4	21
-HCT	Quantitative_trait	sQTL	351	10	1	21
-HbA1c	Quantitative_trait	eQTL	351	10	5	17
-HbA1c	Quantitative_trait	eQTL,sQTL	351	10	1	17
-HbA1c	Quantitative_trait	sQTL	351	10	4	17
-LDL-C	Quantitative_trait	eQTL	351	9	4	15
-LDL-C	Quantitative_trait	eQTL,sQTL	351	9	5	15
-sCR	Quantitative_trait	eQTL	351	9	5	17
-sCR	Quantitative_trait	eQTL,sQTL	351	9	2	17
-sCR	Quantitative_trait	sQTL	351	9	2	17
-EC	Quantitative_trait	eQTL	351	8	5	14
-EC	Quantitative_trait	eQTL,sQTL	351	8	2	14
-EC	Quantitative_trait	sQTL	351	8	1	14
-TG	Quantitative_trait	eQTL	351	8	4	14
-TG	Quantitative_trait	eQTL,sQTL	351	8	3	14
-TG	Quantitative_trait	sQTL	351	8	1	14
-UA	Quantitative_trait	eQTL	351	7	4	13
-UA	Quantitative_trait	eQTL,sQTL	351	7	3	13
-AST	Quantitative_trait	eQTL	351	6	4	10
-AST	Quantitative_trait	eQTL,sQTL	351	6	1	10
-AST	Quantitative_trait	sQTL	351	6	1	10
-BC	Quantitative_trait	eQTL	351	6	1	11
-BC	Quantitative_trait	eQTL,sQTL	351	6	1	11
-BC	Quantitative_trait	sQTL	351	6	4	11
-HB	Quantitative_trait	eQTL	351	6	3	17
-HB	Quantitative_trait	eQTL,sQTL	351	6	2	17
-HB	Quantitative_trait	sQTL	351	6	1	17
-NC	Quantitative_trait	eQTL	351	5	3	7
-NC	Quantitative_trait	eQTL,sQTL	351	5	2	7
-FG	Quantitative_trait	eQTL	351	4	2	8
-FG	Quantitative_trait	eQTL,sQTL	351	4	1	8
-FG	Quantitative_trait	sQTL	351	4	1	8
-HR	Quantitative_trait	eQTL	351	4	3	9
-HR	Quantitative_trait	eQTL,sQTL	351	4	1	9
-LC	Quantitative_trait	eQTL	351	4	3	5
-LC	Quantitative_trait	sQTL	351	4	1	5
-BUN	Quantitative_trait	eQTL	351	3	1	6
-BUN	Quantitative_trait	eQTL,sQTL	351	3	2	6
-DBP	Quantitative_trait	eQTL	351	3	2	6
-DBP	Quantitative_trait	sQTL	351	3	1	6
-MAP	Quantitative_trait	eQTL	351	3	2	9
-MAP	Quantitative_trait	eQTL,sQTL	351	3	1	9
-SBP	Quantitative_trait	eQTL	351	3	2	9
-SBP	Quantitative_trait	eQTL,sQTL	351	3	1	9
-T-BIL	Quantitative_trait	eQTL,sQTL	351	2	1	3
-T-BIL	Quantitative_trait	sQTL	351	2	1	3
-PP	Quantitative_trait	eQTL,sQTL	351	1	1	1
-250.2	Endocrine_metabolic	eQTL	80	35	20	54
-250.2	Endocrine_metabolic	eQTL,sQTL	80	35	6	54
-250.2	Endocrine_metabolic	sQTL	80	35	9	54
-274.1	Endocrine_metabolic	eQTL	80	12	6	17
-274.1	Endocrine_metabolic	eQTL,sQTL	80	12	3	17
-274.1	Endocrine_metabolic	sQTL	80	12	3	17
-242.1	Endocrine_metabolic	eQTL	80	6	5	6
-242.1	Endocrine_metabolic	eQTL,sQTL	80	6	1	6
-272	Endocrine_metabolic	eQTL	80	6	3	9
-272	Endocrine_metabolic	eQTL,sQTL	80	6	2	9
-272	Endocrine_metabolic	sQTL	80	6	1	9
-272.1	Endocrine_metabolic	eQTL	80	6	3	9
-272.1	Endocrine_metabolic	eQTL,sQTL	80	6	2	9
-272.1	Endocrine_metabolic	sQTL	80	6	1	9
-272.9	Endocrine_metabolic	eQTL	80	6	3	8
-272.9	Endocrine_metabolic	eQTL,sQTL	80	6	1	8
-272.9	Endocrine_metabolic	sQTL	80	6	2	8
-250	Endocrine_metabolic	eQTL	80	5	4	10
-250	Endocrine_metabolic	eQTL,sQTL	80	5	1	10
-272.13	Endocrine_metabolic	eQTL	80	5	3	7
-272.13	Endocrine_metabolic	eQTL,sQTL	80	5	1	7
-272.13	Endocrine_metabolic	sQTL	80	5	1	7
-250.22	Endocrine_metabolic	eQTL	80	4	3	9
-250.22	Endocrine_metabolic	eQTL,sQTL	80	4	1	9
-250.23	Endocrine_metabolic	eQTL	80	4	3	14
-250.23	Endocrine_metabolic	eQTL,sQTL	80	4	1	14
-250.25	Endocrine_metabolic	eQTL	80	4	3	11
-250.25	Endocrine_metabolic	eQTL,sQTL	80	4	1	11
-250.21	Endocrine_metabolic	eQTL	80	3	2	10
-250.21	Endocrine_metabolic	eQTL,sQTL	80	3	1	10
-250.24	Endocrine_metabolic	eQTL	80	3	2	9
-250.24	Endocrine_metabolic	eQTL,sQTL	80	3	1	9
-274	Endocrine_metabolic	eQTL	80	3	1	6
-274	Endocrine_metabolic	eQTL,sQTL	80	3	1	6
-274	Endocrine_metabolic	sQTL	80	3	1	6
-274.11	Endocrine_metabolic	eQTL	80	3	1	5
-274.11	Endocrine_metabolic	eQTL,sQTL	80	3	1	5
-274.11	Endocrine_metabolic	sQTL	80	3	1	5
-242	Endocrine_metabolic	eQTL	80	2	2	2
-250.6	Endocrine_metabolic	eQTL	80	2	1	6
-250.6	Endocrine_metabolic	eQTL,sQTL	80	2	1	6
-272.11	Endocrine_metabolic	eQTL	80	2	1	2
-272.11	Endocrine_metabolic	eQTL,sQTL	80	2	1	2
-241	Endocrine_metabolic	eQTL	80	1	1	1
-250.7	Endocrine_metabolic	eQTL	80	1	1	4
-251	Endocrine_metabolic	eQTL	80	1	1	1
-277.2	Endocrine_metabolic	sQTL	80	1	1	1
-185	Neoplasms	eQTL	35	12	5	18
-185	Neoplasms	eQTL,sQTL	35	12	2	18
-185	Neoplasms	sQTL	35	12	5	18
-411.2	Circulatory_system	eQTL	35	12	5	23
-411.2	Circulatory_system	eQTL,sQTL	35	12	6	23
-411.2	Circulatory_system	sQTL	35	12	1	23
-411.3	Circulatory_system	eQTL	35	6	1	8
-411.3	Circulatory_system	eQTL,sQTL	35	6	5	8
-193	Neoplasms	eQTL	35	5	3	5
-193	Neoplasms	eQTL,sQTL	35	5	1	5
-193	Neoplasms	sQTL	35	5	1	5
-150	Neoplasms	eQTL	35	4	1	8
-150	Neoplasms	eQTL,sQTL	35	4	1	8
-150	Neoplasms	sQTL	35	4	2	8
-401.3	Circulatory_system	eQTL	35	4	3	11
-401.3	Circulatory_system	eQTL,sQTL	35	4	1	11
-174	Neoplasms	eQTL	35	3	2	3
-174	Neoplasms	sQTL	35	3	1	3
-174.11	Neoplasms	eQTL	35	3	3	3
-401	Circulatory_system	eQTL	35	3	2	11
-401	Circulatory_system	eQTL,sQTL	35	3	1	11
-401.1	Circulatory_system	eQTL	35	3	2	10
-401.1	Circulatory_system	eQTL,sQTL	35	3	1	10
-401.2	Circulatory_system	eQTL	35	3	1	9
-401.2	Circulatory_system	eQTL,sQTL	35	3	2	9
-401.21	Circulatory_system	eQTL	35	3	1	8
-401.21	Circulatory_system	eQTL,sQTL	35	3	2	8
-427.21	Circulatory_system	eQTL	35	3	2	3
-427.21	Circulatory_system	sQTL	35	3	1	3
-151	Neoplasms	eQTL,sQTL	35	2	2	10
-174.1	Neoplasms	eQTL	35	2	2	2
-218	Neoplasms	eQTL	35	2	1	3
-218	Neoplasms	eQTL,sQTL	35	2	1	3
-218.1	Neoplasms	eQTL	35	2	1	3
-218.1	Neoplasms	eQTL,sQTL	35	2	1	3
-427.2	Circulatory_system	eQTL	35	2	1	2
-427.2	Circulatory_system	sQTL	35	2	1	2
-433	Circulatory_system	eQTL	35	2	2	4
-153	Neoplasms	eQTL	35	1	1	1
-199	Neoplasms	eQTL	35	1	1	1
-225	Neoplasms	eQTL,sQTL	35	1	1	1
-427	Circulatory_system	sQTL	35	1	1	1
-427.3	Circulatory_system	eQTL	35	1	1	2
-555	Digestive	eQTL	29	11	3	20
-555	Digestive	eQTL,sQTL	29	11	5	20
-555	Digestive	sQTL	29	11	3	20
-555.1	Digestive	eQTL	29	10	3	14
-555.1	Digestive	eQTL,sQTL	29	10	3	14
-555.1	Digestive	sQTL	29	10	4	14
-555.2	Digestive	eQTL	29	5	2	8
-555.2	Digestive	eQTL,sQTL	29	5	3	8
-531	Digestive	eQTL	29	4	1	8
-531	Digestive	eQTL,sQTL	29	4	3	8
-531.3	Digestive	eQTL,sQTL	29	3	3	10
-531.2	Digestive	eQTL	29	2	1	4
-531.2	Digestive	eQTL,sQTL	29	2	1	4
-573	Digestive	eQTL,sQTL	29	1	1	3
-574.1	Digestive	eQTL	29	1	1	1
-695	Dermatologic	eQTL	9	2	1	2
-695	Dermatologic	sQTL	9	2	1	2
-695.4	Dermatologic	eQTL	9	2	1	2
-695.4	Dermatologic	sQTL	9	2	1	2
-695.42	Dermatologic	eQTL	9	2	1	2
-695.42	Dermatologic	sQTL	9	2	1	2
-696	Dermatologic	eQTL	9	2	1	6
-696	Dermatologic	eQTL,sQTL	9	2	1	6
-696.4	Dermatologic	eQTL	9	2	1	6
-696.4	Dermatologic	eQTL,sQTL	9	2	1	6
-696.41	Dermatologic	eQTL	9	2	1	6
-696.41	Dermatologic	eQTL,sQTL	9	2	1	6
-709	Dermatologic	eQTL	9	2	1	2
-709	Dermatologic	sQTL	9	2	1	2
-939	Dermatologic	eQTL,sQTL	9	2	1	5
-939	Dermatologic	sQTL	9	2	1	5
-709.2	Dermatologic	sQTL	9	1	1	1
-947	Dermatologic	eQTL	9	1	1	1
-070.2	Infectious_diseases	eQTL	6	5	4	5
-070.2	Infectious_diseases	sQTL	6	5	1	5
-594	Genitourinary	eQTL	6	4	3	5
-594	Genitourinary	sQTL	6	4	1	5
-365	Sense_organs	eQTL,sQTL	6	2	1	2
-365	Sense_organs	sQTL	6	2	1	2
-070	Infectious_diseases	eQTL	6	1	1	1
-362	Sense_organs	eQTL	6	1	1	1
-362.2	Sense_organs	eQTL	6	1	1	1
-362.29	Sense_organs	eQTL	6	1	1	1
-386	Sense_organs	eQTL	6	1	1	2
-386.2	Sense_organs	eQTL	6	1	1	2
-386.3	Sense_organs	eQTL	6	1	1	1
-386.9	Sense_organs	eQTL	6	1	1	2
-594.1	Genitourinary	eQTL	6	1	1	2
-594.3	Genitourinary	eQTL	6	1	1	2
-599.2	Genitourinary	sQTL	6	1	1	1
-600	Genitourinary	eQTL,sQTL	6	1	1	1
-495	Respiratory	eQTL	5	4	1	8
-495	Respiratory	eQTL,sQTL	5	4	2	8
-495	Respiratory	sQTL	5	4	1	8
-496	Respiratory	eQTL	5	1	1	1
-317	Mental_disorders	eQTL	4	2	1	5
-317	Mental_disorders	eQTL,sQTL	4	2	1	5
-317.1	Mental_disorders	eQTL	4	2	1	3
-317.1	Mental_disorders	eQTL,sQTL	4	2	1	3
-332	Neurological	eQTL	2	2	1	2
-332	Neurological	eQTL,sQTL	2	2	1	2
-714.1	Musculoskeletal	eQTL	2	2	1	4
-714.1	Musculoskeletal	eQTL,sQTL	2	2	1	4
-282	Hematopoietic	eQTL,sQTL	1	1	1	10
-285	Hematopoietic	sQTL	1	1	1	2
-790.6	Symptoms	sQTL	1	1	1	1
+Phecode	Trait_class	type	qtl_loci_count
+MCV	Quantitative_trait	eQTL	23
+MCV	Quantitative_trait	eQTL,sQTL	15
+MCV	Quantitative_trait	sQTL	9
+PLT	Quantitative_trait	eQTL	22
+PLT	Quantitative_trait	eQTL,sQTL	11
+PLT	Quantitative_trait	sQTL	9
+MCH	Quantitative_trait	eQTL	14
+MCH	Quantitative_trait	eQTL,sQTL	14
+MCH	Quantitative_trait	sQTL	6
+WT	Quantitative_trait	eQTL	13
+WT	Quantitative_trait	eQTL,sQTL	7
+WT	Quantitative_trait	sQTL	7
+RBC	Quantitative_trait	eQTL	10
+RBC	Quantitative_trait	eQTL,sQTL	12
+ALT	Quantitative_trait	eQTL	13
+ALT	Quantitative_trait	eQTL,sQTL	1
+ALT	Quantitative_trait	sQTL	4
+HT	Quantitative_trait	eQTL	9
+HT	Quantitative_trait	eQTL,sQTL	5
+HT	Quantitative_trait	sQTL	4
+MCHC	Quantitative_trait	eQTL	11
+MCHC	Quantitative_trait	eQTL,sQTL	5
+MCHC	Quantitative_trait	sQTL	1
+BMI	Quantitative_trait	eQTL	7
+BMI	Quantitative_trait	eQTL,sQTL	3
+BMI	Quantitative_trait	sQTL	5
+TC	Quantitative_trait	eQTL	9
+TC	Quantitative_trait	eQTL,sQTL	5
+TC	Quantitative_trait	sQTL	1
+WBC	Quantitative_trait	eQTL	11
+WBC	Quantitative_trait	eQTL,sQTL	1
+WBC	Quantitative_trait	sQTL	2
+MC	Quantitative_trait	eQTL	4
+MC	Quantitative_trait	eQTL,sQTL	5
+MC	Quantitative_trait	sQTL	4
+HDL-C	Quantitative_trait	eQTL	6
+HDL-C	Quantitative_trait	eQTL,sQTL	2
+HDL-C	Quantitative_trait	sQTL	3
+HCT	Quantitative_trait	eQTL	5
+HCT	Quantitative_trait	eQTL,sQTL	4
+HCT	Quantitative_trait	sQTL	1
+HbA1c	Quantitative_trait	eQTL	5
+HbA1c	Quantitative_trait	eQTL,sQTL	1
+HbA1c	Quantitative_trait	sQTL	4
+LDL-C	Quantitative_trait	eQTL	4
+LDL-C	Quantitative_trait	eQTL,sQTL	5
+sCR	Quantitative_trait	eQTL	5
+sCR	Quantitative_trait	eQTL,sQTL	2
+sCR	Quantitative_trait	sQTL	2
+EC	Quantitative_trait	eQTL	5
+EC	Quantitative_trait	eQTL,sQTL	2
+EC	Quantitative_trait	sQTL	1
+TG	Quantitative_trait	eQTL	4
+TG	Quantitative_trait	eQTL,sQTL	3
+TG	Quantitative_trait	sQTL	1
+UA	Quantitative_trait	eQTL	4
+UA	Quantitative_trait	eQTL,sQTL	3
+AST	Quantitative_trait	eQTL	4
+AST	Quantitative_trait	eQTL,sQTL	1
+AST	Quantitative_trait	sQTL	1
+BC	Quantitative_trait	eQTL	1
+BC	Quantitative_trait	eQTL,sQTL	1
+BC	Quantitative_trait	sQTL	4
+HB	Quantitative_trait	eQTL	3
+HB	Quantitative_trait	eQTL,sQTL	2
+HB	Quantitative_trait	sQTL	1
+NC	Quantitative_trait	eQTL	3
+NC	Quantitative_trait	eQTL,sQTL	2
+FG	Quantitative_trait	eQTL	2
+FG	Quantitative_trait	eQTL,sQTL	1
+FG	Quantitative_trait	sQTL	1
+HR	Quantitative_trait	eQTL	3
+HR	Quantitative_trait	eQTL,sQTL	1
+LC	Quantitative_trait	eQTL	3
+LC	Quantitative_trait	sQTL	1
+BUN	Quantitative_trait	eQTL	1
+BUN	Quantitative_trait	eQTL,sQTL	2
+DBP	Quantitative_trait	eQTL	2
+DBP	Quantitative_trait	sQTL	1
+MAP	Quantitative_trait	eQTL	2
+MAP	Quantitative_trait	eQTL,sQTL	1
+SBP	Quantitative_trait	eQTL	2
+SBP	Quantitative_trait	eQTL,sQTL	1
+T-BIL	Quantitative_trait	eQTL,sQTL	1
+T-BIL	Quantitative_trait	sQTL	1
+PP	Quantitative_trait	eQTL,sQTL	1
+250.2	Endocrine_metabolic	eQTL	20
+250.2	Endocrine_metabolic	eQTL,sQTL	6
+250.2	Endocrine_metabolic	sQTL	9
+274.1	Endocrine_metabolic	eQTL	6
+274.1	Endocrine_metabolic	eQTL,sQTL	3
+274.1	Endocrine_metabolic	sQTL	3
+242.1	Endocrine_metabolic	eQTL	5
+242.1	Endocrine_metabolic	eQTL,sQTL	1
+272	Endocrine_metabolic	eQTL	3
+272	Endocrine_metabolic	eQTL,sQTL	2
+272	Endocrine_metabolic	sQTL	1
+272.1	Endocrine_metabolic	eQTL	3
+272.1	Endocrine_metabolic	eQTL,sQTL	2
+272.1	Endocrine_metabolic	sQTL	1
+272.9	Endocrine_metabolic	eQTL	3
+272.9	Endocrine_metabolic	eQTL,sQTL	1
+272.9	Endocrine_metabolic	sQTL	2
+250	Endocrine_metabolic	eQTL	4
+250	Endocrine_metabolic	eQTL,sQTL	1
+272.13	Endocrine_metabolic	eQTL	3
+272.13	Endocrine_metabolic	eQTL,sQTL	1
+272.13	Endocrine_metabolic	sQTL	1
+250.22	Endocrine_metabolic	eQTL	3
+250.22	Endocrine_metabolic	eQTL,sQTL	1
+250.23	Endocrine_metabolic	eQTL	3
+250.23	Endocrine_metabolic	eQTL,sQTL	1
+250.25	Endocrine_metabolic	eQTL	3
+250.25	Endocrine_metabolic	eQTL,sQTL	1
+250.21	Endocrine_metabolic	eQTL	2
+250.21	Endocrine_metabolic	eQTL,sQTL	1
+250.24	Endocrine_metabolic	eQTL	2
+250.24	Endocrine_metabolic	eQTL,sQTL	1
+274	Endocrine_metabolic	eQTL	1
+274	Endocrine_metabolic	eQTL,sQTL	1
+274	Endocrine_metabolic	sQTL	1
+274.11	Endocrine_metabolic	eQTL	1
+274.11	Endocrine_metabolic	eQTL,sQTL	1
+274.11	Endocrine_metabolic	sQTL	1
+242	Endocrine_metabolic	eQTL	2
+250.6	Endocrine_metabolic	eQTL	1
+250.6	Endocrine_metabolic	eQTL,sQTL	1
+272.11	Endocrine_metabolic	eQTL	1
+272.11	Endocrine_metabolic	eQTL,sQTL	1
+241	Endocrine_metabolic	eQTL	1
+250.7	Endocrine_metabolic	eQTL	1
+251	Endocrine_metabolic	eQTL	1
+277.2	Endocrine_metabolic	sQTL	1
+185	Neoplasms	eQTL	5
+185	Neoplasms	eQTL,sQTL	2
+185	Neoplasms	sQTL	5
+411.2	Circulatory_system	eQTL	5
+411.2	Circulatory_system	eQTL,sQTL	6
+411.2	Circulatory_system	sQTL	1
+411.3	Circulatory_system	eQTL	1
+411.3	Circulatory_system	eQTL,sQTL	5
+193	Neoplasms	eQTL	3
+193	Neoplasms	eQTL,sQTL	1
+193	Neoplasms	sQTL	1
+150	Neoplasms	eQTL	1
+150	Neoplasms	eQTL,sQTL	1
+150	Neoplasms	sQTL	2
+401.3	Circulatory_system	eQTL	3
+401.3	Circulatory_system	eQTL,sQTL	1
+174	Neoplasms	eQTL	2
+174	Neoplasms	sQTL	1
+174.11	Neoplasms	eQTL	3
+401	Circulatory_system	eQTL	2
+401	Circulatory_system	eQTL,sQTL	1
+401.1	Circulatory_system	eQTL	2
+401.1	Circulatory_system	eQTL,sQTL	1
+401.2	Circulatory_system	eQTL	1
+401.2	Circulatory_system	eQTL,sQTL	2
+401.21	Circulatory_system	eQTL	1
+401.21	Circulatory_system	eQTL,sQTL	2
+427.21	Circulatory_system	eQTL	2
+427.21	Circulatory_system	sQTL	1
+151	Neoplasms	eQTL,sQTL	2
+174.1	Neoplasms	eQTL	2
+218	Neoplasms	eQTL	1
+218	Neoplasms	eQTL,sQTL	1
+218.1	Neoplasms	eQTL	1
+218.1	Neoplasms	eQTL,sQTL	1
+427.2	Circulatory_system	eQTL	1
+427.2	Circulatory_system	sQTL	1
+433	Circulatory_system	eQTL	2
+153	Neoplasms	eQTL	1
+199	Neoplasms	eQTL	1
+225	Neoplasms	eQTL,sQTL	1
+427	Circulatory_system	sQTL	1
+427.3	Circulatory_system	eQTL	1
+555	Digestive	eQTL	3
+555	Digestive	eQTL,sQTL	5
+555	Digestive	sQTL	3
+555.1	Digestive	eQTL	3
+555.1	Digestive	eQTL,sQTL	3
+555.1	Digestive	sQTL	4
+555.2	Digestive	eQTL	2
+555.2	Digestive	eQTL,sQTL	3
+531	Digestive	eQTL	1
+531	Digestive	eQTL,sQTL	3
+531.3	Digestive	eQTL,sQTL	3
+531.2	Digestive	eQTL	1
+531.2	Digestive	eQTL,sQTL	1
+573	Digestive	eQTL,sQTL	1
+574.1	Digestive	eQTL	1
+695	Dermatologic	eQTL	1
+695	Dermatologic	sQTL	1
+695.4	Dermatologic	eQTL	1
+695.4	Dermatologic	sQTL	1
+695.42	Dermatologic	eQTL	1
+695.42	Dermatologic	sQTL	1
+696	Dermatologic	eQTL	1
+696	Dermatologic	eQTL,sQTL	1
+696.4	Dermatologic	eQTL	1
+696.4	Dermatologic	eQTL,sQTL	1
+696.41	Dermatologic	eQTL	1
+696.41	Dermatologic	eQTL,sQTL	1
+709	Dermatologic	eQTL	1
+709	Dermatologic	sQTL	1
+939	Dermatologic	eQTL,sQTL	1
+939	Dermatologic	sQTL	1
+709.2	Dermatologic	sQTL	1
+947	Dermatologic	eQTL	1
+070.2	Infectious_diseases	eQTL	4
+070.2	Infectious_diseases	sQTL	1
+594	Genitourinary	eQTL	3
+594	Genitourinary	sQTL	1
+365	Sense_organs	eQTL,sQTL	1
+365	Sense_organs	sQTL	1
+070	Infectious_diseases	eQTL	1
+362	Sense_organs	eQTL	1
+362.2	Sense_organs	eQTL	1
+362.29	Sense_organs	eQTL	1
+386	Sense_organs	eQTL	1
+386.2	Sense_organs	eQTL	1
+386.3	Sense_organs	eQTL	1
+386.9	Sense_organs	eQTL	1
+594.1	Genitourinary	eQTL	1
+594.3	Genitourinary	eQTL	1
+599.2	Genitourinary	sQTL	1
+600	Genitourinary	eQTL,sQTL	1
+495	Respiratory	eQTL	1
+495	Respiratory	eQTL,sQTL	2
+495	Respiratory	sQTL	1
+496	Respiratory	eQTL	1
+317	Mental_disorders	eQTL	1
+317	Mental_disorders	eQTL,sQTL	1
+317.1	Mental_disorders	eQTL	1
+317.1	Mental_disorders	eQTL,sQTL	1
+332	Neurological	eQTL	1
+332	Neurological	eQTL,sQTL	1
+714.1	Musculoskeletal	eQTL	1
+714.1	Musculoskeletal	eQTL,sQTL	1
+282	Hematopoietic	eQTL,sQTL	1
+285	Hematopoietic	sQTL	1
+790.6	Symptoms	sQTL	1
