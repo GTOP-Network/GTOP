@@ -1,0 +1,34 @@
+tissue	tissue_label	tissue_group	all_count
+Skin	Skin	GTEx-matched tissue	31848
+Spleen	Spleen	GTEx-matched tissue	29275
+Adipose	Adipose	GTEx-matched tissue	27678
+Esophagus	Esophagus	GTEx-matched tissue	27163
+Gallbladder	Gallbladder	Novel tissue	24591
+Adrenal_Gland	Adrenal gland	GTEx-matched tissue	24484
+Whole_Blood	Whole blood	GTEx-matched tissue	24088
+Stomach	Stomach	GTEx-matched tissue	24061
+Heart_Tricuspid_Valve	Heart tricuspid valve	Novel tissue	23364
+Diaphragm	Diaphragm	Novel tissue	22662
+Muscle	Muscle	GTEx-matched tissue	21961
+Lung_Base	Lung base	GTEx-matched tissue	21832
+Small_Intestine	Small intestine	GTEx-matched tissue	21472
+Heart_Left_Atrium	Heart left atrium	Novel tissue	21292
+Heart_Mitral_Valve	Heart mitral valve	Novel tissue	21106
+Prostate	Prostate	GTEx-matched tissue	19432
+Heart_Right_Ventricle	Heart right ventricle	Novel tissue	19106
+Heart_Right_Atrium	Heart right atrium	GTEx-matched tissue	19080
+Colon	Colon	GTEx-matched tissue	18840
+Liver	Liver	GTEx-matched tissue	18736
+Heart_Left_Ventricle	Heart left ventricle	GTEx-matched tissue	17221
+Thoracic_Aorta	Thoracic aorta	GTEx-matched tissue	15265
+Pancreas_Body	Pancreas body	GTEx-matched tissue	14994
+Aortic_Arch	Aortic arch	Novel tissue	14005
+Lymph_node	Lymph node	Novel tissue	13812
+Lung_Apex	Lung apex	GTEx-matched tissue	10939
+Uterus	Uterus	GTEx-matched tissue	9547
+Ovary	Ovary	GTEx-matched tissue	9157
+Abdominal_Aorta	Abdominal aorta	Novel tissue	8231
+Pancreas_Head	Pancreas head	GTEx-matched tissue	7984
+Pancreas_Tail	Pancreas tail	GTEx-matched tissue	7814
+Common_Iliac_Artery	Common iliac artery	Novel tissue	6716
+Trachea	Trachea	Novel tissue	5430

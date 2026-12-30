@@ -1,0 +1,373 @@
+gwas_name	Category	symbol	combined	color	node
+Dizziness and giddiness (Light-headedness and vertigo)	Sense_organs	C5orf22	Peripheral_or_central_vertigo	#f27830	Sense_organs/Peripheral_or_central_vertigo/C5orf22
+Vertiginous syndromes and other disorders of vestibular system	Sense_organs	C5orf22	Peripheral_or_central_vertigo	#f27830	Sense_organs/Peripheral_or_central_vertigo/C5orf22
+Peripheral or central vertigo	Sense_organs	C5orf22	Peripheral_or_central_vertigo	#f27830	Sense_organs/Peripheral_or_central_vertigo/C5orf22
+Alcohol-related disorders	Mental_disorders	BRAP	Alcohol-related_disorders	#f27830	Mental_disorders/Alcohol-related_disorders/BRAP
+Angina pectoris	Circulatory_system	BRAP	Angina pectoris	#f27830	Circulatory_system/Angina pectoris/BRAP
+Cancer of esophagus	Neoplasms	BRAP	Esophageal	#f27830	Neoplasms/Esophageal/BRAP
+Gout	Endocrine_metabolic	BRAP	Gout	#f27830	Endocrine_metabolic/Gout/BRAP
+Myocardial infarction	Circulatory_system	BRAP	Myocardial Infarction	#f27830	Circulatory_system/Myocardial Infarction/BRAP
+Graves' disease	Endocrine_metabolic	CD40	Graves' disease	#f27830	Endocrine_metabolic/Graves' disease/CD40
+Viral hepatitis B	Infectious_diseases	CD40	Viral_hepatitis	#f27830	Infectious_diseases/Viral_hepatitis/CD40
+Inflammatory bowel disease	Digestive	ADAP1	Inflammatory bowel disease	#f27830	Digestive/Inflammatory bowel disease/ADAP1
+Myocardial infarction	Circulatory_system	LIPA	Myocardial Infarction	#f27830	Circulatory_system/Myocardial Infarction/LIPA
+Uterine leiomyoma	Neoplasms	STN1	Uterine_leiomyoma	#f27830	Neoplasms/Uterine_leiomyoma/STN1
+Dizziness and giddiness (Light-headedness and vertigo)	Sense_organs	DROSHA	Peripheral_or_central_vertigo	#f27830	Sense_organs/Peripheral_or_central_vertigo/DROSHA
+Vertiginous syndromes and other disorders of vestibular system	Sense_organs	DROSHA	Peripheral_or_central_vertigo	#f27830	Sense_organs/Peripheral_or_central_vertigo/DROSHA
+Parkinsons disease	Neurological	RAB29	Parkinsons disease	#f27830	Neurological/Parkinsons disease/RAB29
+Myocardial infarction	Circulatory_system	TCF21	Myocardial Infarction	#f27830	Circulatory_system/Myocardial Infarction/TCF21
+Prostate cancer	Neoplasms	LDAH	Prostate_cancer	#f27830	Neoplasms/Prostate_cancer/LDAH
+Type 2 diabetes	Endocrine_metabolic	SIX3	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/SIX3
+Gout	Endocrine_metabolic	TCHP	Gout	#f27830	Endocrine_metabolic/Gout/TCHP
+Graves' disease	Endocrine_metabolic	TCHP	Graves' disease	#f27830	Endocrine_metabolic/Graves' disease/TCHP
+Angina pectoris	Circulatory_system	TCHP	Angina pectoris	#f27830	Circulatory_system/Angina pectoris/TCHP
+Type 2 diabetes	Endocrine_metabolic	NUS1	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/NUS1
+Type 2 diabetes	Endocrine_metabolic	AP3S2	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/AP3S2
+Essential hypertension	Circulatory_system	CIB4	Hypertension	#f27830	Circulatory_system/Hypertension/CIB4
+Hypertension	Circulatory_system	CIB4	Hypertension	#f27830	Circulatory_system/Hypertension/CIB4
+Hypertensive heart and/or renal disease	Circulatory_system	CIB4	Hypertension	#f27830	Circulatory_system/Hypertension/CIB4
+Hypertensive heart disease	Circulatory_system	CIB4	Hypertension	#f27830	Circulatory_system/Hypertension/CIB4
+Other hypertensive complications	Circulatory_system	CIB4	Hypertension	#f27830	Circulatory_system/Hypertension/CIB4
+Diabetes mellitus	Endocrine_metabolic	ZNF208	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ZNF208
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	ZNF208	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ZNF208
+Type 2 diabetes	Endocrine_metabolic	ZNF208	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ZNF208
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	ZNF208	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ZNF208
+Type 2 diabetes with neurological manifestations	Endocrine_metabolic	ZNF208	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ZNF208
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	ZNF208	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ZNF208
+Type 2 diabetes with renal manifestations	Endocrine_metabolic	ZNF208	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ZNF208
+Graves' disease	Endocrine_metabolic	FCRL3	Graves' disease	#f27830	Endocrine_metabolic/Graves' disease/FCRL3
+Urticaria	Dermatologic	STIM1	Urticaria	#f27830	Dermatologic/Urticaria/STIM1
+Type 2 diabetes	Endocrine_metabolic	SLC16A11	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/SLC16A11
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	SLC16A11	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/SLC16A11
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	SLC16A11	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/SLC16A11
+Disorders of lipoid metabolism	Endocrine_metabolic	ABO	Hyperlipidemia	#f27830	Endocrine_metabolic/Hyperlipidemia/ABO
+Hyperlipidemia	Endocrine_metabolic	ABO	Hyperlipidemia	#f27830	Endocrine_metabolic/Hyperlipidemia/ABO
+Mixed hyperlipidemia	Endocrine_metabolic	ABO	Hyperlipidemia	#f27830	Endocrine_metabolic/Hyperlipidemia/ABO
+Duodenal ulcer	Digestive	ABO	Peptic_ulcer	#f27830	Digestive/Peptic_ulcer/ABO
+Peptic ulcer (excl. esophageal)	Digestive	ABO	Peptic_ulcer	#f27830	Digestive/Peptic_ulcer/ABO
+Hypercholesterolemia	Endocrine_metabolic	ABO	Hyperlipidemia	#f27830	Endocrine_metabolic/Hyperlipidemia/ABO
+Unspecified disorder of lipoid metabolism	Endocrine_metabolic	ABO	Hyperlipidemia	#f27830	Endocrine_metabolic/Hyperlipidemia/ABO
+Uterine leiomyoma	Neoplasms	BET1L	Uterine_leiomyoma	#f27830	Neoplasms/Uterine_leiomyoma/BET1L
+Ulcerative colitis	Digestive	RNF186	Ulcerative colitis	#f27830	Digestive/Ulcerative colitis/RNF186
+Ulcerative colitis	Digestive	TNFSF15	Ulcerative colitis	#f27830	Digestive/Ulcerative colitis/TNFSF15
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	CAMK1D	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/CAMK1D
+Type 2 diabetes	Endocrine_metabolic	CCDC9B	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/CCDC9B
+Asthma	Respiratory	RPS26	Asthma	#f27830	Respiratory/Asthma/RPS26
+Other disorders of liver	Digestive	HSD17B11	Other_disorders_of_liver	#f27830	Digestive/Other_disorders_of_liver/HSD17B11
+Prostate cancer	Neoplasms	ZMIZ1-AS1	Prostate_cancer	#f27830	Neoplasms/Prostate_cancer/ZMIZ1-AS1
+Type 2 diabetes	Endocrine_metabolic	ENSG00000225156	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000225156
+Cerebrovascular disease	Circulatory_system	ENSG00000225378	Cerebrovascular disease	#f27830	Circulatory_system/Cerebrovascular disease/ENSG00000225378
+Essential hypertension	Circulatory_system	ENSG00000225378	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000225378
+Hypertension	Circulatory_system	ENSG00000225378	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000225378
+Hypertensive heart and/or renal disease	Circulatory_system	ENSG00000225378	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000225378
+Hypertensive heart disease	Circulatory_system	ENSG00000225378	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000225378
+Other hypertensive complications	Circulatory_system	ENSG00000225378	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000225378
+Glaucoma	Sense_organs	ENSG00000226334	Glaucoma	#f27830	Sense_organs/Glaucoma/ENSG00000226334
+Type 2 diabetes	Endocrine_metabolic	SIX3-AS1	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/SIX3-AS1
+Brugada syndrome	Circulatory_system	HEY2-AS1	Brugada syndrome	#f27830	Circulatory_system/Brugada syndrome/HEY2-AS1
+Type 2 diabetes	Endocrine_metabolic	ARPIN-AP3S2	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ARPIN-AP3S2
+Type 2 diabetes	Endocrine_metabolic	ENSG00000260196	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000260196
+Psoriasis	Dermatologic	ENSG00000262580	Psoriasis	#f27830	Dermatologic/Psoriasis/ENSG00000262580
+Psoriasis and related disorders	Dermatologic	ENSG00000262580	Psoriasis	#f27830	Dermatologic/Psoriasis/ENSG00000262580
+Psoriasis vulgaris	Dermatologic	ENSG00000262580	Psoriasis	#f27830	Dermatologic/Psoriasis/ENSG00000262580
+Prostate cancer	Neoplasms	MSMB	Prostate_cancer	#f27830	Neoplasms/Prostate_cancer/MSMB
+Diabetes mellitus	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Polyneuropathy in diabetes	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Type 2 diabetes	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Type 2 diabetes with neurological manifestations	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Type 2 diabetes with renal manifestations	Endocrine_metabolic	ENSG00000268240	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000268240
+Uterine leiomyoma	Neoplasms	ENSG00000273485	Uterine_leiomyoma	#f27830	Neoplasms/Uterine_leiomyoma/ENSG00000273485
+Type 2 diabetes	Endocrine_metabolic	ENSG00000279377	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/ENSG00000279377
+Degeneration of macula and posterior pole of retina	Sense_organs	ENSG00000285955	Macular_degeneration	#f27830	Sense_organs/Macular_degeneration/ENSG00000285955
+Macular degeneration (senile) of retina NOS	Sense_organs	ENSG00000285955	Macular_degeneration	#f27830	Sense_organs/Macular_degeneration/ENSG00000285955
+Other retinal disorders	Sense_organs	ENSG00000285955	Other retinal disorders	#f27830	Sense_organs/Other retinal disorders/ENSG00000285955
+Cancer of stomach	Neoplasms	GBA1LP	Cancer_of_stomach	#f27830	Neoplasms/Cancer_of_stomach/GBA1LP
+Cerebrovascular disease	Circulatory_system	ENSG00000295291	Cerebrovascular disease	#f27830	Circulatory_system/Cerebrovascular disease/ENSG00000295291
+Essential hypertension	Circulatory_system	ENSG00000295291	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000295291
+Hypertension	Circulatory_system	ENSG00000295291	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000295291
+Hypertensive heart and/or renal disease	Circulatory_system	ENSG00000295291	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000295291
+Hypertensive heart disease	Circulatory_system	ENSG00000295291	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000295291
+Other hypertensive complications	Circulatory_system	ENSG00000295291	Hypertension	#f27830	Circulatory_system/Hypertension/ENSG00000295291
+Diabetes mellitus	Endocrine_metabolic	GTOPG000003023	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000003023
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	GTOPG000003023	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000003023
+Type 2 diabetes	Endocrine_metabolic	GTOPG000003023	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000003023
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	GTOPG000003023	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000003023
+Type 2 diabetes with neurological manifestations	Endocrine_metabolic	GTOPG000003023	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000003023
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	GTOPG000003023	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000003023
+Type 2 diabetes with renal manifestations	Endocrine_metabolic	GTOPG000003023	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000003023
+Psoriasis	Dermatologic	GTOPG000004000	Psoriasis	#f27830	Dermatologic/Psoriasis/GTOPG000004000
+Psoriasis and related disorders	Dermatologic	GTOPG000004000	Psoriasis	#f27830	Dermatologic/Psoriasis/GTOPG000004000
+Psoriasis vulgaris	Dermatologic	GTOPG000004000	Psoriasis	#f27830	Dermatologic/Psoriasis/GTOPG000004000
+Diabetes mellitus	Endocrine_metabolic	GTOPG000004172	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000004172
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	GTOPG000004172	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000004172
+Type 2 diabetes	Endocrine_metabolic	GTOPG000004172	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000004172
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	GTOPG000004172	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000004172
+Type 2 diabetes with neurological manifestations	Endocrine_metabolic	GTOPG000004172	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000004172
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	GTOPG000004172	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000004172
+Type 2 diabetes with renal manifestations	Endocrine_metabolic	GTOPG000004172	Diabetes_mellitus	#f27830	Endocrine_metabolic/Diabetes_mellitus/GTOPG000004172
+Other disorders of liver	Digestive	GTOPG000004653	Other_disorders_of_liver	#f27830	Digestive/Other_disorders_of_liver/GTOPG000004653
+Gastric ulcer	Digestive	GNAS	Gastric ulcer	#1d73b6	Digestive/Gastric ulcer/GNAS
+Gout	Endocrine_metabolic	GNAS	Gout	#1d73b6	Endocrine_metabolic/Gout/GNAS
+Peptic ulcer (excl. esophageal)	Digestive	GNAS	Peptic_ulcer	#1d73b6	Digestive/Peptic_ulcer/GNAS
+Atrial fibrillation	Circulatory_system	BRAP	Atrial_fibrillation	#1d73b6	Circulatory_system/Atrial_fibrillation/BRAP
+Cerebrovascular disease	Circulatory_system	BRAP	Cerebrovascular disease	#1d73b6	Circulatory_system/Cerebrovascular disease/BRAP
+Colorectal cancer	Neoplasms	BRAP	Colorectal_cancer	#1d73b6	Neoplasms/Colorectal_cancer/BRAP
+Graves' disease	Endocrine_metabolic	BRAP	Graves' disease	#1d73b6	Endocrine_metabolic/Graves' disease/BRAP
+Type 2 diabetes	Endocrine_metabolic	BRAP	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/BRAP
+Crohn’s disease	Digestive	ADAP1	Crohn’s disease	#1d73b6	Digestive/Crohn’s disease/ADAP1
+Neoplasm of uncertain behavior	Neoplasms	STN1	Neoplasm of uncertain behavior	#1d73b6	Neoplasms/Neoplasm of uncertain behavior/STN1
+Thyroid cancer	Neoplasms	STN1	Thyroid_cancer	#1d73b6	Neoplasms/Thyroid_cancer/STN1
+Angina pectoris	Circulatory_system	TCF21	Angina pectoris	#1d73b6	Circulatory_system/Angina pectoris/TCF21
+Type 2 diabetes	Endocrine_metabolic	KCNK17	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/KCNK17
+Disorders of lipoid metabolism	Endocrine_metabolic	SORT1	Hyperlipidemia	#1d73b6	Endocrine_metabolic/Hyperlipidemia/SORT1
+Hypercholesterolemia	Endocrine_metabolic	SORT1	Hyperlipidemia	#1d73b6	Endocrine_metabolic/Hyperlipidemia/SORT1
+Hyperlipidemia	Endocrine_metabolic	SORT1	Hyperlipidemia	#1d73b6	Endocrine_metabolic/Hyperlipidemia/SORT1
+Mixed hyperlipidemia	Endocrine_metabolic	SORT1	Hyperlipidemia	#1d73b6	Endocrine_metabolic/Hyperlipidemia/SORT1
+Unspecified disorder of lipoid metabolism	Endocrine_metabolic	SORT1	Hyperlipidemia	#1d73b6	Endocrine_metabolic/Hyperlipidemia/SORT1
+Atrial fibrillation	Circulatory_system	PPFIA4	Atrial_fibrillation	#1d73b6	Circulatory_system/Atrial_fibrillation/PPFIA4
+Atrial fibrillation and flutter	Circulatory_system	PPFIA4	Atrial_fibrillation	#1d73b6	Circulatory_system/Atrial_fibrillation/PPFIA4
+Parkinsons disease	Neurological	SNCA	Parkinsons disease	#1d73b6	Neurological/Parkinsons disease/SNCA
+Cerebrovascular disease	Circulatory_system	CIB4	Cerebrovascular disease	#1d73b6	Circulatory_system/Cerebrovascular disease/CIB4
+Type 2 diabetes	Endocrine_metabolic	C12orf43	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/C12orf43
+Calculus of kidney	Genitourinary	CLDN14	Calculus_of_kidney	#1d73b6	Genitourinary/Calculus_of_kidney/CLDN14
+Calculus of ureter	Genitourinary	CLDN14	Urinary_calculus	#1d73b6	Genitourinary/Urinary_calculus/CLDN14
+Urinary calculus	Genitourinary	CLDN14	Urinary_calculus	#1d73b6	Genitourinary/Urinary_calculus/CLDN14
+Disorders of lipoid metabolism	Endocrine_metabolic	BSND	Hyperlipidemia	#1d73b6	Endocrine_metabolic/Hyperlipidemia/BSND
+Hyperlipidemia	Endocrine_metabolic	BSND	Hyperlipidemia	#1d73b6	Endocrine_metabolic/Hyperlipidemia/BSND
+Cancer of stomach	Neoplasms	PSCA	Cancer_of_stomach	#1d73b6	Neoplasms/Cancer_of_stomach/PSCA
+Urinary calculus	Genitourinary	RGS14	Urinary_calculus	#1d73b6	Genitourinary/Urinary_calculus/RGS14
+Benign neoplasm of brain and other parts of nervous system	Neoplasms	BET1L	Benign neoplasm of brain	#1d73b6	Neoplasms/Benign neoplasm of brain/BET1L
+Hyperplasia of prostate	Genitourinary	BET1L	Hyperplasia of prostate	#1d73b6	Genitourinary/Hyperplasia of prostate/BET1L
+Thyroid cancer	Neoplasms	BET1L	Thyroid_cancer	#1d73b6	Neoplasms/Thyroid_cancer/BET1L
+Angina pectoris	Circulatory_system	BET1L	Angina pectoris	#1d73b6	Circulatory_system/Angina pectoris/BET1L
+Inflammatory bowel disease	Digestive	RNF186	Inflammatory bowel disease	#1d73b6	Digestive/Inflammatory bowel disease/RNF186
+Breast cancer female	Neoplasms	APOBEC3B	Breast_cancer	#1d73b6	Neoplasms/Breast_cancer/APOBEC3B
+Malignant neoplasm of female breast	Neoplasms	APOBEC3B	Breast_cancer	#1d73b6	Neoplasms/Breast_cancer/APOBEC3B
+Psoriasis	Dermatologic	SGSH	Psoriasis	#1d73b6	Dermatologic/Psoriasis/SGSH
+Psoriasis and related disorders	Dermatologic	SGSH	Psoriasis	#1d73b6	Dermatologic/Psoriasis/SGSH
+Psoriasis vulgaris	Dermatologic	SGSH	Psoriasis	#1d73b6	Dermatologic/Psoriasis/SGSH
+Crohn’s disease	Digestive	TNFSF15	Crohn’s disease	#1d73b6	Digestive/Crohn’s disease/TNFSF15
+Inflammatory bowel disease	Digestive	TNFSF15	Inflammatory bowel disease	#1d73b6	Digestive/Inflammatory bowel disease/TNFSF15
+Type 2 diabetes	Endocrine_metabolic	RGMA	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/RGMA
+Breast cancer	Neoplasms	ZNF703	Breast_cancer	#1d73b6	Neoplasms/Breast_cancer/ZNF703
+Breast cancer female	Neoplasms	ZNF703	Breast_cancer	#1d73b6	Neoplasms/Breast_cancer/ZNF703
+Malignant neoplasm of female breast	Neoplasms	ZNF703	Breast_cancer	#1d73b6	Neoplasms/Breast_cancer/ZNF703
+Gout	Endocrine_metabolic	MUC1	Gout	#1d73b6	Endocrine_metabolic/Gout/MUC1
+Gout and other crystal arthropathies	Endocrine_metabolic	MUC1	Gout	#1d73b6	Endocrine_metabolic/Gout/MUC1
+Gouty arthropathy	Endocrine_metabolic	MUC1	Gout	#1d73b6	Endocrine_metabolic/Gout/MUC1
+Hypertensive heart and/or renal disease	Circulatory_system	MUC1	Hypertension	#1d73b6	Circulatory_system/Hypertension/MUC1
+Hypertensive heart disease	Circulatory_system	MUC1	Hypertension	#1d73b6	Circulatory_system/Hypertension/MUC1
+Viral hepatitis B	Infectious_diseases	TNFRSF18	Viral_hepatitis	#1d73b6	Infectious_diseases/Viral_hepatitis/TNFRSF18
+Type 2 diabetes	Endocrine_metabolic	NCR3LG1	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/NCR3LG1
+Graves' disease	Endocrine_metabolic	IGLV3-21	Graves' disease	#1d73b6	Endocrine_metabolic/Graves' disease/IGLV3-21
+Thyrotoxicosis with or without goiter	Endocrine_metabolic	IGLV3-21	Thyrotoxicosis_with_or_without_goiter	#1d73b6	Endocrine_metabolic/Thyrotoxicosis_with_or_without_goiter/IGLV3-21
+Type 2 diabetes	Endocrine_metabolic	ENSG00000214248	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000214248
+Calculus of kidney	Genitourinary	MEMO1P1	Calculus_of_kidney	#1d73b6	Genitourinary/Calculus_of_kidney/MEMO1P1
+Calculus of ureter	Genitourinary	MEMO1P1	Urinary_calculus	#1d73b6	Genitourinary/Urinary_calculus/MEMO1P1
+Urinary calculus	Genitourinary	MEMO1P1	Urinary_calculus	#1d73b6	Genitourinary/Urinary_calculus/MEMO1P1
+Essential hypertension	Circulatory_system	HOTTIP	Hypertension	#1d73b6	Circulatory_system/Hypertension/HOTTIP
+Hypertension	Circulatory_system	HOTTIP	Hypertension	#1d73b6	Circulatory_system/Hypertension/HOTTIP
+Other hypertensive complications	Circulatory_system	HOTTIP	Hypertension	#1d73b6	Circulatory_system/Hypertension/HOTTIP
+Cholelithiasis	Digestive	EEF1A1P45	Cholelithiasis	#1d73b6	Digestive/Cholelithiasis/EEF1A1P45
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	SCAANT1	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/SCAANT1
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	ENSG00000285994	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000285994
+Diabetic retinopathy	Endocrine_metabolic	ENSG00000285994	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000285994
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	ENSG00000285994	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000285994
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	ENSG00000285994	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000285994
+Diabetic retinopathy	Endocrine_metabolic	ENSG00000289395	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000289395
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	ENSG00000289395	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000289395
+Type 2 diabetes	Endocrine_metabolic	ENSG00000302610	Diabetes_mellitus	#1d73b6	Endocrine_metabolic/Diabetes_mellitus/ENSG00000302610
+Essential hypertension	Circulatory_system	GTOPG000002128	Hypertension	#1d73b6	Circulatory_system/Hypertension/GTOPG000002128
+Hypertension	Circulatory_system	GTOPG000002128	Hypertension	#1d73b6	Circulatory_system/Hypertension/GTOPG000002128
+Other hypertensive complications	Circulatory_system	GTOPG000002128	Hypertension	#1d73b6	Circulatory_system/Hypertension/GTOPG000002128
+disorders of pancreatic internal secretion	Endocrine_metabolic	GTOPG000004172	disorders_of_pancreatic_internal_secretion	#1d73b6	Endocrine_metabolic/disorders_of_pancreatic_internal_secretion/GTOPG000004172
+Other hypertensive complications	Circulatory_system	ST7L	Hypertension	#6dc2d2	Circulatory_system/Hypertension/ST7L
+Crohn’s disease	Digestive	RNASET2	Crohn’s disease	#6dc2d2	Digestive/Crohn’s disease/RNASET2
+Rheumatoid arthritis	Musculoskeletal	RNASET2	Rheumatoid arthritis	#6dc2d2	Musculoskeletal/Rheumatoid arthritis/RNASET2
+Inflammatory bowel disease	Digestive	RNASET2	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/RNASET2
+Inflammatory bowel disease	Digestive	TUBG2	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/TUBG2
+Type 2 diabetes	Endocrine_metabolic	RAP1GAP	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/RAP1GAP
+Asthma	Respiratory	IL4R	Asthma	#6dc2d2	Respiratory/Asthma/IL4R
+Gout	Endocrine_metabolic	RPH3A	Gout	#6dc2d2	Endocrine_metabolic/Gout/RPH3A
+Myocardial infarction	Circulatory_system	RPH3A	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/RPH3A
+Alcohol-related disorders	Mental_disorders	RPH3A	Alcohol-related_disorders	#6dc2d2	Mental_disorders/Alcohol-related_disorders/RPH3A
+Psoriasis	Dermatologic	PPP2R3C	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/PPP2R3C
+Psoriasis and related disorders	Dermatologic	PPP2R3C	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/PPP2R3C
+Psoriasis vulgaris	Dermatologic	PPP2R3C	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/PPP2R3C
+Duodenal ulcer	Digestive	GGT1	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/GGT1
+Peptic ulcer (excl. esophageal)	Digestive	GGT1	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/GGT1
+Psoriasis vulgaris	Dermatologic	PRORP	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/PRORP
+Psoriasis	Dermatologic	PRORP	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/PRORP
+Psoriasis and related disorders	Dermatologic	PRORP	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/PRORP
+Hereditary hemolytic anemias	Hematopoietic	NPRL3	Hereditary_hemolytic_anemias	#6dc2d2	Hematopoietic/Hereditary_hemolytic_anemias/NPRL3
+Crohn’s disease	Digestive	ADAP1	Crohn’s disease	#6dc2d2	Digestive/Crohn’s disease/ADAP1
+Inflammatory bowel disease	Digestive	CNTNAP1	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/CNTNAP1
+Gout	Endocrine_metabolic	NRXN2	Gout	#6dc2d2	Endocrine_metabolic/Gout/NRXN2
+Myocardial infarction	Circulatory_system	KCTD10	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/KCTD10
+Angina pectoris	Circulatory_system	BTN3A3	Angina pectoris	#6dc2d2	Circulatory_system/Angina pectoris/BTN3A3
+Graves' disease	Endocrine_metabolic	BTN3A3	Graves' disease	#6dc2d2	Endocrine_metabolic/Graves' disease/BTN3A3
+Myocardial infarction	Circulatory_system	BTN3A3	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/BTN3A3
+Rheumatoid arthritis	Musculoskeletal	BTN3A3	Rheumatoid arthritis	#6dc2d2	Musculoskeletal/Rheumatoid arthritis/BTN3A3
+Prostate cancer	Neoplasms	OTX1	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/OTX1
+Atopic/contact dermatitis due to other or unspecified	Dermatologic	IL18RAP	Atopic	#6dc2d2	Dermatologic/Atopic/IL18RAP
+Angina pectoris	Circulatory_system	TCF21	Angina pectoris	#6dc2d2	Circulatory_system/Angina pectoris/TCF21
+Gout	Endocrine_metabolic	ABCG2	Gout	#6dc2d2	Endocrine_metabolic/Gout/ABCG2
+Gout and other crystal arthropathies	Endocrine_metabolic	ABCG2	Gout	#6dc2d2	Endocrine_metabolic/Gout/ABCG2
+Gouty arthropathy	Endocrine_metabolic	ABCG2	Gout	#6dc2d2	Endocrine_metabolic/Gout/ABCG2
+Hereditary hemolytic anemias	Hematopoietic	PGAP6	Hereditary_hemolytic_anemias	#6dc2d2	Hematopoietic/Hereditary_hemolytic_anemias/PGAP6
+Cancer of stomach	Neoplasms	THEM6	Cancer_of_stomach	#6dc2d2	Neoplasms/Cancer_of_stomach/THEM6
+Duodenal ulcer	Digestive	THEM6	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/THEM6
+Gastric ulcer	Digestive	THEM6	Gastric ulcer	#6dc2d2	Digestive/Gastric ulcer/THEM6
+Peptic ulcer (excl. esophageal)	Digestive	THEM6	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/THEM6
+Asthma	Respiratory	STARD3	Asthma	#6dc2d2	Respiratory/Asthma/STARD3
+Brugada syndrome	Circulatory_system	HEY2	Brugada syndrome	#6dc2d2	Circulatory_system/Brugada syndrome/HEY2
+Myocardial infarction	Circulatory_system	TCHP	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/TCHP
+Crohn’s disease	Digestive	TCHP	Crohn’s disease	#6dc2d2	Digestive/Crohn’s disease/TCHP
+Type 2 diabetes	Endocrine_metabolic	MAN2C1	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/MAN2C1
+Type 2 diabetes	Endocrine_metabolic	LRMDA	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/LRMDA
+Diffuse diseases of connective tissue	Dermatologic	FAM167A	SLE	#6dc2d2	Dermatologic/SLE/FAM167A
+Erythematous conditions	Dermatologic	FAM167A	SLE	#6dc2d2	Dermatologic/SLE/FAM167A
+Lupus localized systemic	Dermatologic	FAM167A	SLE	#6dc2d2	Dermatologic/SLE/FAM167A
+Systemic lupus erythematosus	Dermatologic	FAM167A	SLE	#6dc2d2	Dermatologic/SLE/FAM167A
+Viral hepatitis B	Infectious_diseases	FAM167A	Viral_hepatitis	#6dc2d2	Infectious_diseases/Viral_hepatitis/FAM167A
+Thyroid cancer	Neoplasms	NRG1	Thyroid_cancer	#6dc2d2	Neoplasms/Thyroid_cancer/NRG1
+Type 2 diabetes	Endocrine_metabolic	STEAP2	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/STEAP2
+Gout	Endocrine_metabolic	GBA1LP	Gout	#6dc2d2	Endocrine_metabolic/Gout/GBA1LP
+Asthma	Respiratory	PGAP3	Asthma	#6dc2d2	Respiratory/Asthma/PGAP3
+Hereditary hemolytic anemias	Hematopoietic	SNRNP25	Hereditary_hemolytic_anemias	#6dc2d2	Hematopoietic/Hereditary_hemolytic_anemias/SNRNP25
+Myocardial infarction	Circulatory_system	BORCS7	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/BORCS7
+Essential hypertension	Circulatory_system	BORCS7	Hypertension	#6dc2d2	Circulatory_system/Hypertension/BORCS7
+Hypertension	Circulatory_system	BORCS7	Hypertension	#6dc2d2	Circulatory_system/Hypertension/BORCS7
+Hypertensive heart and/or renal disease	Circulatory_system	BORCS7	Hypertension	#6dc2d2	Circulatory_system/Hypertension/BORCS7
+Other hypertensive complications	Circulatory_system	BORCS7	Hypertension	#6dc2d2	Circulatory_system/Hypertension/BORCS7
+Type 2 diabetes	Endocrine_metabolic	RCCD1	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/RCCD1
+Prostate cancer	Neoplasms	NKX3-1	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/NKX3-1
+Peptic ulcer (excl. esophageal)	Digestive	PSCA	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/PSCA
+Cancer of stomach	Neoplasms	LY6D	Cancer_of_stomach	#6dc2d2	Neoplasms/Cancer_of_stomach/LY6D
+Duodenal ulcer	Digestive	LY6D	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/LY6D
+Gout	Endocrine_metabolic	SLC22A11	Gout	#6dc2d2	Endocrine_metabolic/Gout/SLC22A11
+Type 2 diabetes	Endocrine_metabolic	PRELID1	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/PRELID1
+Cancer of stomach	Neoplasms	THBS3	Cancer_of_stomach	#6dc2d2	Neoplasms/Cancer_of_stomach/THBS3
+Asthma	Respiratory	ORMDL3	Asthma	#6dc2d2	Respiratory/Asthma/ORMDL3
+Alcohol-related disorders	Mental_disorders	HECTD4	Alcohol-related_disorders	#6dc2d2	Mental_disorders/Alcohol-related_disorders/HECTD4
+Chronic obstructive pulmonary disease	Respiratory	HECTD4	Chronic obstructive pulmonary disease	#6dc2d2	Respiratory/Chronic obstructive pulmonary disease/HECTD4
+Type 2 diabetes	Endocrine_metabolic	FAM53A	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/FAM53A
+Myocardial infarction	Circulatory_system	ABO	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/ABO
+Type 2 diabetes	Endocrine_metabolic	ABO	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ABO
+Disorders of lipoid metabolism	Endocrine_metabolic	DOK7	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/DOK7
+Hyperlipidemia	Endocrine_metabolic	DOK7	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/DOK7
+Duodenal ulcer	Digestive	LYNX1	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/LYNX1
+Inflammatory bowel disease	Digestive	TNFSF15	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/TNFSF15
+Inflammatory bowel disease	Digestive	PI4KAP2	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/PI4KAP2
+Ulcerative colitis	Digestive	PI4KAP2	Ulcerative colitis	#6dc2d2	Digestive/Ulcerative colitis/PI4KAP2
+Prostate cancer	Neoplasms	FAM162B	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/FAM162B
+Disorders of lipoid metabolism	Endocrine_metabolic	ANKDD1B	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/ANKDD1B
+Hyperlipidemia	Endocrine_metabolic	ANKDD1B	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/ANKDD1B
+Unspecified disorder of lipoid metabolism	Endocrine_metabolic	ANKDD1B	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/ANKDD1B
+Mixed hyperlipidemia	Endocrine_metabolic	ANKDD1B	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/ANKDD1B
+Type 2 diabetes	Endocrine_metabolic	MAN2A2	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/MAN2A2
+Type 2 diabetes	Endocrine_metabolic	NF1	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/NF1
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	ZNF100	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ZNF100
+Ulcerative colitis	Digestive	ZNF300P1	Ulcerative colitis	#6dc2d2	Digestive/Ulcerative colitis/ZNF300P1
+Crohn’s disease	Digestive	ZNF300P1	Crohn’s disease	#6dc2d2	Digestive/Crohn’s disease/ZNF300P1
+Inflammatory bowel disease	Digestive	ZNF300P1	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/ZNF300P1
+Cancer of esophagus	Neoplasms	ADH4	Esophageal	#6dc2d2	Neoplasms/Esophageal/ADH4
+Myocardial infarction	Circulatory_system	TMEM116	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/TMEM116
+Angina pectoris	Circulatory_system	AS3MT	Angina pectoris	#6dc2d2	Circulatory_system/Angina pectoris/AS3MT
+Myocardial infarction	Circulatory_system	AS3MT	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/AS3MT
+Essential hypertension	Circulatory_system	AS3MT	Hypertension	#6dc2d2	Circulatory_system/Hypertension/AS3MT
+Hypertension	Circulatory_system	AS3MT	Hypertension	#6dc2d2	Circulatory_system/Hypertension/AS3MT
+Hypertensive heart and/or renal disease	Circulatory_system	AS3MT	Hypertension	#6dc2d2	Circulatory_system/Hypertension/AS3MT
+Hypertensive heart disease	Circulatory_system	AS3MT	Hypertension	#6dc2d2	Circulatory_system/Hypertension/AS3MT
+Other hypertensive complications	Circulatory_system	AS3MT	Hypertension	#6dc2d2	Circulatory_system/Hypertension/AS3MT
+Viral hepatitis B	Infectious_diseases	IGSF23	Viral_hepatitis	#6dc2d2	Infectious_diseases/Viral_hepatitis/IGSF23
+Prostate cancer	Neoplasms	ENSG00000226622	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/ENSG00000226622
+Urinary calculus	Genitourinary	NBPF2P	Urinary_calculus	#6dc2d2	Genitourinary/Urinary_calculus/NBPF2P
+Diabetes mellitus	Endocrine_metabolic	ENSG00000228302	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000228302
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	ENSG00000228302	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000228302
+Type 2 diabetes	Endocrine_metabolic	ENSG00000228302	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000228302
+Type 2 diabetes with ketoacidosis	Endocrine_metabolic	ENSG00000228302	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000228302
+Type 2 diabetes with neurological manifestations	Endocrine_metabolic	ENSG00000228302	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000228302
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	ENSG00000228302	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000228302
+Type 2 diabetes with renal manifestations	Endocrine_metabolic	ENSG00000228302	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000228302
+Myocardial infarction	Circulatory_system	ADAM1A	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/ADAM1A
+Hereditary hemolytic anemias	Hematopoietic	DDX11L10	Hereditary_hemolytic_anemias	#6dc2d2	Hematopoietic/Hereditary_hemolytic_anemias/DDX11L10
+Atopic/contact dermatitis due to other or unspecified	Dermatologic	ENSG00000234389	Atopic	#6dc2d2	Dermatologic/Atopic/ENSG00000234389
+Mixed hyperlipidemia	Endocrine_metabolic	LNC-RHL1	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/LNC-RHL1
+Unspecified disorder of lipoid metabolism	Endocrine_metabolic	LNC-RHL1	Hyperlipidemia	#6dc2d2	Endocrine_metabolic/Hyperlipidemia/LNC-RHL1
+Atopic/contact dermatitis due to other or unspecified	Dermatologic	ENSG00000236525	Atopic	#6dc2d2	Dermatologic/Atopic/ENSG00000236525
+Type 2 diabetes	Endocrine_metabolic	ENSG00000236842	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000236842
+Crohn’s disease	Digestive	IRGM	Crohn’s disease	#6dc2d2	Digestive/Crohn’s disease/IRGM
+Inflammatory bowel disease	Digestive	IRGM	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/IRGM
+Ulcerative colitis	Digestive	IRGM	Ulcerative colitis	#6dc2d2	Digestive/Ulcerative colitis/IRGM
+Breast cancer	Neoplasms	ERICH6-AS1	Breast_cancer	#6dc2d2	Neoplasms/Breast_cancer/ERICH6-AS1
+Hereditary hemolytic anemias	Hematopoietic	DECR2	Hereditary_hemolytic_anemias	#6dc2d2	Hematopoietic/Hereditary_hemolytic_anemias/DECR2
+Cancer of esophagus	Neoplasms	ADH1C	Esophageal	#6dc2d2	Neoplasms/Esophageal/ADH1C
+Rheumatoid arthritis	Musculoskeletal	ENSG00000249141	Rheumatoid arthritis	#6dc2d2	Musculoskeletal/Rheumatoid arthritis/ENSG00000249141
+Cancer of stomach	Neoplasms	ENSG00000253196	Cancer_of_stomach	#6dc2d2	Neoplasms/Cancer_of_stomach/ENSG00000253196
+Duodenal ulcer	Digestive	ENSG00000253196	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/ENSG00000253196
+Gastric ulcer	Digestive	ENSG00000253196	Gastric ulcer	#6dc2d2	Digestive/Gastric ulcer/ENSG00000253196
+Peptic ulcer (excl. esophageal)	Digestive	ENSG00000253196	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/ENSG00000253196
+Cancer of stomach	Neoplasms	LNCOC1	Cancer_of_stomach	#6dc2d2	Neoplasms/Cancer_of_stomach/LNCOC1
+Duodenal ulcer	Digestive	LNCOC1	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/LNCOC1
+Peptic ulcer (excl. esophageal)	Digestive	LNCOC1	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/LNCOC1
+Myocardial infarction	Circulatory_system	LINC02732	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/LINC02732
+Crohn’s disease	Digestive	LINC01475	Crohn’s disease	#6dc2d2	Digestive/Crohn’s disease/LINC01475
+Inflammatory bowel disease	Digestive	LINC01475	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/LINC01475
+Ulcerative colitis	Digestive	LINC01475	Ulcerative colitis	#6dc2d2	Digestive/Ulcerative colitis/LINC01475
+Psoriasis	Dermatologic	ENSG00000258790	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/ENSG00000258790
+Psoriasis and related disorders	Dermatologic	ENSG00000258790	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/ENSG00000258790
+Psoriasis vulgaris	Dermatologic	ENSG00000258790	Psoriasis	#6dc2d2	Dermatologic/Psoriasis/ENSG00000258790
+Thyrotoxicosis with or without goiter	Endocrine_metabolic	LINC01229	Thyrotoxicosis_with_or_without_goiter	#6dc2d2	Endocrine_metabolic/Thyrotoxicosis_with_or_without_goiter/LINC01229
+Gout	Endocrine_metabolic	LINC01229	Gout	#6dc2d2	Endocrine_metabolic/Gout/LINC01229
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	VN1R84P	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/VN1R84P
+Myocardial infarction	Circulatory_system	ENSG00000272750	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/ENSG00000272750
+Essential hypertension	Circulatory_system	ENSG00000272912	Hypertension	#6dc2d2	Circulatory_system/Hypertension/ENSG00000272912
+Hypertension	Circulatory_system	ENSG00000272912	Hypertension	#6dc2d2	Circulatory_system/Hypertension/ENSG00000272912
+Myocardial infarction	Circulatory_system	ENSG00000272912	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/ENSG00000272912
+Other hypertensive complications	Circulatory_system	ENSG00000272912	Hypertension	#6dc2d2	Circulatory_system/Hypertension/ENSG00000272912
+Type 2 diabetes	Endocrine_metabolic	SCAANT1	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/SCAANT1
+Diabetes type 2 with peripheral circulatory disorders	Endocrine_metabolic	SCAANT1	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/SCAANT1
+Type 2 diabetes with ophthalmic manifestations	Endocrine_metabolic	SCAANT1	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/SCAANT1
+Duodenal ulcer	Digestive	LYNX1-SLURP2	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/LYNX1-SLURP2
+Duodenal ulcer	Digestive	ENSG00000286070	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/ENSG00000286070
+Peptic ulcer (excl. esophageal)	Digestive	ENSG00000286070	Peptic_ulcer	#6dc2d2	Digestive/Peptic_ulcer/ENSG00000286070
+Prostate cancer	Neoplasms	ENSG00000286480	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/ENSG00000286480
+Type 2 diabetes	Endocrine_metabolic	ENSG00000286715	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000286715
+Cancer of esophagus	Neoplasms	ENSG00000287512	Esophageal	#6dc2d2	Neoplasms/Esophageal/ENSG00000287512
+Gout	Endocrine_metabolic	ENSG00000289034	Gout	#6dc2d2	Endocrine_metabolic/Gout/ENSG00000289034
+Gout and other crystal arthropathies	Endocrine_metabolic	ENSG00000289034	Gout	#6dc2d2	Endocrine_metabolic/Gout/ENSG00000289034
+Gouty arthropathy	Endocrine_metabolic	ENSG00000289034	Gout	#6dc2d2	Endocrine_metabolic/Gout/ENSG00000289034
+Hereditary hemolytic anemias	Hematopoietic	DDX11L16	Hereditary_hemolytic_anemias	#6dc2d2	Hematopoietic/Hereditary_hemolytic_anemias/DDX11L16
+Ulcerative colitis	Digestive	ENSG00000291115	Ulcerative colitis	#6dc2d2	Digestive/Ulcerative colitis/ENSG00000291115
+Inflammatory bowel disease	Digestive	ENSG00000291115	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/ENSG00000291115
+Type 2 diabetes	Endocrine_metabolic	ENSG00000291119	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/ENSG00000291119
+Inflammatory bowel disease	Digestive	ENSG00000293427	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/ENSG00000293427
+Ulcerative colitis	Digestive	ENSG00000293427	Ulcerative colitis	#6dc2d2	Digestive/Ulcerative colitis/ENSG00000293427
+Malignant neoplasm of female breast	Neoplasms	ENSG00000300966	Breast_cancer	#6dc2d2	Neoplasms/Breast_cancer/ENSG00000300966
+Myocardial infarction	Circulatory_system	ENSG00000303683	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/ENSG00000303683
+Prostate cancer	Neoplasms	ENSG00000305148	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/ENSG00000305148
+Nontoxic nodular goiter	Endocrine_metabolic	ENSG00000305611	Nontoxic_nodular_goiter	#6dc2d2	Endocrine_metabolic/Nontoxic_nodular_goiter/ENSG00000305611
+Prostate cancer	Neoplasms	ENSG00000306630	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/ENSG00000306630
+Gouty arthropathy	Endocrine_metabolic	ENSG00000307869	Gout	#6dc2d2	Endocrine_metabolic/Gout/ENSG00000307869
+Gout	Endocrine_metabolic	ENSG00000307869	Gout	#6dc2d2	Endocrine_metabolic/Gout/ENSG00000307869
+Gout and other crystal arthropathies	Endocrine_metabolic	ENSG00000307869	Gout	#6dc2d2	Endocrine_metabolic/Gout/ENSG00000307869
+Myocardial infarction	Circulatory_system	GTOPG000000242	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/GTOPG000000242
+Rheumatoid arthritis	Musculoskeletal	GTOPG000000821	Rheumatoid arthritis	#6dc2d2	Musculoskeletal/Rheumatoid arthritis/GTOPG000000821
+Crohn’s disease	Digestive	GTOPG000000821	Crohn’s disease	#6dc2d2	Digestive/Crohn’s disease/GTOPG000000821
+Inflammatory bowel disease	Digestive	GTOPG000000821	Inflammatory bowel disease	#6dc2d2	Digestive/Inflammatory bowel disease/GTOPG000000821
+Asthma	Respiratory	GTOPG000001309	Asthma	#6dc2d2	Respiratory/Asthma/GTOPG000001309
+Thyroid cancer	Neoplasms	GTOPG000001575	Thyroid_cancer	#6dc2d2	Neoplasms/Thyroid_cancer/GTOPG000001575
+Type 2 diabetes	Endocrine_metabolic	GTOPG000002164	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/GTOPG000002164
+Type 2 diabetes	Endocrine_metabolic	GTOPG000002751	Diabetes_mellitus	#6dc2d2	Endocrine_metabolic/Diabetes_mellitus/GTOPG000002751
+Prostate cancer	Neoplasms	GTOPG000003275	Prostate_cancer	#6dc2d2	Neoplasms/Prostate_cancer/GTOPG000003275
+Angina pectoris	Circulatory_system	GTOPG000005135	Angina pectoris	#6dc2d2	Circulatory_system/Angina pectoris/GTOPG000005135
+Myocardial infarction	Circulatory_system	GTOPG000005135	Myocardial Infarction	#6dc2d2	Circulatory_system/Myocardial Infarction/GTOPG000005135
+Essential hypertension	Circulatory_system	GTOPG000005135	Hypertension	#6dc2d2	Circulatory_system/Hypertension/GTOPG000005135
+Hypertension	Circulatory_system	GTOPG000005135	Hypertension	#6dc2d2	Circulatory_system/Hypertension/GTOPG000005135
+Hypertensive heart and/or renal disease	Circulatory_system	GTOPG000005135	Hypertension	#6dc2d2	Circulatory_system/Hypertension/GTOPG000005135
+Hypertensive heart disease	Circulatory_system	GTOPG000005135	Hypertension	#6dc2d2	Circulatory_system/Hypertension/GTOPG000005135
+Other hypertensive complications	Circulatory_system	GTOPG000005135	Hypertension	#6dc2d2	Circulatory_system/Hypertension/GTOPG000005135

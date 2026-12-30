@@ -1,0 +1,5 @@
+group	component	count
+GTEx-matched tissue	Exclusive transcripts	27349
+GTEx-matched tissue	Shared transcripts	49510
+Uncharacterized tissue	Exclusive transcripts	1792
+Uncharacterized tissue	Shared transcripts	49510
