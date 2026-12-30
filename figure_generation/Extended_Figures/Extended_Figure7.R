@@ -2,7 +2,7 @@
 # Extended Figure-7
 #==================================#
 
-setwd("/path/to/GTOP_code/extend/extend_7")
+setwd("/media/london_A/mengxin/GTOP_code/extend/extend_7")
 
 library(data.table)
 library(tidyverse)
@@ -46,7 +46,9 @@ geovar_test.geovar_binning()
 geovar_plot = GeoVarPlot()
 geovar_plot.add_data_geovar(geovar_test)
 geovar_plot.filter_data()
-geovar_plot.add_cmap()
+geovar_plot.add_cmap(
+    str_labels=["U", "R", "O"],
+    lbl_colors=["black", "black", "white"])
 
 fig, ax = plt.subplots(1, 1, figsize=(3, 6))
 geovar_plot.plot_geovar(ax)
@@ -65,7 +67,7 @@ plt.close()
 
 
 ## Extended Data Fig.7b mash of eQTL portability ---------------------------------------------
-color_vec <- readRDS("input/tissue_colors.RDS")
+color_vec <- readRDS("../../fig-4/input/tissue_color.RDS")
 
 count_df <- fread("./input/ext_Fig7b.txt")
 count_df$type2 <- factor(count_df$type2, levels = c("nominal", "mash"))
