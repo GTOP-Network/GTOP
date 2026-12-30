@@ -79,7 +79,7 @@ p <- ggplot(cv_df, aes(x = K, y = CV)) +
     axis.text = element_text(color = "black"),
     axis.title = element_text(face = "bold", size = 13))
 p
-# Supp.Fig.5d: variant number and length ----------------------------------------
+# Supp.Fig.5d: ADMIXTURE ----------------------------------------
 
 k <- 5
 datap <- read.table(

@@ -16,28 +16,28 @@ dat.m <- fread("./input/Figure S19.txt") %>%
 
 # phased counts
 p1 <- ggplot(dat.m,aes(x=chromosome,y=phased,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p1
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p1
 
 # blocks
 p2 <- ggplot(dat.m,aes(x=chromosome,y=blocks,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p2
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p2
 
 # variant_per_block_avg
 p3 <- ggplot(dat.m,aes(x=chromosome,y=variant_per_block_avg,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() + 
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p3
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p3
 
 # bp_per_block_avg
 p4 <- ggplot(dat.m,aes(x=chromosome,y=bp_per_block_avg,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p4
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p4
 
 # heterozygous_variants
 p5 <- ggplot(dat.m,aes(x=chromosome,y=heterozygous_variants,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a"));p5
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a"));p5
 
 
 # phased fraction
 p6 <- ggplot(dat.m,aes(x=chromosome,y=phased_fraction,color=group)) + geom_boxplot(width=.8,outlier.shape = NA) + theme_pubr() +
-  scale_color_manual(breaks = c("SRS","LRS"),values = c("#7888a4","#a63b2a")) ;p6
+  scale_color_manual(breaks = c("SRS","LRS"),values = c("#48777f","#a63b2a")) ;p6
 
 
 cowplot::plot_grid(p1, p6, p2,p3,p4,p5,ncol=1,align = "v")

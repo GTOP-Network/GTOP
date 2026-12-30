@@ -4,8 +4,8 @@
 #==============================================#
 library(data.table)
 library(ggplot2)
-
-
+library(ggrastr)
+library(ggpubr)
 setwd(
     "/path/to/GTOP_code/supp/supp_fig44.Coloc_information/input"
 )
@@ -48,7 +48,7 @@ ggplot(
         x = "PP4 from naive coloc",
         y = "PP4 from susie coloc",
     ) +
-    theme_pub() +
+    theme_pubr() +
     coord_equal() +
     geom_smooth(
         method = "lm",
@@ -88,7 +88,7 @@ ggplot(
         y = "Count",
         title = "Effect of threshold combinations on count"
     ) +
-    theme_pub() +
+    theme_pubr() +
     theme(
         axis.text.x = element_text(
             angle = 45,

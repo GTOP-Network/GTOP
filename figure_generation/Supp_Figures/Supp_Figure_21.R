@@ -8,7 +8,7 @@ library(ComplexUpset)
 library(tidyverse)
 library(data.table)
 
-setwd("/path/to/GTOP_code/supp/supp_fig21.ASE-longcallR/input")
+setwd("/path/to/GTOP_code/supp/supp_fig21/input")
 
 
 # Supp.Fig.21a --the overlap of genes with significant ASE or ASTS events----------------------------

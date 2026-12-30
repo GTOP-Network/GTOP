@@ -9,13 +9,13 @@ library(patchwork)
 library(ggrastr)
 
 setwd(
-    "/path/to/GTOP_code/supp/supp_fig36.Portability_correction"
+    "/path/to/GTOP_code/supp/supp_fig36"
 )
 
 
 ## Panel A
 color_df <- fread(
-    "input/GMTiP_tissue_code_and_colors.csv"
+    "/path/to/GTOP_code/supp/supp_fig41.Figure.S27-SV-finemap-example-SIGIRR/input/GMTiP_tissue_code_and_colors.csv"
 )
 color_vec <- paste0("#", color_df$Tissue_Color_Code)
 names(color_vec) <- color_df$Tissue

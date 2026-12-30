@@ -55,10 +55,9 @@ ggplot(dat, aes(x=Depth, y=Count, fill=SVTYPE)) +
 
 
 number <- fread("Supp_Fig7c.TR_downsample.txt",header = T)
-number$V3 <- c("5x","10x","15x","20x","25x","30x","35x","40x")
-number$V3 <- factor(number$V3,levels = c("5x","10x","15x","20x","25x","30x","35x","40x"))
+number$coverage <- factor(number$coverage,levels = c("5x","10x","15x","20x","25x","30x","35x","40x"))
 data_long <- number %>%pivot_longer(cols = c(STR_Count, VNTR_Count),names_to = "Type",values_to = "Count")
-ggplot(data_long, aes(x = V3, y = Count, fill = Type)) +
+ggplot(data_long, aes(x = coverage, y = Count, fill = Type)) +
   geom_bar(stat = "identity", position = "stack") +
   scale_fill_manual(values = c("STR_Count" = "#3e669a", "VNTR_Count" = "#ba9fad"),
                     labels = c("STR", "VNTR")) +
@@ -133,6 +132,7 @@ ggplot(ac_df, aes(x = factor(threshold), y = OR)) +
 # Supp.Fig.7h-k lmno: LRS TR mutation pattern ----------------------------------------
 
 #input data include 3 column: TRID TR_Type Mean_TR_CNV_across_GTOP_samples
+# Genotype frequencies and related information for all variant sites are available upon approved data access request.
 ggplot(LRS, aes(x = TR_Type, y = Mean_TR_Number,fill=TR_Type)) +
   geom_boxplot2(width = .7, width.errorbar = .5) +  
   labs(x = "Repeat units Length(bp)", y = "Mean number of RU copies at loci") +

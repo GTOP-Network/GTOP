@@ -7,7 +7,7 @@ library(ggpubr)
 library(tidyverse)
 library(data.table)
 
-setwd("/path/to/GTOP_code/supp/supp_fig13.R2.6.LRS_saturation/input")
+setwd("/path/to/GTOP_code/supp/supp_fig13/input")
 r_plot_data_dir<-"/path/to/GTOP_code/supp/supp_fig13.R2.6.LRS_saturation/input"
 # Fig S13a: sampled mean ± SD (left) versus all samples (right).
 fig_s13a <- function() {
@@ -89,77 +89,9 @@ ks_plot_label <- function(p) {
   )
 }
 
-# Fig S13c: expression violin with medians and the saved KS result.
+# Fig S13c: matched All transcript tissue-count distribution.
 fig_s13c <- function() {
   d <- read.delim(file.path(r_plot_data_dir, "Fig_S13c.txt"))
-  required <- c("category", "expression", "half_width", "median", "n", "ks_pvalue", "y_min", "y_max")
-  stopifnot(all(required %in% names(d)), nrow(d) > 0)
-  d <- d[d$category %in% c("Annotated", "Novel"), ]
-  categories <- c("Annotated", "Novel")
-  d$position <- match(d$category, categories)
-  polygons <- do.call(rbind, lapply(split(d, d$category), function(part) {
-    if (nrow(part) < 2) return(NULL)
-    data.frame(category = part$category[1],
-               x = c(part$position - part$half_width, rev(part$position + part$half_width)),
-               y = c(part$expression, rev(part$expression)))
-  }))
-  if (is.null(polygons)) polygons <- data.frame(category = character(), x = numeric(), y = numeric())
-  marks <- do.call(rbind, lapply(split(d, d$category), function(part) {
-    width <- if (nrow(part) > 1) approx(part$expression, part$half_width, xout = part$median[1])$y else .2
-    data.frame(category = part$category[1], position = part$position[1],
-               median = part$median[1], width = width, n = part$n[1])
-  }))
-  labels <- paste0(categories, "\n(n=", format(marks$n[match(categories, marks$category)], big.mark = ",", trim = TRUE), ")")
-  ggplot() +
-    geom_polygon(data = polygons, aes(x, y, fill = category, color = category), alpha = .65, linewidth = .35) +
-    geom_segment(data = marks, aes(x = position - width, xend = position + width, y = median, yend = median),
-                 color = "black", linewidth = .53) +
-    scale_fill_manual(values = c(Annotated = "#4C72B0", Novel = "#C44E52")) +
-    scale_color_manual(values = c(Annotated = "#4C72B0", Novel = "#C44E52")) +
-    scale_x_continuous(breaks = 1:2, labels = labels) +
-    coord_cartesian(xlim = c(.4, 2.6), ylim = c(d$y_min[1], d$y_max[1]), expand = FALSE) +
-    labs(title = paste("Before matching", ks_plot_label(d$ks_pvalue[1]), sep = "\n"),
-         x = NULL, y = "log2(maximum tissue median TPM + 1)") +
-    theme_classic() + theme(legend.position = "none")
-}
-
-# Fig S13d: expression violin with medians and the saved KS result.
-fig_s13d <- function() {
-  d <- read.delim(file.path(r_plot_data_dir, "Fig_S13d.txt"))
-  required <- c("category", "expression", "half_width", "median", "n", "ks_pvalue", "y_min", "y_max")
-  stopifnot(all(required %in% names(d)), nrow(d) > 0)
-  d <- d[d$category %in% c("Annotated", "Novel"), ]
-  categories <- c("Annotated", "Novel")
-  d$position <- match(d$category, categories)
-  polygons <- do.call(rbind, lapply(split(d, d$category), function(part) {
-    if (nrow(part) < 2) return(NULL)
-    data.frame(category = part$category[1],
-               x = c(part$position - part$half_width, rev(part$position + part$half_width)),
-               y = c(part$expression, rev(part$expression)))
-  }))
-  if (is.null(polygons)) polygons <- data.frame(category = character(), x = numeric(), y = numeric())
-  marks <- do.call(rbind, lapply(split(d, d$category), function(part) {
-    width <- if (nrow(part) > 1) approx(part$expression, part$half_width, xout = part$median[1])$y else .2
-    data.frame(category = part$category[1], position = part$position[1],
-               median = part$median[1], width = width, n = part$n[1])
-  }))
-  labels <- paste0(categories, "\n(n=", format(marks$n[match(categories, marks$category)], big.mark = ",", trim = TRUE), ")")
-  ggplot() +
-    geom_polygon(data = polygons, aes(x, y, fill = category, color = category), alpha = .65, linewidth = .35) +
-    geom_segment(data = marks, aes(x = position - width, xend = position + width, y = median, yend = median),
-                 color = "black", linewidth = .53) +
-    scale_fill_manual(values = c(Annotated = "#4C72B0", Novel = "#C44E52")) +
-    scale_color_manual(values = c(Annotated = "#4C72B0", Novel = "#C44E52")) +
-    scale_x_continuous(breaks = 1:2, labels = labels) +
-    coord_cartesian(xlim = c(.4, 2.6), ylim = c(d$y_min[1], d$y_max[1]), expand = FALSE) +
-    labs(title = paste("Expression matched", ks_plot_label(d$ks_pvalue[1]), sep = "\n"),
-         x = NULL, y = "log2(maximum tissue median TPM + 1)") +
-    theme_classic() + theme(legend.position = "none")
-}
-
-# Fig S13e: matched All transcript tissue-count distribution.
-fig_s13e <- function() {
-  d <- read.delim(file.path(r_plot_data_dir, "Fig_S13e.txt"))
   d <- d[order(d$category, d$n_tissues), ]
   labels <- unique(d[, c("category", "denominator")])
   ggplot(d, aes(n_tissues, proportion, color = category, group = category)) + geom_line() + geom_point(size = 1.4) +
@@ -169,9 +101,9 @@ fig_s13e <- function() {
          x = "Number of tissues", y = "Proportion of transcripts", color = NULL) + theme_classic()
 }
 
-# Fig S13f: matched Q1-Q4 transcript tissue-count distributions.
-fig_s13f <- function() {
-  d <- read.delim(file.path(r_plot_data_dir, "Fig_S13f.txt"))
+# Fig S13d: matched Q1-Q4 transcript tissue-count distributions.
+fig_s13d <- function() {
+  d <- read.delim(file.path(r_plot_data_dir, "Fig_S13d.txt"))
   d <- subset(d, expression_group %in% c("Q1", "Q2", "Q3", "Q4"))
   labels <- unique(d[, c("expression_group", "ks_pvalue")])
   labels$label <- paste(labels$expression_group, ks_plot_label(labels$ks_pvalue), sep = "\n")
@@ -185,6 +117,4 @@ fig_s13a()
 fig_s13b()
 fig_s13c()
 fig_s13d()
-fig_s13e()
-fig_s13f()
 

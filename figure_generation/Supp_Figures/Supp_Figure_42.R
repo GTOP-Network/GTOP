@@ -16,7 +16,7 @@ library(ggrastr)
 library(ggupset)
 library(UpSetR)
 
-setwd("/path/to/GTOP_code/supp/supp_fig42.R4.Heritability-long-reads-coloc/")
+setwd("/path/to/GTOP_code/supp/supp_fig42/")
 
 # Supp.Fig.42b: heritability --------------------------------------------------------
 

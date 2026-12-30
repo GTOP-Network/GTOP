@@ -34,53 +34,57 @@ draw.pairwise.venn(
 )
 
 # Supp.Fig.6b-c: LRS specific small variant in difficult regions  --------------------------------------------------------
-
 dat <- fread("./Supp_Fig6b-c.LRS_SRS_snv_compare.txt")
-dat <- dat[grepl("difficult|Genome",dat$Region),]%>%
-  mutate(Category=paste0(VarType_new,":",ifelse(grepl("_alldifficult",Region),"difficult",
-                                                ifelse(grepl("_notinalldifficultregions",Region),"easy",
-                                                       "Genome-wide"))))%>%
-  dplyr::filter(!(VarType_new) %in% "INDEL_all")
+## Category order
+category_order <- unlist(lapply(c("Genome-wide","easy","difficult"),function(x)
+  paste(c("SNV","INDEL_1_5","INDEL_6_15","INDEL_16"),x,sep=":")))
 
+dat$Category <- factor(dat$Category,levels=category_order)
 
-make_plot <- function(dat, cols, name, keep){
-  d <- melt(dat, id.vars=c("Category"), measure.vars=keep, variable.name="Class", value.name="Count")
-  d$Class <- factor(d$Class, levels=keep)
-  d$Prop <- d$Count / ave(d$Count, d$Category, FUN=sum)
-  d$Category <- factor(d$Category,
-                       levels = c("SNV:Genome-wide","INDEL_1_5:Genome-wide","INDEL_6_15:Genome-wide","INDEL_16:Genome-wide",
-                                  "SNV:easy","INDEL_1_5:easy","INDEL_6_15:easy","INDEL_16:easy",
-                                  "SNV:difficult","INDEL_1_5:difficult","INDEL_6_15:difficult","INDEL_16:difficult"))
-  p1 <- ggplot(d, aes(Category, Count, fill=Class)) + geom_col(width=0.8) +
-    scale_fill_manual(values=cols) + theme_classic(base_size=13) +
-    labs(x=NULL, y=paste0(name," count")) +
-    scale_y_continuous(limits = c(0,16500000))+ 
-    theme(axis.text.x=element_blank(), axis.ticks.x=element_blank(), legend.position="top")
-  d$Class <- factor(d$Class, levels=rev(keep))
-  p2 <- ggplot(d, aes(Category, Prop, fill=Class)) + geom_col(width=0.8) +
-    scale_fill_manual(values=cols) + scale_y_continuous(expand=c(0,0)) +
-    theme_classic(base_size=13) +
-    labs(x=NULL, y=paste0(name," proportion")) +
-    theme(axis.text.x=element_text(angle=45,hjust=1), legend.position="top")
-  return(p1 / p2)
+## Plot function
+make_plot <- function(dat,cols,name,keep){
+  d <- melt(as.data.table(dat),id.vars="Category",measure.vars=keep,
+            variable.name="Class",value.name="Count") %>%
+    group_by(Category) %>% mutate(Prop=Count/sum(Count)) %>% ungroup()
+  
+  p <- ggplot(d,aes(Category,Count,fill=Class))+
+    geom_col(width=.8)+
+    scale_fill_manual(values=cols)+
+    theme_classic(base_size=13)+
+    theme(legend.position="top")
+  
+  p1 <- p+labs(x=NULL,y=paste0(name," count"))+
+    coord_cartesian(ylim=c(0,16500000))+
+    theme(axis.text.x=element_blank(),axis.ticks.x=element_blank())
+  
+  d$Class <- factor(d$Class,levels=keep)
+  p2 <- ggplot(d,aes(Category,Prop,fill=Class))+
+    geom_col(width=.8)+
+    scale_fill_manual(values=cols)+
+    scale_y_reverse(limits=c(1,0),breaks=seq(0,1,0.25),
+                    labels=scales::label_percent(),expand=c(0,0))+
+    labs(x=NULL,y=paste0(name," proportion"))+
+    theme_classic(base_size=13)+
+    theme(axis.text.x=element_text(angle=45,hjust=1),legend.position="top")
+  
+  p1/p2
 }
 
-cols_lrs <- c(shared="#c9c9cb", LRS_specific="#8c1c21")
-cols_srs <- c(shared="#c9c9cb", SRS_specific="#4e7266")
+p_lrs <- make_plot(dat,c(shared="#c9c9cb",LRS_specific="#8c1c21"),"LRS",c("LRS_specific","shared"))
+p_srs <- make_plot(dat,c(shared="#c9c9cb",SRS_specific="#4e7266"),"SRS",c("SRS_specific","shared"))
 
-p_lrs <- make_plot(dat, cols_lrs, "LRS", c("LRS_specific","shared"));p_lrs
-p_srs <- make_plot(dat, cols_srs, "SRS", c("SRS_specific","shared"));p_srs
-
+p_lrs
+p_srs
 
 # Supp.Fig.6d: small variant genotype accuarcy between LRS and SRS  --------------------------------------------------------
 #The input file contains allele frequencies (AF) for overlapping variant sites between SRS and LRS. 
+# Genotype frequencies for all variant sites are available upon approved data access request.
 smoothScatter(dat$ALT_AF_LRS, dat$ALT_AF_SRS,
               nrpoints = 0, 
               bandwidth = 0.01,  
               xlab = "Allele Frequency in GTOP LRS",
               ylab = "Allele Frequency in GTOP SRS",
               main = "")
-
 
 # Supp.Fig.6e: SV compare in sniffles2/pbsv/cuteSV  --------------------------------------------------------
 
@@ -180,10 +184,9 @@ ggplot(fread("Supp_Fig6h.LRS_SRS_SV_INS_length.txt"),aes(x=Var1,y=Freq,color=Var
 
 # Supp.Fig.6i LRS specific SV enrichment ---------------------------------
 
-dat <- fread("Supp_Fig6i.LRS_specific_SV_enrichment.txt")%>%
-  dplyr::filter(tech %in% c("LRS"))  %>% 
-  mutate(region=factor(region,level=c("tr","low_mapp","sd")))%>%
-  mutate(group=factor(group,level=c("specific","shared")))
+dat <- fread("Supp_Fig6i.LRS_specific_SV_enrichment.txt")
+dat$region <- factor(dat$region,level=c("tr","low_mapp","sd"))
+dat$group=factor(dat$group,level=c("specific","shared"))
 
 ggplot(dat,aes(x = region, y = prop, fill = group)) +
   geom_col(position = position_dodge(0.9), width = 0.8) +

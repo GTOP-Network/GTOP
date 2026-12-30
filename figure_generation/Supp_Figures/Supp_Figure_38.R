@@ -16,7 +16,7 @@ library(magrittr)
 library(reshape2)
 
 
-setwd("/path/to/GTOP_code/supp/supp_fig38.Fine-mapping-filter-poor-coverage/")
+setwd("/path/to/GTOP_code/supp/supp_fig38/")
 
 
 # Supp.Fig.38a: Number of cs within SV/TR group by Tissue ------------------------------------------------------------

@@ -8,7 +8,7 @@ library(data.table)
 library(patchwork)
 
 setwd(
-    "/path/to/GTOP_code/supp/supp_fig35.Portability_three_metrics/"
+    "/path/to/GTOP_code/supp/supp_fig35/"
 )
 
 # ------------ function

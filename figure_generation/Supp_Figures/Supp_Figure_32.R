@@ -38,7 +38,7 @@ plotdf <- plotdf %>%
   )
 
 cor_results <- plotdf %>%
-  group_by(tissuepairs) %>%
+  group_by(tissue_pair) %>%
   summarise(n = n(),
     rho = cor(beta_gtex_inc, beta_gtop_inc, method = "spearman"),
     p = spearman_p(beta_gtex_inc, beta_gtop_inc),
@@ -54,7 +54,7 @@ combined <- ggplot(plotdf, aes(x = beta_gtop_inc, y = beta_gtex_inc)) +
   geom_text(data = combined_stats,
     aes(x = Inf, y = Inf, label = label), inherit.aes = FALSE,
     hjust = 1.05, vjust = 1.1, size = 1.55) +
-  facet_wrap(~ tissuepairs, nrow = 3, dir = "v") +
+  facet_wrap(~ tissue_pair, nrow = 3, dir = "v") +
   scale_x_continuous(breaks = scales::breaks_pretty(n = 3)) +
   scale_y_continuous(breaks = scales::breaks_pretty(n = 3)) +
   labs(x = "Slope of eQTL from GTOP",

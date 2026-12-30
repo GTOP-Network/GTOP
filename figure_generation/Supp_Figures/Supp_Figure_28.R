@@ -15,7 +15,7 @@ library(scales)
 library(ggrastr)
 library(ggupset)
 
-setwd("/path/to/GTOP_code/supp/supp_fig28. R1.7-LRS-specific.QTL/input/")
+setwd("/path/to/GTOP_code/supp/supp_fig28/input/")
 
 # Supp.Fig.28a: SV eQTL --------------------------------------------------------
 

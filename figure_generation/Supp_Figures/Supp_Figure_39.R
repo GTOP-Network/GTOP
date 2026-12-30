@@ -9,106 +9,17 @@ library(data.table)
 library(dplyr)
 library(magrittr)
 
-setwd("/path/to/GTOP_code/supp/supp_fig39.Joint_Finemap/input")
+setwd("/path/to/GTOP_code/supp/supp_fig39/input")
 
 # Supp.Fig.39a ------------------------------------------------------------
 
-df_cs.filter <- readRDS("./SNV_SVTR_mixed_CS.RDS")
-Tissue_List <- unique(df_cs.filter$Tissue)
-fit_df <- data.frame()
-for(i in 1:length(Tissue_List)){
-  df_tissue <- df_cs.filter %>% filter(Tissue == Tissue_List[i])
-  fit <- glm(
-    svtr_lead ~ offset(offset),
-    data = df_tissue,
-    family = binomial()
-  )
-  
-  beta <- coef(fit)["(Intercept)"]
-  
-  se <- summary(fit)$coefficients[
-    "(Intercept)", 
-    "Std. Error"
-  ]
-  
-  OR <- exp(beta)
-  
-  CI_low <- exp(beta - 1.96 * se)
-  CI_high <- exp(beta + 1.96 * se)
-  
-  fit_df <- rbind(fit_df,list(oddsratio=OR,CI95_low=CI_low,CI95_high=CI_high))
-}
+fit_df <- readRDS("enrichment.mixed_CS.unstratified.all.RDS")
+fit_df.high <- readRDS("enrichment.mixed_CS.High_LD.all.RDS")
+fit_df.low <- readRDS("enrichment.mixed_CS.Low_LD.all.RDS")
 
-fit_df$Tissue <- Tissue_List
-
-fit_df <- fit_df[order(fit_df$oddsratio),]
-
-fit_df$Tissue <- factor(fit_df$Tissue,levels = fit_df$Tissue)
-
-df_cs.stratified <- readRDS("./SNV_SVTR_mixed_CS.R2_stratified.RDS")
-df_cs.ld_high <- df_cs.stratified %>% filter(R2>=0.8)
-df_cs.ld_low <- df_cs.stratified %>% filter(R2<0.8)
-
-# fit model and plot
-fit_df.high <- data.frame()
-for(i in 1:length(Tissue_List)){
-  df_tissue <- df_cs.ld_high %>% filter(Tissue == Tissue_List[i])
-  fit <- glm(
-    svtr_lead ~ offset(offset),
-    data = df_tissue,
-    family = binomial()
-  )
-  
-  beta <- coef(fit)["(Intercept)"]
-  
-  se <- summary(fit)$coefficients[
-    "(Intercept)", 
-    "Std. Error"
-  ]
-  
-  OR <- exp(beta)
-  
-  CI_low <- exp(beta - 1.96 * se)
-  CI_high <- exp(beta + 1.96 * se)
-  
-  fit_df.high <- rbind(fit_df.high,list(oddsratio=OR,CI95_low=CI_low,CI95_high=CI_high))
-}
-
-fit_df.high$Tissue <- Tissue_List
-
-fit_df.low <- data.frame()
-for(i in 1:length(Tissue_List)){
-  df_tissue <- df_cs.ld_low %>% filter(Tissue == Tissue_List[i])
-  fit <- glm(
-    svtr_lead ~ offset(offset),
-    data = df_tissue,
-    family = binomial()
-  )
-  
-  beta <- coef(fit)["(Intercept)"]
-  
-  se <- summary(fit)$coefficients[
-    "(Intercept)", 
-    "Std. Error"
-  ]
-  
-  OR <- exp(beta)
-  
-  CI_low <- exp(beta - 1.96 * se)
-  CI_high <- exp(beta + 1.96 * se)
-  
-  fit_df.low <- rbind(fit_df.low,list(oddsratio=OR,CI95_low=CI_low,CI95_high=CI_high))
-}
-
-fit_df.low$Tissue <- Tissue_List
-
-fit_df.high$group <- "High_LD"
-fit_df.low$group <- "Low_LD"
-
-fit_df$group <- "unstratificated"
 
 fit_all <- rbind(fit_df,fit_df.high,fit_df.low)
-fit_all$group <- factor(fit_all$group,levels = c("unstratificated","High_LD","Low_LD"))
+fit_all$group <- factor(fit_all$group,levels = c("unstratified","High_LD","Low_LD"))
 
 # plot
 library(ggplot2)
@@ -120,7 +31,7 @@ fit_df.high <- readRDS("enrichment.mixed_CS.HighLD.RDS")
 fit_df.low <- readRDS("enrichment.mixed_CS.LowLD.RDS")
 
 fit_all <- rbind(fit_df,fit_df.high,fit_df.low)
-fit_all$group <- factor(fit_all$group,levels = c("unstratificated","High_LD","Low_LD"))
+fit_all$group <- factor(fit_all$group,levels = c("unstratified","High_LD","Low_LD"))
 p_b <- ggplot(fit_all,aes(x=Tissue,y=oddsratio)) + 
   geom_pointrange(aes(ymin = CI95_low,ymax = CI95_high)) + 
   theme_classic() + 

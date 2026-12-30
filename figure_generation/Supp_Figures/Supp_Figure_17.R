@@ -2,7 +2,7 @@
 #  short-read sequencing-depth downsampling #
 # Supp-Figure-17                         #
 #===============================================#
-setwd("/path/to/GTOP_code/supp/supp_fig17.downsample")
+setwd("/path/to/GTOP_code/supp/supp_fig17")
 # Supp.Fig.17a ----------------------------------------------------------
 
 library(ggplot2)

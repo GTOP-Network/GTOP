@@ -28,7 +28,6 @@ color <- c(
   "start_lost"="#FFAAC8",
   "synonymous"="#A0B4AA",
   "missense"="#465A6E",
-  #"intron_variant"="#82966E",
   "stop_gained"="#CBE5C7",
   "frameshift"="#ff69b4","inframe_insertion"="#ff69b4","inframe_deletion"="#ff69b4",
   "protein_altering"="#66aa00",
@@ -61,27 +60,9 @@ ggplot(vep, aes(x = type, y = percentage, fill = consequence_severe)) +
 
 # Supp.Fig.8b: SV subtype feature  --------------------------------------------------------
 
-subtype_pro <- fread("Supp_Fig8b.txt") %>%
-  dplyr::filter(type %in% c("INS","DEL","DUP","INV"))%>%
-  mutate(Consequence=str_replace_all(Consequence,"_variant",""),
-         Consequence = recode(Consequence,
-                              "5_prime_UTR" = "5UTR",
-                              "3_prime_UTR" = "3UTR",
-                              "downstream_gene" = "downstream",
-                              "upstream_gene" = "upstream",
-                              # splice related
-                              "splice_donor_region" = "splice_donor",
-                              "splice_donor_5th_base" = "splice_donor",
-                              "splice_polypyrimidine_tract" = "splice_region",
-                              "inframe_insertion"="frameshift","inframe_deletion"="frameshift",
-                              "transcript_amplification"="Other",
-                              "transcript_ablation"="Other","incomplete_terminal_codon"= "Other",
-                              "mature_miRNA"="Other",
-                              "coding_sequence"="Coding","coding_transcript"="Coding",
-                              # keep unchanged
-                              .default = Consequence))
-
-region_order <- subtype_pro %>% group_by(Consequence) %>%summarise(mean_pro = mean(pro)) %>%arrange(mean_pro) %>%pull(Consequence)
+subtype_pro <- fread("Supp_Fig8b.txt")
+region_order <- subtype_pro %>% group_by(Consequence) %>%summarise(mean_pro = mean(pro)) %>%
+  arrange(mean_pro) %>%pull(Consequence)
 subtype_pro$Consequence <- factor(subtype_pro$Consequence,levels = region_order)
 subtype_pro$type <- factor(subtype_pro$type,levels = c("INS","DEL","DUP","INV"))
 
@@ -110,23 +91,7 @@ cowplot::plot_grid(p2,p1,ncol = 2)
 
 # Supp.Fig.8c: TR subtype feature  --------------------------------------------------------
 
-subtype_pro <- fread("Supp_Fig8c.txt") %>%
-  mutate(Consequence=str_replace_all(Consequence,"_variant",""),
-         Consequence = recode(Consequence,"5_prime_UTR" = "5UTR",
-                              "3_prime_UTR" = "3UTR",
-                              "downstream_gene" = "downstream",
-                              "upstream_gene" = "upstream",
-                              # splice related
-                              "splice_donor_region" = "splice_donor",
-                              "splice_donor_5th_base" = "splice_donor",
-                              "splice_polypyrimidine_tract" = "splice_region",
-                              "inframe_insertion"="frameshift","inframe_deletion"="frameshift",
-                              "transcript_amplification"="Other",
-                              "transcript_ablation"="Other","incomplete_terminal_codon"= "Other",
-                              "mature_miRNA"="Other",
-                              # keep unchanged
-                              .default = Consequence))
-
+subtype_pro <- fread("Supp_Fig8c.txt")
 region_order <- subtype_pro %>% group_by(Consequence) %>%summarise(mean_pro = mean(pro)) %>%arrange(mean_pro) %>%pull(Consequence)
 subtype_pro$Consequence <- factor(subtype_pro$Consequence,levels = region_order)
 subtype_pro$type <- factor(subtype_pro$type,levels = c("2","3","4","5","6","VNTR"))

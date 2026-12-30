@@ -98,6 +98,8 @@ my_colors <- c(colorRampPalette(c("#8089a9", "white"))(50),
                colorRampPalette(c("white", "#bb4633"))(50))
 my_breaks <- c(seq(-1.5, 0, length.out = 51), seq(0.01, 1.5, length.out = 50))
 
+
+
 library(pheatmap)
 p<-pheatmap(merged_expr_norm,
             color = my_colors,
@@ -109,29 +111,17 @@ p<-pheatmap(merged_expr_norm,
             show_colnames = T
 )
 
-p
 
-row_order <- p$tree_row$order
-row_names_sorted <- rownames(merged_expr_norm)[row_order]
-
-go_result_bar$log10p<- -log10(go_result_bar$p.adjust)
 library(ggplot2)
-go_result_bar<-go_result_bar[match(row_names_sorted,go_result_bar$Module),]
-go_result_bar$Description <- factor(go_result_bar$Description, levels = rev(go_result_bar$Description))
-
-p<-ggplot(go_result_bar, aes(x = Description, y = log10p)) +
-  geom_bar(stat = "identity", width = 0.7, fill = "#56B4E9") +  
-  coord_flip() +  
-  labs(x = "GO Term", y = "-log10(p.adjust)", title = "GO Enrichment") +
-  theme_minimal(base_size = 14) +
-  theme(
-    panel.grid = element_blank(),          
-    axis.text.y = element_text(size = 12),
-    axis.text.x = element_text(size = 12),
-    axis.title.x = element_text(size = 14, face = "bold"),
-    axis.title.y = element_text(size = 14, face = "bold"),
-    plot.title = element_text(size = 16, face = "bold", hjust = 0.5)
-  )
+go_result_bar<-go_result_bar[match(rownames(merged_expr_norm),go_result_bar$Module),]
+rownames(merged_expr_norm)<-go_result_bar$Description
+p<-pheatmap(merged_expr_norm,
+            color = my_colors,
+            breaks = my_breaks,
+            cluster_rows = T,
+            cluster_cols = T,
+            border_color = NA,
+            show_rownames = T,
+            show_colnames = T
+)
 p
-
-

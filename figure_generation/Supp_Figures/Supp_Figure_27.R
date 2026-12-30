@@ -15,7 +15,7 @@ library(scales)
 library(ggrastr)
 library(ggupset)
 
-setwd("/path/to/GTOP_code/supp/supp_fig27. R3.2.MAJIQTL-replication")
+setwd("/path/to/GTOP_code/supp/supp_fig27")
 
 # Supp.Fig.27a: sGene overlapping --------------------------------------------------------
 df <- fread("./input/Supp_Fig27a.txt")
@@ -23,6 +23,11 @@ df$category <- factor(
   df$category,
   levels = c( "Tensor-QTL Unique", "majiQTL Unique","Overlap")
 )
+df$gtype <- factor(
+  df$gtype, 
+  levels = c("SNP", "TR", "SV")
+)
+
 ggplot(df, aes(x = tissue, y = proportion, fill = category)) +
     geom_bar(stat = "identity", width = 0.75) +
     geom_hline(yintercept = 0, linewidth = 0.4) +
@@ -41,6 +46,8 @@ ggplot(df, aes(x = tissue, y = proportion, fill = category)) +
       legend.position = "bottom",
       plot.title = element_text(hjust = 0.5, size = 14)
     )
+
+
 # Supp.Fig.27b: lead sQTL overlapping --------------------------------------------------------
 df <- fread("./input/Supp_Fig27b.txt")
 unique(df$category)

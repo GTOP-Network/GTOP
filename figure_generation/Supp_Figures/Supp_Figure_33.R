@@ -7,7 +7,7 @@ library(ggpubr)
 library(tidyverse)
 library(data.table)
 
-setwd("/path/to/GTOP_code/supp/supp_fig33.Figure/input")
+setwd("/path/to/GTOP_code/supp/supp_fig33/input")
 
 
 # supp_fig33.b ------------------------------------------------------------
