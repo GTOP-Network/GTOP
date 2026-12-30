@@ -14,11 +14,11 @@ library(ggpubr)
 library(magrittr)
 library(ggbreak)
 library(ggrastr)
-setwd("/path/to/GTOP_code/extend/extend_4/input")
+setwd("/media/london_A/mengxin/GTOP_code/extend/extend_145/input")
 
 # Extended.Fig.4a ---------------------------------------------------------
 
-#input data include 3 column: ExpP Tissue ObservedP
+#input data include 3 column: ExpP Tissue ObservedP #not provide
 p <- ggplot(df_plot,aes(x=ExpP,y=ObservedP,color=Tissue)) + 
   geom_point_rast(raster.dpi = getOption("ggrastr.default.dpi", 300)) + 
   geom_abline(intercept = 0,slope = 1,color="grey") +
@@ -32,7 +32,7 @@ ggsave(
 )
 
 
-# Extended Fig.4b:TSS supp ------------------------------------------------------------------
+# Extended Fig.4b:TSS ------------------------------------------------------------------
 
 dat <- fread("ExtendFig4b.txt")
 dat$VarType<-"SNV"
@@ -73,24 +73,23 @@ p1
 plotdf <- fread("Exfig 4c.right.txt")
 plotdf$type<-factor(plotdf$type,levels = c("tuQTL","juQTL","eQTL"))
 p2 <- plotdf %>% 
-  dplyr::mutate(feature=factor(feature, levels=order)) %>% 
+  dplyr::mutate(feature=factor(feature,levels=order)) %>% 
   ggplot(.)+
-  geom_bar(aes(x=meanratio, y=feature, fill=type), stat = "identity", position=position_dodge(width=0.9))+
-  geom_errorbar(aes(xmax=meanratio+sdratiio, xmin=meanratio-sdratiio, y=feature, group=type), position=position_dodge(width=0.9),width=0)+
-  scale_fill_manual(values=c("eQTL"="#a2bf98" , "juQTL"="#7d8bad",
-                             "tuQTL"="#b47973"))+
-  scale_x_break(c(0.125,0.7),
-                space = 0.3,
-                scales = .5)+
-  theme_pubr(legend = "top")+
-  xlab("Proportion of variants")+
-  ylab("")+
-  theme(axis.text.y = element_blank())
+  geom_bar(aes(x=meanratio,y=feature,fill=type),stat="identity",position=position_dodge(width=0.9))+
+  geom_errorbar(aes(xmax=meanratio+sdratiio,xmin=meanratio-sdratiio,y=feature,group=type),
+                position=position_dodge(width=0.9),width=0)+
+  scale_fill_manual(values=c("eQTL"="#a2bf98","juQTL"="#7d8bad","tuQTL"="#b47973"))+
+  scale_x_continuous(breaks=c(0,0.05,0.125,0.70,0.76))+
+  scale_x_break(c(0.13,0.7),space=0.3,scales=.5)+
+  theme_pubr(legend="top")+
+  xlab("Proportion of variants")+ylab("")+
+  theme(axis.text.y=element_blank())
 p2
+
 
 # Extended Fig.4d:  effect size distrbution ------------------------------------------------------------------
 
-effect_data <- fread("ExtendFig4d.txt.gz")
+effect_data <- fread("ExtendFig4d.txt")
 effect_data$VarSubType<-factor(effect_data$VarSubType,levels = rev(c("INS","DEL","VNTR","STR","SNV")))
 effect_data$QTL<-factor(effect_data$QTL,levels = rev(c("eQTL","juQTL","tuQTL")))
 p1 <- ggplot(effect_data)+ geom_violin(aes(y=QTL, x=slope, fill=VarSubType), 
@@ -148,7 +147,7 @@ fit_lines <- bin_stats %>% group_by(score_type) %>%
 lm_results <- bin_stats %>%
   group_by(score_type) %>%
   do(tidy(lm(mean_score_adj ~ mean_effect, data = .))) %>%
-  filter(term == "mean_effect") %>%
+  dplyr::filter(term == "mean_effect") %>%
   ungroup() %>% mutate(FDR = p.adjust(p.value, method = "BH"))
 
 label_df <- bin_stats %>%
@@ -156,6 +155,7 @@ label_df <- bin_stats %>%
   summarise(x = max(mean_effect) * 0.95,y = max(mean_score) * 0.95) %>%
   left_join(lm_results, by = "score_type") %>%
   mutate(label = paste0("β = ", round(estimate, 3),"\nP = ", signif(p.value, 3)))
+
 
 ggplot(bin_stats, aes(x = mean_effect, y = mean_score, color = score_type)) +
   geom_point(size = 2) +
@@ -174,9 +174,9 @@ ggplot(bin_stats, aes(x = mean_effect, y = mean_score, color = score_type)) +
 
 # Extended.Fig.4g  TR-sQTL functional enrichment -----------------------------------
 
-dat <- fread("ExtendFig4g.txt")
-group_order <-  c("5UTR","Splice_site","3UTR","Coding_exon", "Intron", "Upstream","Downstream", "Intergenic")
-group_labels <- c("5UTR","Splice_site","3UTR","Coding_exon", "Intron", "Upstream","Downstream", "Intergenic")
+dat <- fread("ExtendFig4g_left.txt")
+group_order <-  c("Splice_site","5UTR","3UTR","Coding_exon", "Intron", "Upstream","Downstream", "Intergenic")
+group_labels <- c("Splice_site","5UTR","3UTR","Coding_exon", "Intron", "Upstream","Downstream", "Intergenic")
 dat$Group <- factor(dat$Group, levels = rev(group_order), labels = rev(group_labels))
 p1 <- ggplot(dat, aes(x = OR, y = Group, color = QTL_type)) +
   geom_point(size = 3.5, position = position_dodge(0.7)) +
@@ -191,10 +191,8 @@ p1 <- ggplot(dat, aes(x = OR, y = Group, color = QTL_type)) +
     axis.text.y = element_text(size = 11),
     legend.position = "top");p1
 
-plot <- dat %>% dplyr::select(Group, QTL_type, Proportion_in_QTL,Count_in_QTL,Total_in_genome)%>%
-  mutate(Proportion = Proportion_in_QTL,Ratio = Count_in_QTL / Total_in_genome )
-plot$Group <- factor(plot$Group,levels = c("Intergenic","Downstream","Upstream","Intron", "Coding_exon","3UTR","Splice_site","5UTR"))
-scale_factor <- max(plot$Proportion) / max(plot$Ratio)
+plot <- fread("ExtendFig4g_right.txt")
+plot$Group <- factor(plot$Group,levels = c("Intergenic","Downstream","Upstream","Intron", "Coding_exon","3UTR","5UTR","Splice_site"))
 
 p2 <- ggplot(plot, aes(y = Group)) +
   geom_bar(aes(x = Proportion*100, fill = QTL_type),
@@ -219,20 +217,8 @@ library(patchwork)
 p1 + p2
 # Extended.Fig.4h motif enrichment ----------------------------------------
 
-motif_enrichment_results <- fread("./ExtendFig4h.txt")
-significant_motifs <- motif_enrichment_results %>%
-  filter(P_adjusted < 0.05, Enrichment_Fold > 1) %>%
-  arrange(P_adjusted, desc(Enrichment_Fold))%>%
-  mutate(sig_label = case_when(
-    P_adjusted < 0.001 ~ "***",
-    P_adjusted < 0.01  ~ "**",
-    P_adjusted < 0.05  ~ "*",
-    TRUE               ~ ""),
-    Enrichment_Fold_log2 = log2(Enrichment_Fold),
-    CI_lower_log2 = log2(CI_lower),
-    CI_upper_log2 = log2(CI_upper))
-
-ggplot(significant_motifs[1:20,], aes(x = reorder(Motif, Enrichment_Fold_log2), y = Enrichment_Fold_log2)) +
+significant_motifs <- fread("ExtendFig4h.txt")
+ggplot(significant_motifs, aes(x = reorder(Motif, Enrichment_Fold_log2), y = Enrichment_Fold_log2)) +
   geom_bar(stat = "identity",fill="#7c8aaa") +
   geom_errorbar(aes(ymin = CI_lower_log2, ymax = CI_upper_log2), width = 0.3) +
   geom_text(aes(y = Enrichment_Fold_log2 + 0.1, label = sig_label),) +
@@ -243,24 +229,17 @@ ggplot(significant_motifs[1:20,], aes(x = reorder(Motif, Enrichment_Fold_log2), 
 
 # Extended.Fig.4i RBP enrichment ------------------------------------------
 
-
-plot_data <- fread("./ExtendFig4i.txt")
-motif_order <- plot_data %>%
-  group_by(RBP) %>%
-  summarise(mean_logOR = mean(logOR, na.rm=TRUE),tissue_count = n_distinct(Tissue)) %>%
-  arrange(desc(mean_logOR), desc(tissue_count)) %>%
-  pull(RBP)
-
-tissue_order <- c("Pancreas_Body","Pancreas_Tail","Pancreas_Head","Whole_Blood","Adipose",
-                  "Adrenal_Gland","Gallbladder","Liver","Muscle","Skin","Spleen")
-
+plot_data <- fread("ExtendFig4i.txt")
+tissue_order <- c("Adrenal_Gland","Pancreas_Head","Pancreas_Tail","Pancreas_Body","Adipose",
+                  "Gallbladder","Whole_Blood","Liver","Muscle","Skin","Spleen")
+motif_order <- c("CSTF2T","RBFOX2","NONO","SF3B4","TARDBP","BUD13","AARS","AGGF1","AKAP8L","CPSF6" )
 plot_data <- plot_data %>%
   mutate(RBP = factor(RBP, levels = rev(motif_order)), Tissue = factor(Tissue, levels = tissue_order))
 
 ggplot(plot_data,aes(x=Tissue,y=RBP,fill=logOR))+
   geom_tile(color="white",linewidth=0.1)+
   scale_fill_steps2(low="#D73027",mid="white", high="#0a3a6e",
-                    midpoint=0,n.breaks=6, name="log2(OR)",na.value="gray90")+
+                    midpoint=0,n.breaks=12, name="log2(OR)",na.value="gray90")+
   theme_classic()+
   theme(axis.text.x=element_text(angle=90,hjust=1,size=10),
         axis.text.y=element_text(size=8),legend.position="right" )

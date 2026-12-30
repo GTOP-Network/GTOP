@@ -4,27 +4,9 @@
 #==================================#
 library(data.table)
 library(ggplot2)
-setwd("/path/to/GTOP_code/extend/extend_2/input")
+setwd("/media/london_A/mengxin/GTOP_code/extend/extend_2/input")
 
 # Extended.Fig.2a  ------------------------------------------------------
-gtop_ref_colors <- c(
-  "Annotated" = "#cf928f",
-  "Novel" = "#ad3b2b",
-  "GENCODE v47" = "#9aaac2",
-  "GTOP + GENCODE" = "#6f86ad"
-)
-data <- read.delim("Ext_2a.txt", check.names = FALSE)
-data$component <- ifelse(data$component == "Merged reference", "GTOP + GENCODE", data$component)
-data$group <- factor(data$group, levels = c("GTOP", "GENCODE", "GTOP + GENCODE"))
-data$component <- factor(data$component, levels = c("Annotated", "Novel", "GENCODE v47", "GTOP + GENCODE"))
-ggplot(data, aes(group, count / 1000, fill = component)) +
-  geom_col(width = 0.65, color = NA, position = position_stack(reverse = TRUE)) +
-  scale_fill_manual(values = gtop_ref_colors, breaks = c("Annotated", "Novel"), drop = FALSE) +
-  scale_y_continuous(breaks = seq(0, 80, by = 10),expand = expansion(mult = c(0, 0.05))) +
-  labs(x = NULL, y = "Number of genes (x10^3)") +
-  theme_gtop()
-# Extended.Fig.2b  ------------------------------------------------------
-
 pretty_label <- function(x) {
   x <- gsub("_", " ", as.character(x))
   x <- tolower(x)
@@ -44,6 +26,25 @@ theme_gtop <- function(base_size = 10) {
       plot.title = element_blank()
     )
 }
+gtop_ref_colors <- c(
+  "Annotated" = "#cf928f",
+  "Unannotated" = "#ad3b2b",
+  "GENCODE v47" = "#9aaac2",
+  "GTOP + GENCODE" = "#6f86ad"
+)
+data <- read.delim("Ext_2a.txt", check.names = FALSE)
+data$component <- ifelse(data$component == "Merged reference", "GTOP + GENCODE", data$component)
+data$group <- factor(data$group, levels = c("GTOP", "GENCODE", "GTOP + GENCODE"))
+data$component <- factor(data$component, levels = c("Annotated", "Unannotated", "GENCODE v47", "GTOP + GENCODE"))
+ggplot(data, aes(group, count / 1000, fill = component)) +
+  geom_col(width = 0.65, color = NA, position = position_stack(reverse = TRUE)) +
+  scale_fill_manual(values = gtop_ref_colors, breaks = c("Annotated", "Unannotated"), drop = FALSE) +
+  scale_y_continuous(breaks = seq(0, 80, by = 10),expand = expansion(mult = c(0, 0.05))) +
+  labs(x = NULL, y = "Number of genes (x10^3)") +
+  theme_gtop()
+# Extended.Fig.2b  ------------------------------------------------------
+
+
 data <- read.delim("Ext_2b.txt", check.names = FALSE)
 
 data$tissue_group <- factor(data$tissue_group, levels = c("Novel tissue", "GTEx-matched tissue"))
@@ -296,10 +297,26 @@ expr$tissue_label <- factor(tissue_labels, levels = tissue_map$tissue_label)
 expr$transcript_id <- factor(expr$transcript_id, levels = rev(transcript_order))
 p1 <- ggplot(expr, aes(tissue_label, transcript_id, fill = log2_tpm)) +
   geom_tile(color = "white", linewidth = 0.2) +
-  scale_fill_gradient(low = "#f2f2f2", high = "#b2182b", na.value = "white") +
+  scale_fill_gradient(
+      low = "#f2f2f2", high = "#b2182b", na.value = "white",
+      limits = c(0, 13), oob = scales::squish,
+      breaks = c(0, 6.5, 13), labels = c("0", "6", "13"),
+      guide = guide_colorbar(
+        direction = "vertical", title.position = "top", label.position = "right",
+        theme = theme(
+          legend.ticks = element_line(color = "black", linewidth = 0.28),
+          legend.ticks.length = unit(c(-2.5, 0), "pt")
+	)
+      )
+    ) +
   labs(x = NULL, y = NULL, fill = "log2(TPM+1)") +
   theme_gtop() +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+  theme(
+      axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+      legend.position = "right",
+      legend.title = element_text(size = 10, color = "black"),
+      legend.text = element_text(size = 9, color = "black")
+    );p1
 
 structure <- read.delim("Ext_2i_structure.txt", check.names = FALSE)
 if (!("chrom" %in% names(structure))) structure$chrom <- "chrom"

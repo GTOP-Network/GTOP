@@ -2,7 +2,7 @@
 # Extended Fig.1 #
 #==============================================#
 
-setwd("/path/to/GTOP_code/extend/extend_1/input")
+setwd("/media/london_A/mengxin/GTOP_code/extend/extend_145/input")
 library(data.table)
 library(ggplot2)
 library(stringi)
@@ -14,7 +14,7 @@ library(ggpubr)
 library(magrittr)
 
 # Extended.Fig.1a: variant number and length ----------------------------------------
-dat <- fread("ExtendFig1a.PathogenicTR.txt")
+dat <- fread("ExtendFig1a.PathogenicTR.txt")## Individual-level TR genotype data are not publicly available but can be accessed through an approved data-access application.
 gene_order <- dat %>%
   group_by(gene) %>%summarise(mean_CNV = mean(CNV_LRS, na.rm = TRUE), .groups = "drop") %>%
   arrange(desc(mean_CNV)) %>%pull(gene)
@@ -22,12 +22,12 @@ gene_order <- dat %>%
 dat <- dat %>%mutate(gene = factor(gene, levels = gene_order))
 
 shared_bg <- dat %>%
-  filter(class == "Shared") %>%
+  dplyr::filter(class == "Shared") %>%
   group_by(gene) %>%
   summarise(xmin = 0, xmax = max(CNV_LRS), .groups = "drop") %>%
   mutate(gene = factor(gene, levels = gene_order))
 lrs_bg <-dat %>%
-  filter(class != "Shared") %>%
+  dplyr::filter(class != "Shared") %>%
   group_by(gene) %>%
   summarise(xmin = min(CNV_LRS), xmax = max(dat$CNV_LRS, na.rm = TRUE), .groups = "drop") %>%
   mutate(gene = factor(gene, levels = gene_order))

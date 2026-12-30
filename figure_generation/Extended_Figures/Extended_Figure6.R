@@ -8,7 +8,7 @@ library(dplyr)
 library(magrittr)
 library(ggplot2)
 library(ggpubr)
-setwd("/path/to/GTOP_code/extend/extend_6")
+setwd("/media/london_A/mengxin/GTOP_code/extend/extend_6")
 
 # Extended.Data.Fig.6a ----------------------------------------------------
 
@@ -52,6 +52,7 @@ rm_version_num <- function(x){
   return(strsplit(x,split=".",fixed = T)[[1]][1])
 }
 
+#Data can be downloaded from the website
 dat.gtex <- fread("./input/GTEx.eQTL_finemap.all_tissues.txt.gz",header=T,sep="\t")
 dat.gtop <- fread("./input/GTOP.finemap_ALL_tissues.snv_eQTL.txt.gz",header=T,sep="\t")
 
