@@ -72,42 +72,45 @@ Integrates S-LDSC enrichment, GWAS/QTL colocalization, comparisons with GTEx/JCT
 | Figure | Description |
 |---|---|
 | S2 | Whole-genome sequencing statistics |
-| S3 | Short-read RNA-seq quality control |
-| S4 | Long-read RNA-seq quality |
+| S3 | Quality control of short-read RNA-seq datasets |
+| S4 | Quality of long-read RNA sequencing |
 | S5 | ADMIXTURE ancestry components |
-| S6 | LRS/SRS variant detection comparison |
+| S6 | Comparison of variant detection by long- and short-read sequencing |
 | S7 | Variant discovery and genomic variation |
-| S8 | VEP genomic annotation |
+| S8 | Genomic annotation of variant classes based on VEP |
 | S11 | Consensus transcript discovery using seven tools |
 | S12 | Transcript discovery and filtering |
-| S14 | Peptide support and predicted protein structures |
-| S15 | Cross-platform gene/transcript expression consistency |
-| S16 | Iso-Seq sampling-depth evaluation |
-| S17 | Transcript-level co-expression modules |
-| S18 | Genotype phasing comparison |
-| S19 | ASE and ASTS across tissues |
-| S20 | Allele-specific gene expression and splicing |
-| S21 | Allele-specific splicing |
-| S22 | PCA-based gene-expression covariate selection |
-| S23 | PCA-based splicing covariate selection |
-| S24 | PCA-based transcript-usage covariate selection |
-| S25 | Inferred factors and measured covariates |
-| S26 | Cross-tissue sQTL consistency |
-| S27 | SV/TR-associated QTL representation and tagging |
-| S28 | sQTL enrichment in genomic features |
-| S29 | eQTL effect-size correlation across pancreas sites |
-| S30 | eQTL and ASE effect-size correlation |
-| S31 | GTOP–GTEx eQTL effect-size correlation |
-| S32 | Representative SV associated with IRGM expression |
-| S34 | GTOP–GTEx eQTL sharing and portability |
-| S35 | Effects of allele frequency and sample size on portability |
-| S36 | Fine-mapped sQTL credible sets containing SV/TR lead variants |
-| S37 | Joint fine-mapping after coverage filtering |
-| S38 | Robustness of SV/TR prioritization |
-| S39 | Representative SV prioritized by joint fine-mapping |
-| S40 | Heritability enrichment and GWAS colocalization |
-| S41 | GWAS loci with and without cis-eQTL colocalization |
-| S42 | Frequency-differentiated QTLs at disease-associated loci |
+| S13 | Effects of sampling depth and expression level on transcript tissue-distribution analyses |
+| S15 | Peptide support and predicted protein structures |
+| S16 | Consistency of gene and transcript expression quantification across RNA sequencing platforms |
+| S17 | Increased sequencing depth in GTOP enables improved detection of genes and transcripts |
+| S18 | Transcript-level co-expression modules |
+| S19 | Comparison of genotype phasing using long-read and short-read WGS data |
+| S20 | ASE and ASTS across tissues |
+| S21 | Allele-specific analysis of gene expression and splicing |
+| S22 | Allele-specific splicing analysis across human tissues |
+| S23 | Selection of covariates by PCA of the gene expression matrix in each examined tissue |
+| S24 | Selection of covariates by PCA of splicing matrix in each examined tissue |
+| S25 | Selection of covariates by PCA of the transcript usage matrix in each examined tissue |
+| S26 | Association of inferred factors with measured covariates |
+| S27 | Consistency of sQTL identification across tissues |
+| S28 | Classification of SV- and TR-associated eQTLs based on their representation in short-read datasets and linkage to nearby variants across tissues |
+| S29 | Enrichment of sQTLs in genomic functional features |
+| S30 | Correlation of effect size between eQTLs called from different pancreas tissue sites |
+| S31 | Concordance between QTL effect sizes and allele-specific effects in matched tissues and genes |
+| S32 | Correlation of eQTL effects between GTOP and GTEx in matched tissues and genes |
+| S33 | A structural variant associated with IRGM expression |
+| S35 | Assessment of eQTL sharing between GTOP and GTEx |
+| S36 | Effects of allele frequency and sample size on eQTL portability between GTOP and GTEx |
+| S37 | Proportion of fine-mapped 95% CSs of high-effect sQTLs with SV/TR as the lead variant |
+| S38 | Enrichment of SVs or TRs in joint fine-mapping of regulatory variants after filtering loci with low coverage |
+| S39 | SV/TR prioritization within mixed credible sets and enrichment analysis stratified by allele frequency and missingness |
+| S40 | Multiple causal simulation and effect persistence after conditional analysis |
+| S41 | Joint fine-mapping prioritizes an SV associated with NFATC1 expression |
+| S42 | Heritability enrichment and GWAS colocalization across molecular phenotypes and tissues |
+| S43 | Colocalization of cholelithiasis GWAS and TM4SF4 splicing QTL signals in the gallbladder |
+| S44 | Sensitivity of colocalization results and characterization of GWAS loci with and without cis-eQTL colocalization. |
+| S45 | Frequency-differentiated QTLs at disease-associated loci |
 
 ## Inputs and reproducibility
 
