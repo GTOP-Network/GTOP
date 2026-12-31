@@ -15,7 +15,7 @@ setwd(
 
 ## Panel A
 color_df <- fread(
-    "/path/to/GTOP_code/supp/supp_fig41.Figure/input/GMTiP_tissue_code_and_colors.csv"
+    "/path/to/GTOP_code/supp/supp_fig41/input/GMTiP_tissue_code_and_colors.csv"
 )
 color_vec <- paste0("#", color_df$Tissue_Color_Code)
 names(color_vec) <- color_df$Tissue
