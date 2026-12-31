@@ -20,33 +20,36 @@ setwd("/path/to/GTOP_code/supp/supp_fig42/")
 
 # Supp.Fig.42b: heritability --------------------------------------------------------
 
-observed <- fread("./input/Supp_Fig42a.obs.txt") %>%
+observed <- fread("./input/Supp_Fig42a.txt") %>%
   mutate(
     source = factor(source, levels = c("GTOP", "GTEx")),
     gwas_population = factor(gwas_population, levels = c("EAS", "EUR"))
   )
 
-control <- fread("./input/Supp_Fig42a.control.txt") %>%
-  mutate(
-    source = factor(source, levels = c("GTOP", "GTEx")),
-    gwas_population = factor(gwas_population, levels = c("EAS", "EUR"))
-  )
 
 plot_population <- function(population) {
   obs <- observed %>% dplyr::filter(gwas_population == population)
-  ctrl <- control %>% dplyr::filter(gwas_population == population)
 
   ggplot() +
-    geom_boxplot(
-      data = ctrl,
-      aes(x = source, y = estimate, group = source), color = "#7AC185", position = position_nudge(x = 0.18), 
-      width = 0.15, fill = "white", linewidth = 0.6, outlier.size = 0.8, show.legend = FALSE
-    ) +
     geom_pointrange(
       data = obs,
       aes( x = source, y = enrichment, ymin = low, ymax = high), size = 0.65, color = "#7AC185"
     ) +
     scale_x_discrete(limits = c("GTOP", "GTEx"))+
+    scale_y_continuous(
+      breaks = if (population == "EAS") {
+        seq(0, 15, 5)
+      } else {
+        seq(3, 12, 3)
+      }
+    ) +
+    coord_cartesian(
+      ylim = if (population == "EAS") {
+        c(0, 15)
+      } else {
+        c(1, 12)
+      }
+    ) +
     labs(
       title = paste(population, "GWAS"),
       x = NULL,
