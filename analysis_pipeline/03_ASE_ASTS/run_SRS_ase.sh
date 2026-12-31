@@ -61,7 +61,7 @@ date
 echo "++++++++++++++++++++++++++++++++++++++++"
 vcffilename=`echo '$sample'| cut -d'-' -f1-2`
 echo $vcffilename
-module load gatk/4.1.0.0-gcc-9.2.0
+module load gatk
 
 
 tabix -p vcf -f '$PHASE_VCF_dir'/${vcffilename}_het_chr'${chr}'.vcf.gz
@@ -70,7 +70,7 @@ gatk --java-options "-Xmx24g -Xms12g -XX:ParallelGCThreads=8" ASEReadCounter -R 
 
 
 
-module unload gatk/4.1.0.0-gcc-9.2.0
+module unload gatk
 
 
 echo "processs will sleep 30s"

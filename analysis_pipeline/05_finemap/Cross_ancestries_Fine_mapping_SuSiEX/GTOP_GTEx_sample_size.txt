@@ -1,0 +1,8 @@
+Adipose	149	469
+Adrenal_Gland	149	233
+Liver	146	208
+Muscle	85	706
+Pancreas_Body	139	305
+Skin	72	517
+Spleen	73	227
+Whole_Blood	143	670

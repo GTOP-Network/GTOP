@@ -5,9 +5,6 @@
 # ==============================================================================
 
 #%% ------------------------ 0. prepare files (packages, input files, output files)
-PROJECT_DIR <- "path/to/dir"
-setwd(PROJECT_DIR)
-
 suppressPackageStartupMessages({
     library(data.table)
     library(tidyverse)
@@ -20,13 +17,14 @@ IN_GNOMAD_FREQ_FILE <- "/path/to/data/genotype/gnomad/gtop_intersect_gnomad_info
 IN_CHRPOS_RSID_FILE <- "/path/to/data/genotype/gtop/gtop_chrpos_rsid.txt"
 
 # ------------ output
-OUT_DATA_FILE <- "output/data/integrated_freq.txt"
-OUT_AF_PLOT_FILE <- "output/figures/AF_correlation_GTOP_gnomAD.pdf"
+OUT_DATA_FILE <- "/path/to/output/data/integrated_freq.txt"
+OUT_AF_PLOT_FILE <- "/path/to/output/figures/AF_correlation_GTOP_gnomAD.pdf"
+
 lapply(
     unique(dirname(c(OUT_DATA_FILE, OUT_AF_PLOT_FILE))),
     function(x) {
         if (!dir.exists(x)) {
-            dir.create(recursive = TRUE)
+            dir.create(x, recursive = TRUE)
         }
     }
 )
@@ -86,12 +84,37 @@ gnomad_freq <- gnomad_freq[
         AN_sas > MIN_AN
 ]
 
+gnomad_freq$chr_pos_ref_alt <- paste0(
+    gnomad_freq$CHROM,
+    "_",
+    gnomad_freq$POS,
+    "_",
+    gnomad_freq$REF,
+    "_",
+    gnomad_freq$ALT
+)
 
-#%% ------------------------ 3. Integrate GTOP and gnomAD (five ancestry groups)
+gnomad_freq$AF_neas <- (gnomad_freq$AC_afr +
+    gnomad_freq$AC_amr +
+    gnomad_freq$AC_eur +
+    gnomad_freq$AC_sas) /
+    (gnomad_freq$AN_afr +
+        gnomad_freq$AN_amr +
+        gnomad_freq$AN_eur +
+        gnomad_freq$AN_sas)
+
 integrated_freq <- merge(
-    gnomad_freq,
+    gnomad_freq[, .(
+        chr_pos_ref_alt,
+        AF_afr,
+        AF_amr,
+        AF_eas,
+        AF_eur,
+        AF_sas,
+        AF_neas
+    )],
     gtop_freq[, .(ID = variant_id, chr_pos_ref_alt, af_gtop)],
-    by = "ID"
+    by = "chr_pos_ref_alt"
 )
 
 ## Cast AF columns to numeric (raw gnomAD export may store these as character)
@@ -100,17 +123,9 @@ integrated_freq[, `:=`(
     af_amr = as.numeric(AF_amr),
     af_eas = as.numeric(AF_eas),
     af_eur = as.numeric(AF_eur),
-    af_sas = as.numeric(AF_sas)
+    af_sas = as.numeric(AF_sas),
+    af_neas = as.numeric(AF_neas)
 )]
-
-integrated_freq$af_neas <- (integrated_freq$AC_afr +
-    integrated_freq$AC_amr +
-    integrated_freq$AC_eur +
-    integrated_freq$AC_sas) /
-    (integrated_freq$AN_afr +
-        integrated_freq$AN_amr +
-        integrated_freq$AN_eur +
-        integrated_freq$AN_sas)
 
 integrated_freq$type_afr <- case_when(
     integrated_freq$af_afr == 0 | integrated_freq$af_afr == 1 ~ "U",
@@ -162,7 +177,7 @@ table(integrated_freq$af_eas >= 0.05 & integrated_freq$af_eas <= 0.95) # 6701993
 integrated_freq <- integrated_freq[af_eas >= 0.05 & af_eas <= 0.95]
 
 
-#%% ------------------------ 4. Pearson correlation (GTOP vs. gnomAD EAS)
+#%% ------------------------ 3. Pearson correlation (GTOP vs. gnomAD EAS)
 r_pearson <- cor(
     integrated_freq$af_gtop,
     integrated_freq$af_eas,
@@ -186,5 +201,5 @@ ggplot(integrated_freq, aes(x = af_eas, y = af_gtop)) +
 ggsave(OUT_AF_PLOT_FILE, width = 6, height = 5)
 
 
-#%% ------------------------ 5. Save integrated frequency table
+#%% ------------------------ 4. Save integrated frequency table
 fwrite(integrated_freq, OUT_DATA_FILE, sep = "\t")

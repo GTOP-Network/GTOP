@@ -12,11 +12,11 @@ set -euo pipefail
 
 THREADS=$SLURM_CPUS_PER_TASK
 
-workdir="/path/to/isolaser"
+workdir="/PATH/TO/workdir"
 refg="${workdir}/ref/genome.fa"
 
-gtf="${workdir}/input/enhanced_gtf/GTOP.sorted.gtf.gz"
-fasta="${workdir}/input/enhanced_gtf/GTOP.fa"
+gtf="/PATH/TO/gtffile"
+fasta="/PATH/TO/fafile"
 outdir="${workdir}/output/db"
 mkdir -p $outdir
 
@@ -36,7 +36,7 @@ function extract_exonic_parts() {
 
 # main func
 function main() {
-    source /path/to/bin/activate /path/to/dir/.conda/envs/isoLASER
+    source /path/to/software/anaconda/anaconda3-2019.10-py37/bin/activate /path/to/.conda/envs/isoLASER
     extract_exonic_parts
 }
 main

@@ -5,9 +5,6 @@
 # ==============================================================================
 
 #%% ------------------------ 0. prepare files (packages, input files, output files)
-PROJECT_DIR <- "/path/to/dir"
-setwd(PROJECT_DIR)
-
 suppressPackageStartupMessages({
     library(data.table)
     library(tidyverse)
@@ -16,7 +13,7 @@ suppressPackageStartupMessages({
 })
 
 variant_freq <- fread(
-    "../path/to/output/data/integrated_freq.txt"
+    "/path/to/output/data/integrated_freq.txt"
 )
 
 
@@ -24,7 +21,10 @@ fdQTL_merged_data <- lapply(
     c("snv_eqtl", "snv_juqtl", "snv_tuqtl"),
     function(tmp_xqtl_type) {
         fdQTL_res <- fread(
-            sprintf("output/data/fm_freq/%s_fm_rare.txt", tmp_xqtl_type)
+            sprintf(
+                "/path/to/output/data/fm_freq/%s_fm_rare.txt",
+                tmp_xqtl_type
+            )
         )
 
         fdQTL_res$ensg <- gsub(";.+", "", fdQTL_res$gene_locus)
@@ -41,7 +41,7 @@ fdQTL_merged_data <- lapply(
 
         fm_info <- fread(
             sprintf(
-                "output/data/cs_combining/%s/collapsed_cs_results.txt",
+                "/path/to/output/data/cs_combining/%s/collapsed_cs_results.txt",
                 tmp_xqtl_type
             )
         )
@@ -152,32 +152,4 @@ fdQTL_merged_df[, (cols) := lapply(.SD, round, digits = 3), .SDcols = cols]
 fdQTL_merged_df <- fdQTL_merged_df |>
     arrange(xqtl_type, phenotype_id, indep_loci, tissue)
 
-fwrite(fdQTL_merged_df, "output/data/fdQTL_all_info.txt", sep = "\t")
-
-
-uniqe_loci <- unique(fdQTL_merged_df[, .(
-    xqtl_type,
-    ensg,
-    indep_loci,
-    afr,
-    eur,
-    sas,
-    amr
-)])
-table(uniqe_loci$xqtl_type == "eQTL")
-
-uniqe_loci1 <- uniqe_loci[uniqe_loci$xqtl_type == "eQTL", ]
-table(
-    uniqe_loci1$afr != "C" &
-        uniqe_loci1$eur != "C" &
-        uniqe_loci1$sas != "C" &
-        uniqe_loci1$amr != "C"
-) # 76
-
-uniqe_loci2 <- uniqe_loci[uniqe_loci$xqtl_type != "eQTL", ]
-table(
-    uniqe_loci2$afr != "C" &
-        uniqe_loci2$eur != "C" &
-        uniqe_loci2$sas != "C" &
-        uniqe_loci2$amr != "C"
-) # 184
+fwrite(fdQTL_merged_df, "/path/to/output/data/fdQTL_all_info.txt", sep = "\t")

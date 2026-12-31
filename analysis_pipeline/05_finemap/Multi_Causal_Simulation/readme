@@ -1,0 +1,9 @@
+## Generate simulated phenotype for K causal SNVs, where K=1,2,3
+### Required input files: 1) a table containing genotypes of all variants within 1Mb of target locus (eVar_GT.vcf);
+### Required input files: 2) a variant classes annotation file (eVar.anno) describing the classes (SNV/SV/TR) of variants in the genotype table 
+### Required input files: 3) a table containing LD value between each SV/TR and each SNV (SNV_SV_TR_LD_R2_N.txt) within eVar_GT.vcf
+### Required input files: 4) a table (three columns: PID/FID/expression) containing gene expression (normalized) of the tested gene in each sample (row)
+### Required input files: 5) a table containing covariates information that used for QTL mapping in the tested tissue (e.g Adipose.covariates.txt)
+#
+### Run the pipeline for each locus separately: Rscript multi_causal_simulation.R -t [tissue] -g [gene]
+### Create a directory for each locus (named by gene id) prior executing the pipeline and make sure the input files 1), 2), 3) and 4) were ready in that directory

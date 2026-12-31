@@ -2,8 +2,8 @@
 
 main(){
 
-	s1_run_pca
-	s2_prepare_covariates
+#	s1_run_pca
+#	s2_prepare_covariates
 }
 
 function s1_run_pca(){
@@ -22,7 +22,7 @@ function s1_run_pca(){
 	done
 }
 
-function s2_merge_rnaseqc(){
+function s2_prepare_covariates(){
 	curr_dir=`pwd`
 	outdir=$curr_dir/output/covariates
 

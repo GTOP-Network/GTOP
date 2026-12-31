@@ -6,32 +6,44 @@ main(){
 	extract_asso_by_gene_gtex
 	run_format_gtop_asso
 	run_susieX
-	summarize_susieX
 }
 
 # global variables
 WKDIR=`pwd`
+mkdir -p $WKDIR/task
 
-
+# input 1: GTOP.gene_info.txt which provide TSS of each gene
+# input 2: eGenes in each tissue
 function generate_gene_list(){
-	Tissue=$1
+	TissueList=( Adipose Adrenal_Gland Liver Muslce Pancreas_Body Skin Spleen Whole_Blood )
 	annotation=$WKDIR/input/GTOP.gene_info.txt
+	for Tissue in ${TissueList[@]}
+	do
+		Rscript $WKDIR/src/generate_egene_list.R -a $annotation -t $Tissue
+		mkdir -p $WKDIR/task/$Tissue
 
-	Rscript $WKDIR/src/generate_egene_list.R -a $annotation -t $Tissue
-	Rscript $WKDIR/src/shared_egenes.R -t $Tissue
+		split -l 50 $WKDIR/input/${Tissue}.egene_list.txt -d $WKDIR/task/${Tissue}/task_
+	done
 }
 
+ 
 function run_susieX(){
+	TissueList=( Adipose Adrenal_Gland Liver Muslce Pancreas_Body Skin Spleen Whole_Blood )
 	Refdir=$WKDIR/input/reference
-	tissue=Adipose
-	susiedir=$WKDIR/output/${tissue}/SuSiEx
-	outdir=$WKDIR/output/$tissue/SuSiEx/results
-	mkdir -p $outdir
-	for f in `ls $WKDIR/task/task_*`
+	File_samplesize=$WKDIR/input/GTOP_GTEx_sample_size.txt
+
+	for tissue in ${TissueList[@]}
 	do
-		task=`basename $f`
-		echo $task
-		echo "#!/bin/bash
+		gtop_N=`cat $File_samplesize|grep $tissue|cut -f2`
+		gtex_N=`cat $File_samplesize|grep $tissue|cut -f3`
+		susiedir=$WKDIR/output/${tissue}/SuSiEx
+		outdir=$WKDIR/output/$tissue/SuSiEx/results
+		mkdir -p $outdir
+		for f in `ls $WKDIR/task/$tissue/task_*`
+		do
+			task=`basename $f`
+			echo $task
+			echo "#!/bin/bash
 #SBATCH --job-name=susieX_${tissue}_$task
 #SBATCH --partition=cu-1
 #SBATCH --nodes=1
@@ -46,12 +58,13 @@ OUTDIR=$outdir
 TASK=$task
 basedir=$WKDIR
 SuSiExDIR=$susiedir
+N_gtop=$gtop_N
+N_gtex=$gtex_N
 " > $WKDIR/submit_susieX.${tissue}.${task}.slurm
-		echo $'
+			echo $'
 
 echo "start at:"
 date
-#cd $SLURM_SUBMIT_DIR
 
 cd $SuSiExDIR/examples
 
@@ -72,7 +85,7 @@ do
 	if [ $Nsig -gt 5 ]
 	then
 		../bin/SuSiEx --sst_file=GTOP_${GENE}.sumstat.txt,GTEX_${GENE}.sumstat.txt \
-			--n_gwas=122,258 \
+			--n_gwas=${N_gtop},${N_gtex} \
 			--ref_file=$REFDIR/GTOP,$REFDIR/GTEx \
 			--ld_file=${GENE}_GTOP,${GENE}_GTEx \
 			--out_dir=$OUTDIR \
@@ -92,20 +105,22 @@ do
 	fi
 
 
-done < $basedir/task_blood/$TASK
+done < $basedir/task/$TISSUE/$TASK
 
 echo "end at:"
 date
 ' >> $WKDIR/submit_susieX.${tissue}.${task}.slurm
-		sbatch $WKDIR/submit_susieX.${tissue}.${task}.slurm
+			sbatch $WKDIR/submit_susieX.${tissue}.${task}.slurm
+		done
 	done
 }
 
 function run_format_gtop_asso(){
-	Tissue=Adipose
+	TissueList=( Adipose Adrenal_Gland Liver Muslce Pancreas_Body Skin Spleen Whole_Blood )
 	Reference=$WKDIR/input/reference/GTOP.SNP_list.txt
-
-	echo "#!/bin/bash
+	for Tissue in ${TissueList[@]}
+	do
+		echo "#!/bin/bash
 #SBATCH --job-name=format_gtop_asso.${Tissue}
 #SBATCH --partition=cu-1
 #SBATCH --nodes=1
@@ -117,7 +132,7 @@ TISSUE=$Tissue
 REF=$Reference
 baseDIR=$WKDIR
 " > $WKDIR/submit_format_${Tissue}.slurm
-	echo '
+		echo '
 echo "start at:"
 date
 
@@ -127,25 +142,28 @@ Rscript $baseDIR/src/add_snp_meta.R -r $REF -t $TISSUE
 echo "end at:"
 date
 ' >> $WKDIR/submit_format_${Tissue}.slurm
-	sbatch $WKDIR/submit_format_${Tissue}.slurm
+		sbatch $WKDIR/submit_format_${Tissue}.slurm
+	done
 }
 
 function extract_asso_by_gene(){
 	eqtlDIR=$WKDIR/input/eQTL_GTOP
-	tissue=Adipose
-	outdir=$WKDIR/output/${tissue}/SuSiEx/examples
-	mkdir -p $WKDIR/output/${tissue}
-
-	if [ ! -d "$outdir" ]
-	then
-		cp -r $WKDIR/output/SuSiEx $WKDIR/output/$tissue
-	fi
-
-	for f in `ls $WKDIR/task/task_*`
+	TissueList=( Adipose Adrenal_Gland Liver Muslce Pancreas_Body Skin Spleen Whole_Blood )
+	for tissue in ${TissueList[@]}
 	do
-		task=`basename $f`
-		echo $task
-		echo "#!/bin/bash
+		outdir=$WKDIR/output/${tissue}/SuSiEx/examples
+		mkdir -p $WKDIR/output/${tissue}
+
+		if [ ! -d "$outdir" ]
+		then
+			cp -r $WKDIR/output/SuSiEx $WKDIR/output/$tissue
+		fi
+
+		for f in `ls $WKDIR/task/$tissue/task_*`
+		do
+			task=`basename $f`
+			echo $task
+			echo "#!/bin/bash
 #SBATCH --job-name=${tissue}_$task
 #SBATCH --partition=cu-1
 #SBATCH --nodes=1
@@ -159,7 +177,7 @@ TISSUE=$tissue
 OUTdir=$outdir
 TASK=$task
 " > $WKDIR/submit_${tissue}_${task}.slurm
-		echo $'
+			echo $'
 
 echo "task start:"
 date
@@ -174,25 +192,28 @@ do
 	zcat $QTLdir/cis_QTL/text_format/${TISSUE}.cis_eQTL.all_pairs.txt.gz|grep "$gene" |awk \'{print $2"\\t"$7"\\t"$8"\\t"$9}\' >> $OUTdir/GTOP_${genePRE}.txt
 done
 ' >> $WKDIR/submit_${tissue}_${task}.slurm
-		sbatch $WKDIR/submit_${tissue}_${task}.slurm
+			sbatch $WKDIR/submit_${tissue}_${task}.slurm
+		done
 	done
 }
 
 
 function extract_asso_by_gene_gtex(){
 	eqtlDIR=$WKDIR/input/eQTL_GTEx
-	tissue=Adipose
-	outdir=$WKDIR/output/${tissue}/SuSiEx/examples
-	if [ ! -d "$outdir" ]
-	then
-		cp -r $WKDIR/output/SuSiEx $WKDIR/output/$tissue
-	fi
-
-	for f in `ls $WKDIR/task/task_*`
+	TissueList=( Adipose Adrenal_Gland Liver Muslce Pancreas_Body Skin Spleen Whole_Blood )
+	for tissue in ${TissueList[@]}
 	do
-		task=`basename $f`
-		echo $task
-		echo "#!/bin/bash
+		outdir=$WKDIR/output/${tissue}/SuSiEx/examples
+		if [ ! -d "$outdir" ]
+		then
+			cp -r $WKDIR/output/SuSiEx $WKDIR/output/$tissue
+		fi
+
+		for f in `ls $WKDIR/task/$tissue/task_*`
+		do
+			task=`basename $f`
+			echo $task
+			echo "#!/bin/bash
 #SBATCH --job-name=gtex_${tissue}_$task
 #SBATCH --partition=cu-1
 #SBATCH --nodes=1
@@ -206,7 +227,7 @@ TISSUE=$tissue
 OUTdir=$outdir
 TASK=$task
 " > $WKDIR/submit_${tissue}_${task}.gtex.slurm
-		echo $'
+			echo $'
 
 echo "task start:"
 date
@@ -225,19 +246,9 @@ done
 echo "task end:"
 date
 ' >> $WKDIR/submit_${tissue}_${task}.gtex.slurm
-		sbatch $WKDIR/submit_${tissue}_${task}.gtex.slurm
+			sbatch $WKDIR/submit_${tissue}_${task}.gtex.slurm
+		done
 	done
 }
-function summarize_susieX(){
-	WKDIR=`pwd`
-	tissue_list=( Adipose Adrenal_Gland Liver Muscle Pancreas_Body Spleen Skin Whole_Blood )
-	for Tissue in ${tissue_list[@]}
-	do
-		echo $Tissue
-		bash $WKDIR/src/summarize_susiex_res.sh $WKDIR/output/$Tissue/SuSiEx/results $Tissue
-	done
-
-}
-
 
 main

@@ -37,7 +37,7 @@ fastq_dirs=[
 # RUN_LOG_DIR=f'{PROJ_DIR}/path/to/run_log/SRS_downsampling'
 # OUTPUT_DIR='/path/to/tmp/SRS_downsampling_quant'
 
-check_dir = f'{RUN_LOG_DIR}/HPC/check'
+check_dir = f'{RUN_LOG_DIR}/path/to/check'
 FAILED_SAMPLES_LIST_PATH = f'{check_dir}/failed_sample_ids.txt'
 FAILED_SAMPLES_DETAIL_PATH = f'{check_dir}/failed_sample_details.tsv'
 BAD_TRANSCRIPT_ID_REPORT_PATH = f'{check_dir}/rsem_bad_transcript_ids.tsv'
@@ -49,7 +49,7 @@ NASFS1_FASTQ_COPY_DIR='/path/to/raw_data/GTOP/RNA/SRS/fastq'
 COPY_CHUNK_SIZE=64*1024*1024
 COPY_WORKERS=4
 COPY_PROGRESS_INTERVAL=5
-UNPASSED_SRRNA_SAMPLE_TABLE=f'{RUN_LOG_DIR}/HPC/check/unpassed_srRNA_sample_ids.csv'
+UNPASSED_SRRNA_SAMPLE_TABLE=f'{RUN_LOG_DIR}/path/to/check/unpassed_srRNA_sample_ids.csv'
 MIN_PASS_FASTQ_SIZE=1024*1024*1024
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -235,7 +235,7 @@ def remain_sr_task():
     sid_df=_load_all_unique_fastq_gt_1g()
     fq_ids=set(sid_df['sample_id'].tolist())
     quant_methods=['salmon','rsem','stringtie']
-    sr_dir=f'{PROJ_DIR}/project/GMTiP-RNA/20251031/short_read/HPC/output'
+    sr_dir=f'{PROJ_DIR}/project/GMTiP-RNA/20251031/short_read/path/to/output'
     for quant_method in ['rsem']:
         df=pd.read_csv(f'{sr_dir}/{quant_method}/quant/gencode.gene.count.{quant_method}.tsv',sep='\t',
                        index_col=0,nrows=0)
@@ -258,7 +258,7 @@ def _load_quant_conf():
 
 def _check_success_samples(must_in_db=True, ref_key=REF_TAG):
     passed_samples=pd.read_csv(passed_srRNA_sample_path)['sample_id'].tolist()
-    base_dir = f'{OUTPUT_DIR}/HPC/output/sample_based'
+    base_dir = f'{OUTPUT_DIR}/path/to/output/sample_based'
     success_count = 0
     total_count = 0
     failed_samples = {}
@@ -322,7 +322,7 @@ def _check_success_samples(must_in_db=True, ref_key=REF_TAG):
     with open(failed_out, 'w') as f:
         for sample_id in sorted(failed_samples):
             f.write(sample_id + '\n')
-            # out_res_dir=f'{OUTPUT_DIR}/HPC/output/sample_based/{sample_id}'
+            # out_res_dir=f'{OUTPUT_DIR}/path/to/output/sample_based/{sample_id}'
             # if os.path.isdir(out_res_dir):
             #     shutil.rmtree(out_res_dir)
             #     print(f'rm {sample_id}')
@@ -342,7 +342,7 @@ def _check_success_samples(must_in_db=True, ref_key=REF_TAG):
 
 
 def _check_rsem_transcript_ids(ref_key=REF_TAG):
-    base_dir = f'{OUTPUT_DIR}/HPC/output/sample_based'
+    base_dir = f'{OUTPUT_DIR}/path/to/output/sample_based'
     if not os.path.isdir(base_dir):
         print(f'ERROR: sample base dir not found: {base_dir}')
         return

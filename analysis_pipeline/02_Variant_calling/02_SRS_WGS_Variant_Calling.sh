@@ -215,8 +215,11 @@ function SNV_calling(){
     --recal-file ${out_dir}/cohort.INDEL.recal \
     -mode INDEL \
 
-    bcftools annotate -a GCF_000001405.40.vcf.gz -c ID    ${out_dir}/GTOP_SRS.VQSR.SNP.99.8.INDEL.99.95.chrs.vcf.gz   -Oz -o ${out_dir}/GTOP_SRS.VQSR.SNP.99.8.INDEL.99.95.dbSNP156.chrs.vcf.gz && tabix -p vcf  ${out_dir}/GTOP_SRS.VQSR.SNP.99.8.INDEL.99.95.dbSNP156.chrs.vcf.gz
-    bcftools view -f PASS  ${out_dir}/GTOP_SRS.VQSR.SNP.99.5.INDEL.99.dbSNP156.ID.chrs.vcf.gz   -Oz -o  ${out_dir}/GTOP_SRS.VQSR.SNP.99.5.INDEL.99.dbSNP156.ID.PASS.chrs.vcf.gz  && tabix -p vcf  ${out_dir}/GTOP_SRS.VQSR.SNP.99.5.INDEL.99.dbSNP156.ID.PASS.chrs.vcf.gz  
+    bcftools annotate -a GCF_000001405.40.vcf.gz -c ID  \
+    ${out_dir}/GTOP_SRS.VQSR.SNP.99.8.INDEL.99.95.chrs.vcf.gz  \
+    -Oz -o ${out_dir}/GTOP_SRS.VQSR.SNP.99.8.INDEL.99.95.dbSNP156.chrs.vcf.gz && tabix -p vcf  ${out_dir}/GTOP_SRS.VQSR.SNP.99.8.INDEL.99.95.dbSNP156.chrs.vcf.gz
+    bcftools view -f PASS  ${out_dir}/GTOP_SRS.VQSR.SNP.99.8.INDEL.99.95.dbSNP156.chrs.vcf.gz   \
+    -Oz -o  ${out_dir}/GTOP_SRS.VQSR.SNP_INDEL_dbSNP156.ID.PASS.chrs.vcf.gz  && tabix -p vcf  ${out_dir}/GTOP_SRS.VQSR.SNP_INDEL_dbSNP156.ID.PASS.chrs.vcf.gz  
 
 }
 

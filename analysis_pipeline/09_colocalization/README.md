@@ -3,6 +3,9 @@
 This directory contains a series of R scripts for **fine-mapping and colocalization analyses of genome-wide association study (GWAS) and cis-QTL signals**. The pipeline integrates GWAS and QTL summary statistics to prioritize putative causal variants and evaluate whether GWAS and molecular QTL associations share the same underlying causal signals.
 
 ## Script Overview
+### `a0.check_alleles.R`
+
+Performs allele consistency checks of GWAS summary statistics against the 1000 Genomes East Asian (EAS) reference panel (hg38), excluding variants with invalid, reversed, or mismatched alleles, and generating chromosome-specific datasets for downstream colocalization analysis.
 
 ### `a1.finemapping_for_GWAS.R`
 

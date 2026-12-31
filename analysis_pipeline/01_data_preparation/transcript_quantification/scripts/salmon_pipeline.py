@@ -21,7 +21,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# ref_gtf_prefix = {'enhanced': f'{PROJ_ROOT_DIR}/path/to/long_read/HPC/output/enhanced_gtf/GTOP_novel-GENCODE_v47',
+# ref_gtf_prefix = {'enhanced': f'{PROJ_ROOT_DIR}/path/to/long_read/path/to/output/enhanced_gtf/GTOP_novel-GENCODE_v47',
 #             'gencode': f'{PROJ_ROOT_DIR}/raw_data/GMTiP/ref/LRS/gencode.v47.annotation'}
 
 # ref_gtf_prefix = {ref_g: f'{PROJ_DIR}/path/to/output/assemble/Merge/{ref_g}/{ref_g}.SRS_LRS.stringtie_merge'

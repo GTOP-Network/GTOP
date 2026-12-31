@@ -21,7 +21,7 @@ tr_vcf="/path/to/TR.genotypes.vcf.gz"
 # Phenotype, genotype and covariate sample IDs must correspond.
 tissues="Adipose Adrenal_Gland Gallbladder Liver Muscle Pancreas_Body Pancreas_Head Pancreas_Tail Skin Spleen Whole_Blood"
 gtypes="SNP TR SV"
-covsets="PMI_RIN base"
+covsets="PMI_RIN"
 threads=32
 sv_threads=5
 window=1000000

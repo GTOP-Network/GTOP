@@ -5,9 +5,6 @@
 # ==============================================================================
 
 #%% ------------------------ 0. prepare files (packages, input files, output files)
-CURRENT_DIR <- "/path/to/dir"
-setwd(CURRENT_DIR)
-
 suppressPackageStartupMessages({
     library(data.table)
     library(tidyverse)

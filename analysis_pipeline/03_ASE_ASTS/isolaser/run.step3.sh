@@ -1,6 +1,6 @@
 #!/bin/bash
 
-workdir="/path/to/myprojs/gtop/20251108-LR-RNAseq/isolaser"
+workdir="/PATH/TO/workdir"
 outdir="${workdir}/output/isolaser"
 sampleids="${workdir}/input/sampleids.txt"
 mapfile -t sampleid_arr < $sampleids

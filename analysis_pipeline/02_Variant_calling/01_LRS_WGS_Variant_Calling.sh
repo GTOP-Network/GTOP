@@ -33,15 +33,15 @@ function TR_calling(){
 		--output-type z --force-single 
 
     # 3. TR Variant Filtering 
-    # 3.1 Filtering by missingness rate (max-missing 0.80)
-    vcftools --gzvcf ${output_dir}/GTOP_LRS_TR.raw.vcf.gz --max-missing 0.80 --recode --recode-INFO-all --out ${output_dir}/GTOP_LRS_TR.raw.miss80
+    # 3.1 Filtering by missingness rate (max-missing 0.85)
+    vcftools --gzvcf ${output_dir}/GTOP_LRS_TR.raw.vcf.gz --max-missing 0.85 --recode --recode-INFO-all --out ${output_dir}/GTOP_LRS_TR.raw.miss85
     # 3.2 removed TRs without major allele frequency <0.95 and allele count > 1 
     echo "Step 3.2a: Calculating AF and filtering by MAF <0.95 and AC > 1..."
-    bcftools +fill-tags ${output_dir}/GTOP_LRS_TR.raw.miss80.recode.vcf -Oz -o ${output_dir}/GTOP_LRS_TR.raw.miss80.AF.vcf.gz --threads 32 -- -t AF 
-    echo "Step 3.2b: Filtering by max-maf 0.95 and min-alleles 2..."
-    vcftools --gzvcf ${output_dir}/GTOP_LRS_TR.raw.miss80.AF.vcf.gz --max-maf 0.95 --min-alleles 2 --recode --recode-INFO-all --stdout | bgzip -c > ${output_dir}/GTOP_LRS_TR.raw.miss80.AF95.AC1.vcf.gz
+    bcftools +fill-tags ${output_dir}/GTOP_LRS_TR.raw.miss85.recode.vcf -Oz -o ${output_dir}/GTOP_LRS_TR.raw.miss85.AF.vcf.gz --threads 32 -- -t AF 
+    echo "Step 3.2b: Filtering by maf 0.95 and min-alleles 2..."
+    vcftools --gzvcf ${output_dir}/GTOP_LRS_TR.raw.miss85.AF.vcf.gz --max-maf 0.95 --min-alleles 2 --recode --recode-INFO-all --stdout | bgzip -c > ${output_dir}/GTOP_LRS_TR.raw.miss85.AF95.AC1.vcf.gz
 	bcftools view -r chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY \
-    ${output_dir}/GTOP_LRS_TR.raw.miss80.AF95.AC1.vcf.gz -Oz -o ${output_dir}/GTOP_LRS_TR.raw.miss80.AF95.AC1.autosomeXY.vcf.gz
+    ${output_dir}/GTOP_LRS_TR.raw.miss85.AF95.AC1.vcf.gz -Oz -o ${output_dir}/GTOP_LRS_TR.raw.miss85.AF95.AC1.autosomeXY.vcf.gz
 
 
 }

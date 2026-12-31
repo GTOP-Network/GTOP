@@ -32,6 +32,7 @@ generate_snp_f
 ldsc_annot_f
 make_annot_f
 enrichment_f
+
 }
 
 
@@ -155,10 +156,6 @@ done
 done
 
 }
-
-
-
-
 
 
 

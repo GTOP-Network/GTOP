@@ -5,6 +5,9 @@ This directory contains a suite of R scripts for comprehensive **frequency-diffe
 The scripts are organized into four sequential analytical stages (`a1`–`a4`), reflecting the logical workflow of the analysis.
 
 ## Script Overview
+### `a0.gnomAD_freq.sh`
+
+Identifies overlapping SNVs between the GTOP genotype dataset (MAF ≥ 0.05) and gnomAD v4.1. Variants are matched based on chromosome, genomic position, reference allele (REF), and alternative allele (ALT). For matched variants, the original gnomAD variant ID is replaced with the corresponding GTOP variant ID.
 
 ### `a1.gtop_gnomad_af_comparison.R`
 
@@ -26,7 +29,7 @@ Identifies frequency-differentiated quantitative trait loci (fdQTLs) by integrat
 
 Run the scripts sequentially to follow the standard analytical workflow:
 
-`a1` → `a2` → `a3` → `a4`
+`a0` → `a1` → `a2` → `a3` → `a4`
 
 Required R packages include, but are not limited to:
 

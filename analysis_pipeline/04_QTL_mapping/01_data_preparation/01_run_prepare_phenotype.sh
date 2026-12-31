@@ -2,14 +2,13 @@
 
 main(){
 
-	s1_run_rnaseqc
-	s2_merge_rnaseqc
-	s3__generate_expMat_gct_by_tissue
-	s4_prepare_phenotype
-	s5_generate_phenotype_bed
+#	s1_run_rnaseqc
+#	s2_merge_rnaseqc
+#	s3_generate_expMat_gct_by_tissue
+#	s4_prepare_phenotype
+#	s5_generate_phenotype_bed
 }
 rawbam_dir=$curr_dir/input/bam
-curr_dir=$(pwd)
 
 function s1_run_rnaseqc(){
 	curr_dir=`pwd`
@@ -66,7 +65,7 @@ date
 function s2_merge_rnaseqc(){
 	RNASeQCdir=$base_dir/output/RNASeQC_out
 	curr_dir=`pwd`
-	Rscript $curr_dir/scripts/merge_rnaseqc.R -p $RNASeQCdir
+	Rscript $curr_dir/script/merge_rnaseqc.R -p $RNASeQCdir
 }
 
 
@@ -75,7 +74,7 @@ function s3_generate_expMat_by_tissue(){
 	mkdir -p $curr_dir/output/reads_gct
 	mkdir -p $curr_dir/output/tpm_gct
 
-	Rscript ./scripts/prepare_exp_matrix_by_tissue.R
+	Rscript ./script/prepare_exp_matrix_by_tissue.R
 }
 
 function s4_prepare_phenotype(){

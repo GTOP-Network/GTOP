@@ -1,7 +1,8 @@
 #!/bin/bash
 
 main(){
-	s1_make_plink_format
+	s1_make_plink_format_SNV_SV
+	TR_scale_dosage
 }
 
 function s1_make_plink_format(){
@@ -14,7 +15,11 @@ function s1_make_plink_format(){
         	--out $dir/GTOP.GT
 }
 
+function TR_scale_dosage(){
+	curr_dir=`pwd`
+	Rscript $curr_dir/scripts/TR_genotype_processing.R
 
+}
 
 # main
 main

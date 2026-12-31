@@ -27,7 +27,7 @@ function run_QC(){
 function run_mapping(){
 	dir=path/to/dir
 	start_index=$dir/path/to/align_index
-	ref_gtf=/path/to/gencode.v47.annotation.gtf
+	ref_gtf=/path/to/use.annotation.gtf
 	BAM_dir=/path/to/Mapping_out
 	module load bioinformatics/STAR-2.7.3a
 
@@ -50,7 +50,7 @@ function run_rnaseqc(){
 	for SAMP in `cat $curDir/task_use.txt`
 	do
 		echo -e "$i\t$SAMP"
-		$dir/bin/rnaseqc --sample=$SAMP --gene-length=100 --coverage --stranded="RF" $dir/path/to/gencode.v47.genes.gtf $bamDir/${SAMP}.Aligned.sortedByCoord.out.bam $outDir
+		$dir/bin/rnaseqc --sample=$SAMP --gene-length=100 --coverage --stranded="RF" $dir/path/to/use.v47.genes.gtf $bamDir/${SAMP}.Aligned.sortedByCoord.out.bam $outDir
 		i=$(( i+1 ))
 	done
 

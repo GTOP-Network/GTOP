@@ -5,23 +5,21 @@
 # ==============================================================================
 
 #%% ------------------------ 0. prepare files (packages, input files, output files)
-PROJECT_DIR <- "/path/to/dir"
-setwd(PROJECT_DIR)
-
 suppressPackageStartupMessages({
     library(data.table)
     library(tidyverse)
     library(ggrastr)
     library(igraph)
+    data.table::setDTthreads(1L)
 })
 
 # ------------ input
-IN_SUSIE_FILE <- "output/data/fine_mapped_gtop_xqtl.txt"
-IN_AF_FILE <- "path/to/output/data/integrated_freq.txt"
+IN_SUSIE_FILE <- "/path/to/output/data/fine_mapped_gtop_xqtl.txt"
+IN_AF_FILE <- "/path/to/output/data/integrated_freq.txt"
 
-PLINK_BIN <- "/path/to/src/bin/plink2"
-GTOP_BFILE <- "/path/to/data/genotype/gtop/gtop_snv.maf05"
-KGP_BFILE <- "/path/to/src/data/1000G/five_ancestry_groups/EAS/1000G.EAS.maf01"
+PLINK_BIN <- "/path/to/plink2"
+GTOP_BFILE <- "/path/to/xqtl_atlas/data/genotype/gtop/gtop_snv.maf05"
+KGP_BFILE <- "/path/to/data/1000G/five_ancestry_groups/EAS/1000G.EAS.maf01"
 
 
 theme_pub <- function(base_size = 12) {
@@ -47,10 +45,31 @@ theme_pub <- function(base_size = 12) {
 snv_freq_res <- fread(IN_AF_FILE)
 raw_susie_res <- fread(IN_SUSIE_FILE)
 
-lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
-    # tmp_qtl_type <- "snv_eqtl"
+# Limit each PLINK/R LD batch to a small number of genes.
+GENE_BATCH_SIZE <- 50L
+PLINK_THREADS <- 2L
+KGP_IDS <- unique(fread(
+    paste0(KGP_BFILE, ".bim"),
+    header = FALSE,
+    select = 2L,
+    colClasses = "character"
+)[[1L]])
+GTOP_IDS <- unique(fread(
+    paste0(GTOP_BFILE, ".bim"),
+    header = FALSE,
+    select = 2L,
+    colClasses = "character"
+)[[1L]])
+
+ju_tu_filtering <- fread(
+    "/path/to/output/xQTL_effect_filter_Nature_2st_Revision/Results_delta_summary/SNV.all_QTL.delta.txt.gz"
+)
+ju_tu_filtering1 <- ju_tu_filtering[abs(delta_mean_usage) >= 0.1]
+
+
+lapply(c("snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
     PATH_COLLAPSE_RES <- sprintf(
-        "output/data/cs_combining/%s/ld_adjusted_loci_results.tsv",
+        "/path/to/output/data/cs_combining/%s/ld_adjusted_loci_results.tsv",
         tmp_qtl_type
     )
 
@@ -62,25 +81,44 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
     susie_collapse <- susie_collapse |> separate_rows(cs_id, sep = ",")
     setDT(susie_collapse)
 
-    susie_res <- merge(
-        raw_susie_res[xqtl_type == tmp_qtl_type],
-        susie_collapse[, .(tissue, phenotype_id, xqtl_type, cs_id, indep_loci)],
-        by = c("tissue", "phenotype_id", "xqtl_type", "cs_id"),
-        all.x = TRUE
-    )
+    if (!grepl("eqtl", tmp_qtl_type)) {
+        tmp_susie_res <- raw_susie_res[xqtl_type == tmp_qtl_type]
+        tmp_susie_res <- merge(
+            tmp_susie_res,
+            ju_tu_filtering1[, .(tissue, phenotype_id)],
+            by = c("tissue", "phenotype_id")
+        )
+
+        susie_res <- merge(
+            tmp_susie_res,
+            susie_collapse[, .(
+                tissue,
+                phenotype_id,
+                xqtl_type,
+                cs_id,
+                indep_loci
+            )],
+            by = c("tissue", "phenotype_id", "xqtl_type", "cs_id"),
+            all.x = TRUE
+        )
+    } else {
+        susie_res <- merge(
+            raw_susie_res[xqtl_type == tmp_qtl_type],
+            susie_collapse[, .(
+                tissue,
+                phenotype_id,
+                xqtl_type,
+                cs_id,
+                indep_loci
+            )],
+            by = c("tissue", "phenotype_id", "xqtl_type", "cs_id"),
+            all.x = TRUE
+        )
+    }
 
     susie_res$indep_loci[is.na(susie_res$indep_loci)] <- susie_res$cs_id[is.na(
         susie_res$indep_loci
     )]
-
-    # if (tmp_qtl_type == "snv_juqtl") {
-    #     susie_res$phenotype_id <- sapply(
-    #         strsplit(susie_res$phenotype_id, ":"),
-    #         function(x) {
-    #             paste0(x[c(1, 2, 3, 6)], collapse = ":")
-    #         }
-    #     )
-    # }
 
     ## gene count
     susie_res[, gene_n := uniqueN(tissue), by = .(ensg, xqtl_type)]
@@ -98,43 +136,12 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         symbol
     )]
 
-    gene_multi_leads <- susie_res[
+    ## All variants in each pre-collapsed credible set
+    gene_multi_cs <- susie_res[
         gene_n > 1L,
-        {
-            i <- which.max(pip)
-            .(lead_var = variant_id[i], lead_pip = pip[i])
-        },
-        by = .(tissue, ensg, symbol, xqtl_type, indep_loci)
+        .(cs_vars = list(sort(unique(variant_id)))),
+        by = .(ensg, symbol, xqtl_type, indep_loci)
     ]
-
-    gene_multi_leads <- gene_multi_leads |>
-        group_by(ensg) |>
-        mutate(lead_unique = length(unique(lead_var)))
-    setDT(gene_multi_leads)
-    gene_multi_leads1 <- gene_multi_leads[lead_unique > 1]
-
-    used_df2 <- gene_multi_leads[lead_unique == 1]
-    used_df2 <- used_df2 |>
-        group_by(ensg, xqtl_type) |>
-        summarise(loci_id = paste0(sort(unique(indep_loci)), collapse = ","))
-    used_df2 <- merge(
-        susie_res,
-        used_df2,
-        by = c(
-            "ensg",
-            "xqtl_type"
-        )
-    )
-    used_df2 <- used_df2[, .(
-        xqtl_type,
-        tissue,
-        phenotype_id,
-        variant_id,
-        indep_loci = loci_id,
-        pip,
-        ensg,
-        symbol
-    )]
 
     run_ld <- function(bfile, snp_file, out_pref) {
         ld_file <- paste0(out_pref, ".vcor")
@@ -151,23 +158,24 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
             "--ld-window-r2 0",
             "--out",
             out_pref,
+            "--threads",
+            PLINK_THREADS,
             "--silent"
         )
 
-        system(
+        unlink(ld_file)
+        status <- system(
             cmd,
             ignore.stdout = TRUE,
             ignore.stderr = TRUE
         )
 
-        if (!file.exists(ld_file)) {
-            return(
-                data.table(
-                    SNP_A = character(),
-                    SNP_B = character(),
-                    R2 = numeric()
-                )
-            )
+        if (status != 0L || !file.exists(ld_file)) {
+            stop(sprintf(
+                "PLINK failed (status %s): inspect %s.log",
+                status,
+                out_pref
+            ))
         }
 
         fread(ld_file)[,
@@ -181,13 +189,15 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
 
     run_1KGP_GTOP <- function(tmp_snps) {
         ld_tmp_dir <- sprintf(
-            "output/data/cs_combining/%s/ld_tmp",
+            "/path/to/output/data/cs_combining/%s/ld_tmp",
             tmp_qtl_type
         )
 
+        dir.create(ld_tmp_dir, recursive = TRUE, showWarnings = FALSE)
+
         tag <- sprintf(
             "%s_%d",
-            "test_gene",
+            sprintf("batch_%05d", batch_id),
             length(tmp_snps)
         )
         snp_file <- file.path(
@@ -195,22 +205,22 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
             paste0(tag, ".snplist")
         )
 
-        writeLines(
-            tmp_snps,
-            snp_file
-        )
+        kgp_pref <- file.path(ld_tmp_dir, paste0(tag, "_1KGP_EAS"))
+        empty_ld <- function() {
+            data.table(SNP_A = character(), SNP_B = character(), R2 = numeric())
+        }
+        panel_ld <- function(bfile, ids, pref) {
+            v <- intersect(tmp_snps, ids)
+            if (length(v) < 2L) {
+                return(empty_ld())
+            }
+            writeLines(v, snp_file)
+            ans <- run_ld(bfile, snp_file, pref)
+            unlink(paste0(pref, ".vcor"))
+            ans
+        }
 
-        ## 1. 1KGP-EAS
-        kgp_pref <- file.path(
-            ld_tmp_dir,
-            paste0(tag, "_1KGP_EAS")
-        )
-
-        kgp_ld <- run_ld(
-            bfile = KGP_BFILE,
-            snp_file = snp_file,
-            out_pref = kgp_pref
-        )
+        kgp_ld <- panel_ld(KGP_BFILE, KGP_IDS, kgp_pref)
 
         kgp_ld[,
             ld_source := "1KGP-EAS"
@@ -222,15 +232,14 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
             paste0(tag, "_GTOP")
         )
 
-        gtop_ld <- run_ld(
-            bfile = GTOP_BFILE,
-            snp_file = snp_file,
-            out_pref = gtop_pref
-        )
+        gtop_ld <- panel_ld(GTOP_BFILE, GTOP_IDS, gtop_pref)
 
         gtop_ld[,
             ld_source := "GTOP"
         ]
+
+        kgp_ld <- kgp_ld[!is.na(R2)]
+        gtop_ld <- gtop_ld[!is.na(R2)]
 
         ## 3. Define orientation-independent pair rs1-rs2 == rs2-rs1
         if (nrow(kgp_ld)) {
@@ -270,9 +279,9 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
             fill = TRUE
         )
 
-        res[,
-            pair_id := NULL
-        ]
+        if ("pair_id" %in% names(res)) {
+            res[, pair_id := NULL]
+        }
 
         message(
             sprintf(
@@ -285,126 +294,132 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         return(res)
     }
 
-    multi_ld <- run_1KGP_GTOP(tmp_snps = unique(gene_multi_leads1$lead_var))
-
-    ## R2 filteration
     R2_THRESH <- 0.01
 
-    tissue_plink_r2 <- function(
-        vars
-    ) {
-        all_v <- vars
-        nv <- length(all_v)
-        mat <- diag(nv)
-        dimnames(mat) <- list(all_v, all_v)
-
-        sub_multi_ld <- multi_ld[
-            SNP_A %in% all_v & SNP_B %in% all_v
-        ]
-
-        if (nrow(sub_multi_ld) > 0L) {
-            ia <- match(sub_multi_ld$SNP_A, all_v)
-            ib <- match(sub_multi_ld$SNP_B, all_v)
-            mat[cbind(ia, ib)] <- sub_multi_ld$R2
-            mat[cbind(ib, ia)] <- sub_multi_ld$R2
-        }
-
-        avail <- intersect(vars, all_v)
-        mat[avail, avail, drop = FALSE]
-    }
-
-    ## STEP 4 — Graph-based merging (connected components)
-    count_loci <- function(cs_dt, r2_mat, thresh = R2_THRESH) {
-        cs_dt <- as.data.frame(cs_dt)
-        rownames(cs_dt) <- cs_dt$lead_var
-
-        n_cs <- nrow(cs_dt)
-        if (n_cs == 1L) {
-            return(1L)
-        }
-
-        if (is.null(r2_mat)) {
-            warning("r² matrix unavailable — treating all CS as independent")
-            return(n_cs)
-        }
-
-        vars <- cs_dt$lead_var
-        avail <- intersect(vars, rownames(r2_mat))
-        missing <- setdiff(vars, avail)
-
-        if (length(missing)) {
-            message(sprintf(
-                "    [!] %d lead variant(s) absent from LD reference — kept as independent",
-                length(missing)
-            ))
-        }
-
-        if (length(avail) < 2L) {
-            return(n_cs)
-        }
-
-        sub <- r2_mat[avail, avail, drop = FALSE]
-        adj <- sub > thresh
-        diag(adj) <- FALSE
-
-        rownames(adj) <- cs_dt[rownames(adj), "indep_loci"]
-        colnames(adj) <- cs_dt[colnames(adj), "indep_loci"]
-
-        g <- graph_from_adjacency_matrix(adj, mode = "undirected")
-        comp <- components(g)
-
-        out_cs <- vector()
-        for (i in 1:comp$no) {
-            out_cs <- c(
-                out_cs,
-                paste0(
-                    unique(names(comp$membership)[comp$membership == i]),
-                    collapse = "|"
-                )
-            )
-        }
-        out_cs <- paste0(out_cs, collapse = ";")
-
-        out_cs
-    }
-
-    # ==============================================================================
-    # [F] STEP 5 — LD merging loop: only multi-CS tissue-gene pairs
-    # ==============================================================================
-    gene_multi_leads1 <- gene_multi_leads1 |>
-        group_by(ensg, symbol, xqtl_type, lead_var) |>
-        summarise(indep_loci = paste0(sort(indep_loci), collapse = "+"))
-    setDT(gene_multi_leads1)
-
-    ld_multi <- gene_multi_leads1[,
-        {
-            message(sprintf(
-                " %-22s | %d CS",
-                symbol[1],
-                length(unique(indep_loci))
-            ))
-
-            r2_mat <- tryCatch(
-                tissue_plink_r2(lead_var),
-                error = function(e) {
-                    warning(e$message)
-                    NULL
-                }
-            )
-
-            tissue_indep_loci <- count_loci(.SD, r2_mat)
-            n_indep <- length(strsplit(tissue_indep_loci, split = ";")[[1]])
-            message(sprintf("    => %s independent locus/loci", n_indep))
-
-            .(tissue_indep_loci = tissue_indep_loci, n_after = n_indep)
-        },
+    # All CSs for a gene remain in the same batch.
+    gene_groups <- gene_multi_cs[,
+        .(rows = list(.I)),
         by = .(ensg, symbol, xqtl_type)
     ]
+
+    count_loci <- function(cs_dt, batch_ld) {
+        cs_names <- cs_dt$indep_loci
+        n_cs <- length(cs_names)
+        if (n_cs == 1L) {
+            return(cs_names[1L])
+        }
+        all_vars <- unique(unlist(cs_dt$cs_vars, use.names = FALSE))
+
+        # Match integer variant indices within this gene.
+        ia <- match(batch_ld$SNP_A, all_vars, nomatch = 0L)
+        ib <- match(batch_ld$SNP_B, all_vars, nomatch = 0L)
+        keep <- ia > 0L & ib > 0L
+        ia <- ia[keep]
+        ib <- ib[keep]
+
+        cs_idx <- lapply(cs_dt$cs_vars, match, table = all_vars)
+        adj <- matrix(0L, n_cs, n_cs)
+        for (i in seq_len(n_cs - 1L)) {
+            v <- cs_idx[[i]]
+            linked <- unique(c(v, ib[ia %in% v], ia[ib %in% v]))
+            for (j in seq.int(i + 1L, n_cs)) {
+                if (any(cs_idx[[j]] %in% linked)) {
+                    adj[i, j] <- adj[j, i] <- 1L
+                }
+            }
+        }
+        comp <- igraph::components(
+            igraph::graph_from_adjacency_matrix(
+                adj,
+                mode = "undirected",
+                diag = FALSE
+            )
+        )
+        out_cs <- vapply(
+            seq_len(comp$no),
+            function(i) {
+                paste(sort(cs_names[comp$membership == i]), collapse = "|")
+            },
+            character(1)
+        )
+        paste(out_cs, collapse = ";")
+    }
+
+    # Avoid nested data.table grouped queries against a huge global LD table.
+    n_groups <- nrow(gene_groups)
+    results <- vector("list", n_groups)
+    if (n_groups > 0L) {
+        starts <- seq.int(1L, n_groups, by = GENE_BATCH_SIZE)
+        for (batch_id in seq_along(starts)) {
+            batch_groups <- seq.int(
+                starts[batch_id],
+                min(starts[batch_id] + GENE_BATCH_SIZE - 1L, n_groups)
+            )
+            batch_rows <- unlist(
+                gene_groups$rows[batch_groups],
+                use.names = FALSE
+            )
+            batch_vars <- unique(unlist(
+                gene_multi_cs$cs_vars[batch_rows],
+                use.names = FALSE
+            ))
+            message(sprintf(
+                "[%s] Batch %d/%d | %d genes | %d variants",
+                tmp_qtl_type,
+                batch_id,
+                length(starts),
+                length(batch_groups),
+                length(batch_vars)
+            ))
+
+            batch_ld <- run_1KGP_GTOP(batch_vars)
+            batch_ld <- batch_ld[!is.na(R2) & R2 > R2_THRESH, .(SNP_A, SNP_B)]
+            for (k in batch_groups) {
+                cs_dt <- gene_multi_cs[gene_groups$rows[[k]]]
+                message(sprintf(
+                    " %d/%d | %s | %d CS | %d variants",
+                    k,
+                    n_groups,
+                    cs_dt$symbol[1L],
+                    nrow(cs_dt),
+                    length(unique(unlist(cs_dt$cs_vars)))
+                ))
+                loci <- count_loci(cs_dt, batch_ld)
+                results[[k]] <- data.table(
+                    ensg = cs_dt$ensg[1L],
+                    symbol = cs_dt$symbol[1L],
+                    xqtl_type = cs_dt$xqtl_type[1L],
+                    tissue_indep_loci = loci,
+                    n_after = length(strsplit(loci, ";", fixed = TRUE)[[1L]])
+                )
+                message(sprintf(
+                    "    => %d independent locus/loci",
+                    results[[k]]$n_after
+                ))
+            }
+            rm(batch_ld, batch_vars, batch_rows, cs_dt)
+            gc(verbose = FALSE)
+        }
+    }
+    ld_multi <- if (n_groups > 0L) {
+        rbindlist(results)
+    } else {
+        gene_groups[
+            0L,
+            .(
+                ensg,
+                symbol,
+                xqtl_type,
+                tissue_indep_loci = character(),
+                n_after = integer()
+            )
+        ]
+    }
+    rm(results, gene_groups)
 
     res_multi <- ld_multi |> separate_rows(tissue_indep_loci, sep = ";")
     res_multi$loci_id <- res_multi$tissue_indep_loci
     res_multi <- res_multi |> separate_rows(tissue_indep_loci, sep = "\\|")
-    res_multi <- res_multi |> separate_rows(tissue_indep_loci, sep = "\\+")
     setDT(res_multi)
 
     used_df3 <- merge(
@@ -435,22 +450,30 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         symbol
     )]
 
-    used_df <- rbind(used_df1, used_df2, used_df3)
+    used_df <- rbind(used_df1, used_df3)
 
     fwrite(
         used_df,
         sprintf(
-            "output/data/cs_combining/%s/collapsed_cs_results.txt",
+            "/path/to/output/data/cs_combining/%s/collapsed_cs_results.txt",
             tmp_qtl_type
         ),
         sep = "\t"
     )
+})
+
+
+lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
+    used_df <- fread(sprintf(
+        "/path/to/output/data/cs_combining/%s/collapsed_cs_results.txt",
+        tmp_qtl_type
+    ))
 
     ## freq
     fm_freq_res <- merge(
         used_df,
         snv_freq_res[, .(
-            variant_id,
+            variant_id = chr_pos_ref_alt,
             type_afr,
             type_eur,
             type_sas,
@@ -569,10 +592,10 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         fm_type4[, .SD, .SDcols = ncol(fm_type4)],
         fm_type5[, .SD, .SDcols = ncol(fm_type5)]
     )
-    dir.create("output/data/fm_freq")
+    dir.create("/path/to/output/data/fm_freq")
     fwrite(
         fm_type,
-        sprintf("output/data/fm_freq/%s_res.txt", tmp_qtl_type),
+        sprintf("/path/to/output/data/fm_freq/%s_res.txt", tmp_qtl_type),
         sep = "\t"
     )
 
@@ -605,205 +628,10 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
 
     fwrite(
         fm_rare_type_df,
-        file = sprintf("output/data/fm_freq/%s_fm_rare.txt", tmp_qtl_type),
+        file = sprintf(
+            "/path/to/output/data/fm_freq/%s_fm_rare.txt",
+            tmp_qtl_type
+        ),
         sep = "\t"
     )
 })
-
-
-fd_eQTL <- fread(
-    "/path/to/output/data/fm_freq/snv_eqtl_fm_rare.txt"
-)
-table(rowSums(fd_eQTL[, 2:6] < 0.1) > 0)
-table(rowSums(fd_eQTL[, 2:5] < 0.1) > 0)
-table(rowSums(fd_eQTL[, 2:5] < 0.1) == 4)
-table(rowSums(fd_eQTL[, 2:5] < 0.01) == 4)
-
-tmp_data <- fd_eQTL[, .(
-    SNP = gene_locus,
-    AFR = afr,
-    EUR = eur,
-    SAS = sas,
-    AMR = amr
-)]
-
-library(reticulate)
-
-py_require("matplotlib==3.6.3")
-py_require("git+https://github.com/aabiddanda/geovar")
-
-py_config()
-
-py_run_string(
-    '
-import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-
-# ---- compatibility patches for geovar ----
-
-# New NumPy removed np.row_stack
-if not hasattr(np, "row_stack"):
-    np.row_stack = np.vstack
-
-# New Matplotlib removed matplotlib.cm.get_cmap
-if not hasattr(cm, "get_cmap"):
-    def get_cmap(name=None, lut=None):
-        cmap = plt.colormaps[name if name is not None else "viridis"]
-        if lut is not None:
-            cmap = cmap.resampled(lut)
-        return cmap
-    cm.get_cmap = get_cmap
-
-# Import geovar after compatibility patches
-from geovar import *
-
-plt.rcParams["pdf.fonttype"] = 42
-
-geovar_test = GeoVar()
-geovar_test.add_freq_mat("/path/to/GTOP_code/fig-4/input/Fig4d.txt")
-geovar_test.geovar_binning()
-
-geovar_plot = GeoVarPlot()
-geovar_plot.add_data_geovar(geovar_test)
-geovar_plot.filter_data()
-geovar_plot.add_cmap()
-
-fig, ax = plt.subplots(1, 1, figsize=(3.5, 6))
-geovar_plot.plot_geovar(ax)
-
-ax.set_xticklabels(geovar_plot.poplist)
-
-plt.savefig(
-    "output/fd_eQTL_freq_data.pdf",
-    dpi=600,
-    bbox_inches="tight"
-)
-
-plt.close()
-'
-)
-## tissue gene
-tissue_gene_info <- reshape2::melt(tmp_data)
-tissue_gene_info <- tissue_gene_info[tissue_gene_info$value < 0.1, ]
-tissue_gene_info$gene <- gsub(";.+", "", tissue_gene_info$SNP)
-tissue_gene_info$tissue <- gsub(".+;", "", tissue_gene_info$SNP)
-tissue_gene_info <- tissue_gene_info |> separate_rows(tissue, sep = "\\+|\\|")
-tissue_gene_info <- tissue_gene_info |> separate_rows(tissue, sep = ",")
-tissue_gene_info <- tissue_gene_info[grepl("_", tissue_gene_info$tissue), ]
-tissue_gene_info$tissue <- gsub("_L.+", "", tissue_gene_info$tissue)
-
-tissue_gene_summary <- tissue_gene_info |>
-    group_by(variable, tissue) |>
-    summarise(count = length(unique(gene)))
-
-tissue_gene_summary |> group_by(variable) |> summarise(mean = mean(count))
-
-color_df <- fread(
-    "/path/to/GMTiP_tissue_code_and_colors.csv"
-)
-color_vec <- paste0("#", color_df$Tissue_Color_Code)
-names(color_vec) <- color_df$Tissue
-tissue_gene_summary$variable
-
-ggplot(
-    tissue_gene_summary,
-    aes(x = variable, y = count)
-) +
-    geom_boxplot(outlier.color = "NA", fill = "#e5e5e4") +
-    geom_point(
-        aes(group = tissue, color = tissue),
-        position = position_dodge(width = 0.4)
-    ) +
-    scale_color_manual(values = color_vec) +
-    theme_pub() +
-    labs(x = "", y = "Gene number") +
-    scale_fill_manual(values = c("#6874b4", "#4bb9b9"))
-
-ggsave("output/figures/fm_freq/gene_count.pdf", width = 6, height = 4)
-
-
-## fd_sQTLs
-fd_juQTL <- fread(
-    "/path/to/output/data/fm_freq/snv_juqtl_fm_rare.txt"
-)
-fd_tuQTL <- fread(
-    "/path/to/output/data/fm_freq/snv_tuqtl_fm_rare.txt"
-)
-fd_juQTL_gene <- gsub(";.+", "", fd_juQTL$gene_locus)
-fd_tuQTL_gene <- gsub(";.+", "", fd_tuQTL$gene_locus)
-fd_tuQTL_gene <- !(fd_tuQTL_gene %in% fd_juQTL_gene)
-table(fd_tuQTL_gene)
-
-fd_sQTL <- rbind(fd_juQTL, fd_tuQTL[fd_tuQTL_gene, ])
-
-table(rowSums(fd_sQTL[, 2:5] < 0.1) > 0)
-table(rowSums(fd_sQTL[, 2:5] < 0.1) == 4)
-table(rowSums(fd_sQTL[, 2:5] < 0.01) == 4)
-
-table(fd_sQTL$neas)
-282 / (282 + 9277)
-
-tmp_fd_sQTL <- fd_sQTL[, .(
-    SNP = gene_locus,
-    AFR = afr,
-    EUR = eur,
-    SAS = sas,
-    AMR = amr
-)]
-
-
-library(reticulate)
-py_require("matplotlib==3.6.3")
-py_require("git+https://github.com/aabiddanda/geovar")
-py_config()
-
-py_run_string(
-    '
-import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-
-# New NumPy removed np.row_stack
-if not hasattr(np, "row_stack"):
-    np.row_stack = np.vstack
-
-# New Matplotlib removed matplotlib.cm.get_cmap
-if not hasattr(cm, "get_cmap"):
-    def get_cmap(name=None, lut=None):
-        cmap = plt.colormaps[name if name is not None else "viridis"]
-        if lut is not None:
-            cmap = cmap.resampled(lut)
-        return cmap
-    cm.get_cmap = get_cmap
-
-# Import geovar after compatibility patches
-from geovar import *
-
-plt.rcParams["pdf.fonttype"] = 42
-
-geovar_test = GeoVar()
-geovar_test.add_freq_mat("/path/to/GTOP_code/extend/extend_7/input/ext_Fig7a.txt")
-geovar_test.geovar_binning()
-
-geovar_plot = GeoVarPlot()
-geovar_plot.add_data_geovar(geovar_test)
-geovar_plot.filter_data()
-geovar_plot.add_cmap()
-
-fig, ax = plt.subplots(1, 1, figsize=(3, 6))
-geovar_plot.plot_geovar(ax)
-
-ax.set_xticklabels(geovar_plot.poplist)
-
-plt.savefig(
-    "output/fd_sQTL_freq_data.pdf",
-    dpi=600,
-    bbox_inches="tight"
-)
-
-plt.close()
-'
-)
-
-

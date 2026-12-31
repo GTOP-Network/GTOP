@@ -5,20 +5,17 @@
 # ==============================================================================
 
 #%% -------------------- 0. prepare files (packages, input, output path)
-PROJECT_DIR <- "/path/to/dir"
-setwd(PROJECT_DIR)
-
 suppressPackageStartupMessages({
     library(data.table)
     library(tidyverse)
 })
 
 # --------- input
-GTOP_DIR <- "/path/to/gtop/snv_eqtl/07_summary"
-GTEX_V8_DIR <- "/path/to/src/data/GTEx/v8/eQTL/GTEx_Analysis_v8_eQTL"
+GTOP_DIR <- "/path/to/xqtl_atlas/gtop/snv_eqtl/07_summary"
+GTEX_V8_DIR <- "/path/to/data/GTEx/v8/eQTL/GTEx_Analysis_v8_eQTL"
 
 # --------- output
-FIG_DIR <- file.path(PROJECT_DIR, "output/figures")
+FIG_DIR <- "/path/to/output/figures"
 dir.create(FIG_DIR, recursive = TRUE, showWarnings = FALSE)
 
 
@@ -60,7 +57,7 @@ list_for_upset <- function(data_list) {
 
 
 #%% -------------------- 2. Load metadata
-tissue_raw <- fread("input/gtop_gtex_tissues.txt")
+tissue_raw <- fread("/path/to/input/gtop_gtex_tissues.txt")
 
 tissue_link <- data.table(
     GTOP_tissue = tissue_raw[["GTOP_tissue"]],
@@ -68,7 +65,7 @@ tissue_link <- data.table(
 )
 
 gtop_samplesize <- fread(
-    "/path/to/gtop/snv_eqtl/07_summary/sample_size.txt",
+    "/path/to/xqtl_atlas/gtop/snv_eqtl/07_summary/sample_size.txt",
 )
 
 tissue_link <- tissue_link[
@@ -77,12 +74,12 @@ tissue_link <- tissue_link[
         levels = intersect(gtop_samplesize$tissue, GTOP_tissue)
     ))
 ]
-fwrite(tissue_link, "input/gtop_gtex_tissues.txt", sep = "\t")
+fwrite(tissue_link, "/path/to/input/gtop_gtex_tissues.txt", sep = "\t")
 
 
 #%% -------------------- 3. GTOP GTEx overlap
 gtex_samplesize <- fread(
-    "path/to/gtexv8_eqtl/07_summary/sample_size.txt"
+    "/path/to/xqtl_atlas/gtexv8_eqtl/07_summary/sample_size.txt"
 )
 
 lapply(2:nrow(tissue_link), function(row_index) {
@@ -90,13 +87,13 @@ lapply(2:nrow(tissue_link), function(row_index) {
     gtex_tissue_name <- tissue_link$GTEx_tissue[row_index]
 
     gtop_eqtl <- fread(sprintf(
-        "/path/to/gtop/snv_eqtl/06_nominal_slim/split/%s.xgene_allpairs.txt.gz",
+        "/path/to/xqtl_atlas/gtop/snv_eqtl/06_nominal_slim/split/%s.xgene_allpairs.txt.gz",
         gtop_tissue_name
     ))
     gtop_eqtl$stable_ensg <- gsub("\\..+", "", gtop_eqtl$ensg)
 
     gtex_allpairs <- fread(sprintf(
-        "/path/to/gtexv8_eqtl/05_nominal/%s.txt.gz",
+        "/path/to/xqtl_atlas/gtexv8_eqtl/05_nominal/%s.txt.gz",
         gtex_tissue_name
     ))
     gtex_allpairs$stable_ensg <- gsub("\\..+", "", gtex_allpairs$gene_id)
@@ -129,7 +126,7 @@ lapply(2:nrow(tissue_link), function(row_index) {
     fwrite(
         gtex_gtop_overlap,
         sprintf(
-            "/path/to/gtexv8_eqtl/08_gtop_overlap/%s.txt.gz",
+            "/path/to/xqtl_atlas/gtexv8_eqtl/08_gtop_overlap/%s.txt.gz",
             gtop_tissue_name
         ),
         sep = "\t"

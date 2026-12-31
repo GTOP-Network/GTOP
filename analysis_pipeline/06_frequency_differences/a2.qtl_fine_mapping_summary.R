@@ -4,10 +4,7 @@
 # Fine-mapping summary (Xudong Zou, GTOP xQTL fine-mapping)
 # ==============================================================================
 
-#%% ------------------------ 0. prepare files (packages, input files, output files)
-PROJECT_DIR <- "path/to/dir"
-setwd(PROJECT_DIR)
-
+#%% ------------------------ prepare files (packages, input files, output files)
 suppressPackageStartupMessages({
     library(data.table)
     library(tidyverse)
@@ -15,18 +12,25 @@ suppressPackageStartupMessages({
     library(pbmcapply)
     library(igraph)
 })
+data.table::setDTthreads(1L)
 
 # ------------ input
-IN_EQTL_FILE <- "/path/to/SuSiE_finemapping_summary/GTOP_finemapping.eQTL.snv_all_tissues.txt"
-IN_JUQTL_FILE <- "/path/to/SuSiE_finemapping_summary/GTOP_finemapping.ju_sQTL.snv_all_tissues.txt"
-IN_TUQTL_FILE <- "/path/to/SuSiE_finemapping_summary/GTOP_finemapping.tu_sQTL.snv_all_tissues.txt"
+IN_EQTL_FILE <- "/path/to/input/SuSiE_finemapping_summary/GTOP_finemapping.eQTL.snv_all_tissues.txt"
+IN_JUQTL_FILE <- "/path/to/input/SuSiE_finemapping_summary/GTOP_finemapping.ju_sQTL.snv_all_tissues.txt"
+IN_TUQTL_FILE <- "/path/to/input/SuSiE_finemapping_summary/GTOP_finemapping.tu_sQTL.snv_all_tissues.txt"
 
-PLINK_BIN <- "/path/to/src/bin/plink2"
+PLINK_BIN <- "/path/to/plink2"
 GTOP_BFILE <- "/path/to/data/genotype/gtop/gtop_snv.maf05"
-KGP_BFILE <- "/path/to/src/data/1000G/five_ancestry_groups/EAS/1000G.EAS.maf01"
+KGP_BFILE <- "/path/to/data/1000G/five_ancestry_groups/EAS/1000G.EAS.maf01"
+R2_THRESH <- 0.01
+LD_BATCH_MAX_GROUPS <- 25L
+LD_BATCH_MAX_VARIANTS <- 600L
+LD_WINDOW_KB <- 99999L
+PLINK_THREADS <- 1L
+PLINK_MEMORY_MB <- 1024L
 
 # ------------ output
-OUT_FM_FILE <- "output/data/fine_mapped_gtop_xqtl.txt"
+OUT_FM_FILE <- "/path/to/output/data/fine_mapped_gtop_xqtl.txt"
 
 # ------------ function
 theme_pub <- function(base_size = 12) {
@@ -48,129 +52,224 @@ theme_pub <- function(base_size = 12) {
 }
 
 
-#%% ------------------------ 1. Load fine-mapping data (Add gene name, symbol)
-eqtl_susie <- fread(IN_EQTL_FILE)[, .(
-    xqtl_type = "snv_eqtl",
-    tissue = Tissue,
-    phenotype_id = locus_id,
-    cs_id = cs,
-    cs_size,
-    variant_id,
-    pip
-)]
-length(unique(paste0(
-    eqtl_susie$tissue,
-    "_",
-    eqtl_susie$phenotype_id,
-    "_",
-    eqtl_susie$cs_id
-))) # 29114
+#%% ------------------------ Load fine-mapping data (Add gene name, symbol)
+local({
+    eqtl_susie <- fread(IN_EQTL_FILE)[, .(
+        xqtl_type = "snv_eqtl",
+        tissue = Tissue,
+        phenotype_id = locus_id,
+        cs_id = cs,
+        cs_size,
+        variant_id,
+        pip
+    )]
+    length(unique(paste0(
+        eqtl_susie$tissue,
+        "_",
+        eqtl_susie$phenotype_id,
+        "_",
+        eqtl_susie$cs_id
+    )))
 
-juqtl_susie <- fread(IN_JUQTL_FILE)[, .(
-    xqtl_type = "snv_juqtl",
-    tissue = Tissue,
-    phenotype_id = locus_id,
-    cs_id = cs,
-    cs_size,
-    variant_id,
-    pip
-)]
+    juqtl_susie <- fread(IN_JUQTL_FILE)[, .(
+        xqtl_type = "snv_juqtl",
+        tissue = Tissue,
+        phenotype_id = locus_id,
+        cs_id = cs,
+        cs_size,
+        variant_id,
+        pip
+    )]
 
-juqtl_susie$ensg <- gsub(".+:", "", juqtl_susie$phenotype_id)
-length(unique(paste0(
-    juqtl_susie$tissue,
-    "_",
-    juqtl_susie$ensg,
-    "_",
-    juqtl_susie$cs_id
-))) # 30075
-
-tuqtl_susie <- fread(IN_TUQTL_FILE)[, .(
-    xqtl_type = "snv_tuqtl",
-    tissue = Tissue,
-    phenotype_id = locus_id,
-    cs_id = cs,
-    cs_size,
-    variant_id,
-    pip
-)]
-tuqtl_susie$ensg <- gsub(".+_", "", tuqtl_susie$phenotype_id)
-length(unique(paste0(
-    tuqtl_susie$tissue,
-    "_",
-    tuqtl_susie$phenotype_id,
-    "_",
-    tuqtl_susie$cs_id
-))) # 16757
-
-length(unique(c(
-    paste0(
+    juqtl_susie$ensg <- gsub(".+:", "", juqtl_susie$phenotype_id)
+    length(unique(paste0(
         juqtl_susie$tissue,
         "_",
         juqtl_susie$ensg,
         "_",
         juqtl_susie$cs_id
-    ),
-    paste0(
+    )))
+
+    tuqtl_susie <- fread(IN_TUQTL_FILE)[, .(
+        xqtl_type = "snv_tuqtl",
+        tissue = Tissue,
+        phenotype_id = locus_id,
+        cs_id = cs,
+        cs_size,
+        variant_id,
+        pip
+    )]
+
+    tuqtl_susie$ensg <- gsub(".+_", "", tuqtl_susie$phenotype_id)
+    length(unique(paste0(
         tuqtl_susie$tissue,
         "_",
         tuqtl_susie$phenotype_id,
         "_",
         tuqtl_susie$cs_id
+    )))
+
+    length(unique(c(
+        paste0(
+            juqtl_susie$tissue,
+            "_",
+            juqtl_susie$ensg,
+            "_",
+            juqtl_susie$cs_id
+        ),
+        paste0(
+            tuqtl_susie$tissue,
+            "_",
+            tuqtl_susie$phenotype_id,
+            "_",
+            tuqtl_susie$cs_id
+        )
+    )))
+
+    eqtl_lead_qtl <- fread(
+        "/path/to/xqtl_atlas/gtop/snv_eqtl/07_summary/lead_qtl.txt.gz"
     )
-))) # 46832
+    juqtl_lead_qtl <- fread(
+        "/path/to/xqtl_atlas/gtop/snv_juqtl/07_summary/lead_qtl.txt.gz"
+    )
+    tuqtl_lead_qtl <- fread(
+        "/path/to/xqtl_atlas/gtop/snv_tuqtl/07_summary/lead_qtl.txt.gz"
+    )
+
+    eqtl_susie <- merge(
+        eqtl_susie,
+        eqtl_lead_qtl[, .(
+            tissue,
+            phenotype_id,
+            ensg = if ("ensg" %in% names(eqtl_lead_qtl)) ensg else phenotype_id,
+            stable_ensg,
+            symbol
+        )],
+        by = c("tissue", "phenotype_id")
+    )
+
+    juqtl_susie <- merge(
+        juqtl_susie,
+        juqtl_lead_qtl[, .(tissue, phenotype_id, ensg, stable_ensg, symbol)],
+        by = c("tissue", "phenotype_id", "ensg")
+    )
+
+    tuqtl_susie <- merge(
+        tuqtl_susie,
+        tuqtl_lead_qtl[, .(tissue, phenotype_id, ensg, stable_ensg, symbol)],
+        by = c("tissue", "phenotype_id", "ensg")
+    )
+
+    susie_res <- rbind(eqtl_susie, juqtl_susie, tuqtl_susie)
+    print(table(susie_res$xqtl_type))
+
+    cat(sprintf(
+        "Unique genes — eQTL: %d | other xQTL: %d\n",
+        uniqueN(susie_res$ensg[susie_res$xqtl_type == "snv_eqtl"]),
+        uniqueN(susie_res$ensg[susie_res$xqtl_type != "snv_eqtl"])
+    ))
+
+    colnames(susie_res)[colnames(susie_res) == "variant_id"] <- "rsid"
+
+    CHRPOS_RSID <- fread(
+        "/path/to/xqtl_atlas/data/genotype/gtop/gtop_chrpos_rsid.txt",
+        col.names = c("variant_id", "rsid")
+    )
+
+    susie_res <- merge(
+        susie_res,
+        CHRPOS_RSID[, .(variant_id, rsid)],
+        by = "rsid",
+        all.x = TRUE
+    )
+
+    dir.create(
+        dirname(OUT_FM_FILE),
+        recursive = TRUE,
+        showWarnings = FALSE
+    )
+
+    fwrite(susie_res, OUT_FM_FILE, sep = "\t")
+})
+invisible(gc())
 
 
-length(unique(eqtl_susie$phenotype_id)) # 8376
-
-eqtl_lead_qtl <- fread(
-    "/path/to/gtop/snv_eqtl/07_summary/lead_qtl.txt.gz"
-)
-juqtl_lead_qtl <- fread(
-    "/path/to/gtop/snv_juqtl/07_summary/lead_qtl.txt.gz"
-)
-tuqtl_lead_qtl <- fread(
-    "/path/to/gtop/snv_tuqtl/07_summary/lead_qtl.txt.gz"
-)
-
-eqtl_susie <- merge(
-    eqtl_susie,
-    eqtl_lead_qtl[, .(tissue, phenotype_id, ensg, stable_ensg, symbol)],
-    by = c("tissue", "phenotype_id")
-)
-
-juqtl_susie <- merge(
-    juqtl_susie,
-    juqtl_lead_qtl[, .(tissue, phenotype_id, ensg, stable_ensg, symbol)],
-    by = c("tissue", "phenotype_id")
-)
-
-tuqtl_susie <- merge(
-    tuqtl_susie,
-    tuqtl_lead_qtl[, .(tissue, phenotype_id, ensg, stable_ensg, symbol)],
-    by = c("tissue", "phenotype_id")
-)
-
-susie_res <- rbind(eqtl_susie, juqtl_susie, tuqtl_susie)
-print(table(susie_res$xqtl_type))
-# eQTL: 1567091 | juQTL: 1212854 | tuQTL: 803532
-
-cat(sprintf(
-    "Unique genes — eQTL: %d | other xQTL: %d\n",
-    uniqueN(susie_res$ensg[susie_res$xqtl_type == "snv_eqtl"]),
-    uniqueN(susie_res$ensg[susie_res$xqtl_type != "snv_eqtl"])
-))
-
-dir.create("output/data", recursive = T)
-fwrite(susie_res, OUT_FM_FILE, sep = "\t")
-
-
-#%% ------------------------ 2. CS distribution and inter/intra-CS LD analysis
+#%% ------------------------ CS distribution and inter/intra-CS LD analysis
 raw_susie_res <- fread(OUT_FM_FILE)
 
-lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
-    # tmp_qtl_type <- "snv_eqtl"
+read_panel_ids <- function(bfile) {
+    fread(
+        paste0(bfile, ".bim"),
+        header = FALSE,
+        select = 2L,
+        colClasses = "character"
+    )[[1L]]
+}
 
+kgp_ids <- read_panel_ids(KGP_BFILE)
+gtop_ids <- read_panel_ids(GTOP_BFILE)
+
+ld_input_paths <- c(
+    PLINK_BIN,
+    paste0(KGP_BFILE, c(".bed", ".bim", ".fam")),
+    paste0(GTOP_BFILE, c(".bed", ".bim", ".fam"))
+)
+ld_input_info <- file.info(ld_input_paths)[, c("size", "mtime")]
+
+ld_checkpoint_dir <- function(ld_tmp_dir, multi_cs) {
+    signature_file <- tempfile(tmpdir = ld_tmp_dir)
+    on.exit(unlink(signature_file))
+    saveRDS(
+        list(
+            version = 1L,
+            threshold = R2_THRESH,
+            window_kb = LD_WINDOW_KB,
+            batch_max_groups = LD_BATCH_MAX_GROUPS,
+            batch_max_variants = LD_BATCH_MAX_VARIANTS,
+            inputs = ld_input_info,
+            cs = as.list(multi_cs)
+        ),
+        signature_file,
+        compress = FALSE
+    )
+    file.path(
+        ld_tmp_dir,
+        paste0("checkpoints_", unname(tools::md5sum(signature_file)))
+    )
+}
+
+save_ld_checkpoint <- function(batch_result, checkpoint) {
+    pending <- tempfile("pending_", tmpdir = dirname(checkpoint))
+    on.exit(unlink(pending))
+    saveRDS(batch_result, pending)
+    if (!file.rename(pending, checkpoint)) {
+        stop(sprintf("Could not save LD checkpoint: %s", checkpoint))
+    }
+}
+
+make_ld_batches <- function(group_sizes) {
+    batch <- integer(length(group_sizes))
+    batch_id <- 1L
+    n_groups <- 0L
+    n_variants <- 0L
+    for (i in seq_along(group_sizes)) {
+        if (
+            n_groups > 0L &&
+                (n_groups >= LD_BATCH_MAX_GROUPS ||
+                    n_variants + group_sizes[i] > LD_BATCH_MAX_VARIANTS)
+        ) {
+            batch_id <- batch_id + 1L
+            n_groups <- 0L
+            n_variants <- 0L
+        }
+        batch[i] <- batch_id
+        n_groups <- n_groups + 1L
+        n_variants <- n_variants + group_sizes[i]
+    }
+    split(seq_along(group_sizes), batch)
+}
+
+lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
     ld_tmp_dir <- sprintf("output/data/cs_combining/%s/ld_tmp", tmp_qtl_type)
     dir.create(ld_tmp_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -183,73 +282,10 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
     ## Load dat
     qtl_susie_res <- raw_susie_res[xqtl_type == tmp_qtl_type]
 
-    ## CS count per eGene and tissue
-    tissue_gene_order <- qtl_susie_res |>
-        group_by(tissue) |>
-        summarise(n_genes = uniqueN(ensg), .groups = "drop") |>
-        arrange(n_genes)
-
-    cs_number_df <- qtl_susie_res |>
-        group_by(tissue, ensg) |>
-        summarise(cs_number = uniqueN(cs_id), .groups = "drop") |>
-        group_by(tissue, cs_number) |>
-        summarise(gene_number = uniqueN(ensg), .groups = "drop") |>
-        mutate(tissue = factor(tissue, levels = rev(tissue_gene_order$tissue)))
-
-    multi_cs_pct <- cs_number_df |>
-        group_by(tissue) |>
-        summarise(
-            pct_multi = sum(gene_number[cs_number > 1]) /
-                sum(gene_number) *
-                100,
-            .groups = "drop"
-        )
-    range(100 - multi_cs_pct$pct_multi)
-    cat(sprintf(
-        "Mean proportion of eGenes with > 1 CS: %.4f%%\n",
-        mean(multi_cs_pct$pct_multi)
-    ))
-    # 5.7624%
-
-    cs_number_ratio <- cs_number_df |>
-        group_by(tissue) |>
-        mutate(total_gene = sum(gene_number)) |>
-        mutate(ratio = gene_number / total_gene)
-
-    ## CS count distribution per tissue
-    ggplot(
-        cs_number_df,
-        aes(x = tissue, y = gene_number, fill = as.character(cs_number))
-    ) +
-        geom_bar(stat = "identity", position = "fill") +
-        scale_fill_manual(
-            values = c("#81cee8", "#449abd", "#ba4d8f", "#ffc748", "#896aa7")
-        ) +
-        theme_pub() +
-        theme(
-            axis.text.x = element_text(
-                angle = 45,
-                hjust = 1,
-                vjust = 1,
-                color = "black"
-            ),
-            axis.text.y = element_text(color = "black"),
-            axis.ticks = element_line(color = "black")
-        ) +
-        labs(x = "", y = "Proportion of eGene", fill = "CS number") +
-        geom_text(
-            data = tissue_gene_order,
-            aes(x = tissue, y = 0.97, label = n_genes),
-            size = 3.5,
-            inherit.aes = FALSE
-        )
-
-    ggsave(paste0(out_figure_dir, "number_of_cs.pdf"), width = 6, height = 5)
-
-    ## Compute pairwise LD for variants in multi-CS loci
+    ## Select the highest- and lowest-PIP variants for the LD distribution plot.
     qtl_susie_res[,
         cs_n := uniqueN(cs_id),
-        by = .(tissue, phenotype_id, xqtl_type)
+        by = .(tissue, phenotype_id, ensg, xqtl_type)
     ]
 
     multi_leads <- qtl_susie_res[
@@ -266,43 +302,73 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         },
         by = .(tissue, phenotype_id, ensg, xqtl_type, cs_id)
     ]
-    cat(sprintf("Rows in multi-CS variant set: %d\n", nrow(multi_leads))) # 3622
+    cat(sprintf("Rows in multi-CS variant set: %d\n", nrow(multi_leads)))
 
-    run_ld <- function(bfile, snp_file, out_pref) {
-        ld_file <- paste0(out_pref, ".vcor")
-
-        cmd <- paste(
-            PLINK_BIN,
-            "--bfile",
-            bfile,
-            "--extract",
-            snp_file,
-            "--r2-unphased",
-            "--ld-window 999999",
-            "--ld-window-kb 99999",
-            "--ld-window-r2 0",
-            "--out",
-            out_pref,
-            "--silent"
-        )
-
-        system(
-            cmd,
-            ignore.stdout = TRUE,
-            ignore.stderr = TRUE
-        )
-
-        if (!file.exists(ld_file)) {
-            return(
-                data.table(
-                    SNP_A = character(),
-                    SNP_B = character(),
-                    R2 = numeric()
-                )
-            )
+    run_ld <- function(
+        bfile,
+        panel_ids,
+        variants,
+        snp_file,
+        out_pref,
+        keep_vcor
+    ) {
+        panel_vars <- intersect(variants, panel_ids)
+        if (length(panel_vars) < 2L) {
+            return(data.table(
+                SNP_A = character(),
+                SNP_B = character(),
+                R2 = numeric()
+            ))
         }
 
-        fread(ld_file)[,
+        ld_file <- paste0(out_pref, ".vcor")
+        unlink(ld_file)
+        writeLines(panel_vars, snp_file)
+
+        stderr_file <- paste0(out_pref, ".stderr")
+        status <- system2(
+            PLINK_BIN,
+            args = c(
+                "--bfile",
+                shQuote(bfile),
+                "--extract",
+                shQuote(snp_file),
+                "--r2-unphased",
+                "--ld-window",
+                "999999",
+                "--ld-window-kb",
+                as.character(LD_WINDOW_KB),
+                "--ld-window-r2",
+                "0",
+                "--threads",
+                as.character(PLINK_THREADS),
+                "--memory",
+                as.character(PLINK_MEMORY_MB),
+                "--out",
+                shQuote(out_pref),
+                "--silent"
+            ),
+            stdout = FALSE,
+            stderr = stderr_file
+        )
+
+        if (status != 0L || !file.exists(ld_file)) {
+            stop(sprintf(
+                "PLINK failed (status %s): inspect %s.log and %s",
+                status,
+                out_pref,
+                stderr_file
+            ))
+        }
+        if (!keep_vcor) {
+            on.exit(unlink(ld_file), add = TRUE)
+        }
+
+        fread(
+            ld_file,
+            select = c("ID_A", "ID_B", "UNPHASED_R2"),
+            colClasses = list(character = c("ID_A", "ID_B"))
+        )[,
             .(
                 SNP_A = ID_A,
                 SNP_B = ID_B,
@@ -311,130 +377,52 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         ]
     }
 
-    ## Run 1KGP-EAS first, then GTOP
-    ## GTOP only fills LD pairs absent from 1KGP
-    tissue_ld_list <- lapply(
-        unique(multi_leads$tissue),
-        function(tmp_tissue) {
-            tissue_vars <- unique(c(
-                multi_leads[
-                    tissue == tmp_tissue,
-                    lead_var
-                ],
-                multi_leads[
-                    tissue == tmp_tissue,
-                    min_var
-                ]
-            ))
-
-            tag <- sprintf(
-                "%s_%d",
-                gsub("[^A-Za-z0-9._-]", "_", tmp_tissue),
-                length(tissue_vars)
-            )
-
-            snp_file <- file.path(
-                ld_tmp_dir,
-                paste0(tag, ".snplist")
-            )
-
-            writeLines(
-                tissue_vars,
-                snp_file
-            )
-
-            ## 1. 1KGP-EAS
-            kgp_pref <- file.path(
-                ld_tmp_dir,
-                paste0(tag, "_1KGP_EAS")
-            )
-
-            kgp_ld <- run_ld(
-                bfile = KGP_BFILE,
-                snp_file = snp_file,
-                out_pref = kgp_pref
-            )
-
-            kgp_ld[,
-                ld_source := "1KGP-EAS"
-            ]
-
-            ## 2. GTOP
-            gtop_pref <- file.path(
-                ld_tmp_dir,
-                paste0(tag, "_GTOP")
-            )
-
-            gtop_ld <- run_ld(
-                bfile = GTOP_BFILE,
-                snp_file = snp_file,
-                out_pref = gtop_pref
-            )
-
-            gtop_ld[,
-                ld_source := "GTOP"
-            ]
-
-            ## 3. Define orientation-independent pair rs1-rs2 == rs2-rs1
-            if (nrow(kgp_ld)) {
-                kgp_ld[,
-                    pair_id := paste(
-                        pmin(SNP_A, SNP_B),
-                        pmax(SNP_A, SNP_B),
-                        sep = "||"
-                    )
-                ]
-            }
-
-            if (nrow(gtop_ld)) {
-                gtop_ld[,
-                    pair_id := paste(
-                        pmin(SNP_A, SNP_B),
-                        pmax(SNP_A, SNP_B),
-                        sep = "||"
-                    )
-                ]
-            }
-
-            ## 4. Remove GTOP pairs already available  in 1KGP-EAS
-            if (nrow(kgp_ld) && nrow(gtop_ld)) {
-                gtop_ld <- gtop_ld[
-                    !pair_id %chin% kgp_ld$pair_id
-                ]
-            }
-
-            ## 5. Merge
-            res <- rbindlist(
-                list(
-                    kgp_ld,
-                    gtop_ld
-                ),
-                use.names = TRUE,
-                fill = TRUE
-            )
-
-            res[,
-                pair_id := NULL
-            ]
-
-            message(
-                sprintf(
-                    "%s: 1KGP=%d pairs; GTOP supplement=%d pairs; total=%d",
-                    tmp_tissue,
-                    nrow(kgp_ld),
-                    nrow(gtop_ld),
-                    nrow(res)
-                )
-            )
-            res
+    ## GTOP fills pairs without a usable 1KGP-EAS LD value.
+    run_reference_ld <- function(variants, out_pref, for_merging = FALSE) {
+        kgp_ld <- run_ld(
+            KGP_BFILE,
+            kgp_ids,
+            variants,
+            paste0(out_pref, "_1KGP_EAS.snplist"),
+            paste0(out_pref, "_1KGP_EAS"),
+            keep_vcor = !for_merging
+        )[!is.na(R2)]
+        gtop_ld <- run_ld(
+            GTOP_BFILE,
+            gtop_ids,
+            variants,
+            paste0(out_pref, "_GTOP.snplist"),
+            paste0(out_pref, "_GTOP"),
+            keep_vcor = !for_merging
+        )[!is.na(R2)]
+        if (for_merging) {
+            gtop_ld <- gtop_ld[R2 > R2_THRESH]
         }
-    )
 
-    names(tissue_ld_list) <- unique(multi_leads$tissue)
+        kgp_ld[, `:=`(
+            ld_source = "1KGP-EAS",
+            var1 = pmin(SNP_A, SNP_B),
+            var2 = pmax(SNP_A, SNP_B)
+        )]
+        gtop_ld[, `:=`(
+            ld_source = "GTOP",
+            var1 = pmin(SNP_A, SNP_B),
+            var2 = pmax(SNP_A, SNP_B)
+        )]
+        gtop_ld <- gtop_ld[!kgp_ld, on = .(var1, var2)]
+        # Apply the threshold to 1KGP after it has excluded GTOP duplicates.
+        if (for_merging) {
+            return(rbindlist(list(
+                kgp_ld[R2 > R2_THRESH, .(SNP_A, SNP_B)],
+                gtop_ld[, .(SNP_A, SNP_B)]
+            )))
+        }
+        rbindlist(list(kgp_ld, gtop_ld))
+    }
 
     ##. Classify SNP pairs as intra- or inter-CS
     susie_cs_ld <- rbindlist(lapply(
-        unique(qtl_susie_res$tissue),
+        unique(multi_leads$tissue),
         function(tmp_tissue) {
             multi_cs_tissue <- multi_leads[
                 tissue == tmp_tissue
@@ -454,19 +442,16 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
                 )]
             ))
 
-            ## LD pairs
-            ld_pairs <- copy(
-                tissue_ld_list[[tmp_tissue]]
+            tissue_vars <- unique(na.omit(cs_membership$variant_id))
+            tag <- sprintf(
+                "%s_%d",
+                gsub("[^A-Za-z0-9._-]", "_", tmp_tissue),
+                length(tissue_vars)
             )
-
-            ##---------------------------------------
-            ## Make LD pair orientation-independent
-            ##---------------------------------------
-            ld_pairs[, `:=`(
-                var1 = pmin(SNP_A, SNP_B),
-                var2 = pmax(SNP_A, SNP_B)
-            )]
-
+            ld_pairs <- run_reference_ld(
+                tissue_vars,
+                file.path(ld_tmp_dir, tag)
+            )
             ld_pairs <- unique(
                 ld_pairs,
                 by = c("var1", "var2")
@@ -502,16 +487,18 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
             ## orientation-independent key
             pair_info[, `:=`(
                 var1 = pmin(SNP_A, SNP_B),
-                var2 = pmax(SNP_A, SNP_B)
+                var2 = pmax(SNP_A, SNP_B),
+                cs_min = pmin(cs1, cs2),
+                cs_max = pmax(cs1, cs2)
             )]
 
-            ## remove duplicated A-B / B-A
+            ## remove duplicates
             pair_info <- unique(
                 pair_info,
                 by = c(
                     "phenotype_id",
-                    "cs1",
-                    "cs2",
+                    "cs_min",
+                    "cs_max",
                     "var1",
                     "var2"
                 )
@@ -538,7 +525,7 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
             ##---------------------------------------
             tissue_res[,
                 pair_type := fifelse(
-                    cs1 == cs2,
+                    cs_min == cs_max,
                     "Intra-credible set",
                     "Inter-credible set"
                 )
@@ -552,161 +539,225 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         }
     ))
 
-    ## Plot: intra- vs. inter-CS LD
-    ggplot(susie_cs_ld, aes(x = pair_type, y = R2)) +
-        rasterise(geom_boxplot(outlier.size = 1), dpi = 600) +
-        labs(x = "", y = "Unphased r2") +
-        theme_pub()
+    if (nrow(susie_cs_ld)) {
+        ## Plot: intra- vs. inter-CS LD
+        ggplot(susie_cs_ld, aes(x = pair_type, y = R2)) +
+            rasterise(geom_boxplot(outlier.size = 1), dpi = 600) +
+            labs(x = "", y = "Unphased r2") +
+            theme_pub()
 
-    ggsave(
-        paste0(out_figure_dir, "ld_r2_among_cs.pdf"),
-        width = 3,
-        height = 4
-    )
+        ggsave(
+            paste0(out_figure_dir, "ld_r2_among_cs.pdf"),
+            width = 3,
+            height = 4
+        )
 
-    susie_cs_ld |>
-        group_by(pair_type) |>
-        summarise(mean_r2 = mean(R2), .groups = "drop") ## Inter-credible set  0.0808 Intra-credible set  0.839
-
-    ## 3. PLINK-based pairwise r² (called ONLY for multi-CS genes)
-
-    # tmp_qtl_type <- "snv_eqtl"
-
-    R2_THRESH <- 0.01
-
-    plink_r2 <- function(
-        vars,
-        tissue_name
-    ) {
-        all_v <- vars
-        nv <- length(all_v)
-        mat <- diag(nv)
-        dimnames(mat) <- list(all_v, all_v)
-
-        sub_multi_ld <- tissue_ld_list[[tissue_name]][
-            SNP_A %in% all_v & SNP_B %in% all_v
-        ]
-
-        if (nrow(sub_multi_ld) > 0L) {
-            ia <- match(sub_multi_ld$SNP_A, all_v)
-            ib <- match(sub_multi_ld$SNP_B, all_v)
-            mat[cbind(ia, ib)] <- sub_multi_ld$R2
-            mat[cbind(ib, ia)] <- sub_multi_ld$R2
-        }
-
-        avail <- intersect(vars, all_v)
-        mat[avail, avail, drop = FALSE]
+        susie_cs_ld |>
+            group_by(pair_type) |>
+            summarise(mean_r2 = mean(R2), .groups = "drop")
     }
 
-    # Graph-based merging (connected components)
-    count_loci <- function(cs_dt, r2_mat, thresh = R2_THRESH) {
-        cs_dt <- as.data.frame(cs_dt)
-        rownames(cs_dt) <- cs_dt$lead_var
-
-        n_cs <- nrow(cs_dt)
-        if (n_cs == 1L) {
-            return(1L)
-        }
-
-        if (is.null(r2_mat)) {
-            warning("r² matrix unavailable — treating all CS as independent")
-            return(n_cs)
-        }
-
-        vars <- cs_dt$lead_var
-        avail <- intersect(vars, rownames(r2_mat))
-        missing <- setdiff(vars, avail)
-
-        if (length(missing)) {
-            message(sprintf(
-                "    [!] %d lead variant(s) absent from LD reference — kept as independent",
-                length(missing)
-            ))
-        }
-
-        if (length(avail) < 2L) {
-            return(n_cs)
-        }
-
-        sub <- r2_mat[avail, avail, drop = FALSE]
-        adj <- sub > thresh
-        diag(adj) <- FALSE
-
-        rownames(adj) <- cs_dt[rownames(adj), "cs_id"]
-        colnames(adj) <- cs_dt[colnames(adj), "cs_id"]
-
-        g <- graph_from_adjacency_matrix(adj, mode = "undirected")
-        comp <- components(g)
-
-        out_cs <- vector()
-        for (i in 1:comp$no) {
-            out_cs <- c(
-                out_cs,
-                paste0(
-                    unique(names(comp$membership)[comp$membership == i]),
-                    collapse = ","
-                )
-            )
-        }
-        out_cs <- paste0(out_cs, collapse = ";")
-
-        out_cs
-    }
-
-    # LD merging loop: only multi-CS tissue-gene pairs
-    ld_multi <- multi_leads[,
-        {
-            message(sprintf(
-                "  %-12s | %-22s | %d CS",
-                tissue[1],
-                ensg[1],
-                length(unique(cs_id))
-            ))
-
-            r2_mat <- tryCatch(
-                plink_r2(lead_var, tissue[1]),
-                error = function(e) {
-                    warning(e$message)
-                    NULL
-                }
-            )
-
-            indep_loci <- count_loci(.SD, r2_mat)
-            n_indep <- length(strsplit(indep_loci, split = ";")[[1]])
-
-            cat(r2_mat)
-            message(sprintf("    => %s independent locus/loci", n_indep))
-
-            .(indep_loci = indep_loci, n_after = n_indep)
-        },
-        by = .(tissue, phenotype_id, ensg, xqtl_type)
+    ## 3. Merge CSs using every variant in each set.
+    multi_cs <- qtl_susie_res[
+        cs_n > 1L,
+        .(
+            cs_vars = list(unique(variant_id[
+                !is.na(variant_id) & nzchar(variant_id)
+            ]))
+        ),
+        by = .(tissue, phenotype_id, ensg, xqtl_type, cs_id)
     ]
 
-    ## Combine: multi-CS (LD-merged)
-    original <- unique(
-        qtl_susie_res[, .(
+    rm(qtl_susie_res, susie_cs_ld, multi_leads)
+    invisible(gc())
+
+    cs_adjacency <- function(
+        cs_dt,
+        batch_ld,
+        adj = matrix(0L, nrow(cs_dt), nrow(cs_dt))
+    ) {
+        all_vars <- unique(unlist(cs_dt$cs_vars, use.names = FALSE))
+        ia <- match(batch_ld$SNP_A, all_vars, nomatch = 0L)
+        ib <- match(batch_ld$SNP_B, all_vars, nomatch = 0L)
+        keep <- ia > 0L & ib > 0L
+        ia <- ia[keep]
+        ib <- ib[keep]
+        cs_indices <- lapply(cs_dt$cs_vars, match, table = all_vars)
+
+        n_cs <- nrow(cs_dt)
+        for (i in seq_len(n_cs - 1L)) {
+            variants <- cs_indices[[i]]
+            # Including the set's own variants also links sets that overlap.
+            linked <- unique(c(
+                variants,
+                ib[ia %in% variants],
+                ia[ib %in% variants]
+            ))
+            for (j in seq.int(i + 1L, n_cs)) {
+                if (any(cs_indices[[j]] %in% linked)) {
+                    adj[i, j] <- adj[j, i] <- 1L
+                }
+            }
+        }
+        adj
+    }
+
+    count_loci <- function(cs_dt, adj) {
+        graph <- graph_from_adjacency_matrix(
+            adj,
+            mode = "undirected",
+            diag = FALSE
+        )
+        comp <- components(graph)
+        loci <- vapply(
+            seq_len(comp$no),
+            function(i) {
+                paste(cs_dt$cs_id[comp$membership == i], collapse = ",")
+            },
+            character(1)
+        )
+        list(
+            n_before = nrow(cs_dt),
+            indep_loci = paste(loci, collapse = ";"),
+            n_after = comp$no
+        )
+    }
+
+    # Visit each pair of blocks in an oversized group, including each block itself.
+    large_group_adjacency <- function(cs_dt, variants, work_dir) {
+        block_size <- LD_BATCH_MAX_VARIANTS %/% 2L
+        blocks <- split(variants, (seq_along(variants) - 1L) %/% block_size)
+        adj <- matrix(0L, nrow(cs_dt), nrow(cs_dt))
+        for (i in seq_along(blocks)) {
+            for (j in seq.int(i, length(blocks))) {
+                tile_vars <- union(blocks[[i]], blocks[[j]])
+                tile_ld <- run_reference_ld(
+                    tile_vars,
+                    file.path(work_dir, sprintf("blocks_%03d_%03d", i, j)),
+                    for_merging = TRUE
+                )
+                adj <- cs_adjacency(cs_dt, tile_ld, adj)
+                rm(tile_ld)
+                invisible(gc())
+            }
+        }
+        adj
+    }
+
+    group_rows <- multi_cs[,
+        .(
+            rows = list(.I),
+            n_variants = length(unique(unlist(cs_vars, use.names = FALSE)))
+        ),
+        by = .(tissue, phenotype_id, ensg, xqtl_type)
+    ]
+    results <- group_rows[
+        0L,
+        .(
             tissue,
             phenotype_id,
             ensg,
             xqtl_type,
-            n_before = cs_n
-        )]
-    )
+            n_before = integer(),
+            indep_loci = character(),
+            n_after = integer()
+        )
+    ]
+    if (nrow(group_rows)) {
+        checkpoint_dir <- ld_checkpoint_dir(ld_tmp_dir, multi_cs)
+        dir.create(checkpoint_dir, showWarnings = FALSE)
+        batches <- make_ld_batches(group_rows$n_variants)
+        batch_results <- vector("list", length(batches))
+        resumed <- 0L
 
-    results <- merge(
-        original[n_before > 1L],
-        ld_multi,
-        by = c("tissue", "phenotype_id", "ensg", "xqtl_type")
-    )
+        for (batch_id in seq_along(batches)) {
+            batch_groups <- batches[[batch_id]]
+            checkpoint <- file.path(
+                checkpoint_dir,
+                sprintf("batch_%05d.rds", batch_id)
+            )
+            if (file.exists(checkpoint)) {
+                cached <- tryCatch(readRDS(checkpoint), error = function(e) {
+                    NULL
+                })
+                if (
+                    is.data.table(cached) &&
+                        nrow(cached) == length(batch_groups)
+                ) {
+                    batch_results[[batch_id]] <- cached
+                    resumed <- resumed + 1L
+                    next
+                }
+                warning(sprintf(
+                    "Recomputing unreadable checkpoint: %s",
+                    checkpoint
+                ))
+            }
+
+            batch_cs <- multi_cs[unlist(
+                group_rows$rows[batch_groups],
+                use.names = FALSE
+            )]
+            batch_vars <- unique(unlist(batch_cs$cs_vars, use.names = FALSE))
+            work_dir <- tempfile(
+                sprintf("batch_%05d_", batch_id),
+                tmpdir = checkpoint_dir
+            )
+            dir.create(work_dir)
+            message(sprintf(
+                "[%s] LD batch %d/%d: %d groups, %d variants | PLINK logs: %s",
+                tmp_qtl_type,
+                batch_id,
+                length(batches),
+                length(batch_groups),
+                length(batch_vars),
+                work_dir
+            ))
+            if (length(batch_vars) > LD_BATCH_MAX_VARIANTS) {
+                adj <- large_group_adjacency(batch_cs, batch_vars, work_dir)
+                batch_result <- batch_cs[,
+                    count_loci(.SD, adj),
+                    by = .(tissue, phenotype_id, ensg, xqtl_type),
+                    .SDcols = "cs_id"
+                ]
+            } else {
+                batch_ld <- run_reference_ld(
+                    batch_vars,
+                    file.path(work_dir, "ld"),
+                    for_merging = TRUE
+                )
+                batch_result <- batch_cs[,
+                    count_loci(.SD, cs_adjacency(.SD, batch_ld)),
+                    by = .(tissue, phenotype_id, ensg, xqtl_type),
+                    .SDcols = c("cs_id", "cs_vars")
+                ]
+                rm(batch_ld)
+            }
+
+            save_ld_checkpoint(batch_result, checkpoint)
+            batch_results[[batch_id]] <- batch_result
+            unlink(work_dir, recursive = TRUE)
+            rm(batch_cs, batch_vars, batch_result)
+            invisible(gc())
+        }
+
+        message(sprintf(
+            "[%s] Reused %d completed LD batches",
+            tmp_qtl_type,
+            resumed
+        ))
+        results <- rbindlist(batch_results)
+        setorder(results, tissue, phenotype_id, ensg, xqtl_type)
+    }
 
     results[, reduced := n_before - n_after]
 
     cat(sprintf(
-        " Before (non-overlapping CS)    : %d loci\n",
+        " Before (original CS)                   : %d loci\n",
         sum(results$n_before)
     ))
     cat(sprintf(
-        " After  (LD-merged, r\u00b2 > %.2f)  : %d loci\n",
+        " After (shared variant or r\u00b2 > %.2f)    : %d loci\n",
         R2_THRESH,
         sum(results$n_after)
     ))
@@ -723,22 +774,12 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
     )
 
     ## Per-tissue grouped bar
-    dt_total <- data.table(
-        Method = factor(
-            c(
-                "Before\n(Non-overlapping CS)",
-                sprintf("After\n(r\u00b2 > %.2f merged)", R2_THRESH)
-            ),
-            levels = c(
-                "Before\n(Non-overlapping CS)",
-                sprintf("After\n(r\u00b2 > %.2f merged)", R2_THRESH)
-            )
-        ),
-        n = c(sum(results$n_before), sum(results$n_after))
+    before_label <- "Before (original CS)"
+    after_label <- sprintf(
+        "After (shared variant or r\u00b2 > %.2f)",
+        R2_THRESH
     )
-    dt_total
-    # (3622-2260)/3622
-
+    plot_labels <- c(before = before_label, after = after_label)
     tissue_tbl <- results[,
         .(
             before = sum(n_before),
@@ -757,37 +798,16 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
         value.name = "n"
     )
     ts_long[,
-        Method := fifelse(
-            Method == "before",
-            "Before (non-overlapping CS)",
-            sprintf("After (r\u00b2 > %.2f merged)", R2_THRESH)
+        Method := factor(
+            plot_labels[as.character(Method)],
+            levels = plot_labels
         )
     ]
 
-    ts_long$Method <- factor(
-        ts_long$Method,
-        levels = c(
-            "Before (non-overlapping CS)",
-            sprintf("After (r\u00b2 > %.2f merged)", R2_THRESH)
-        )
-    )
-
     ggplot(ts_long, aes(reorder(tissue, -n), n, fill = Method)) +
         geom_col(position = position_dodge(0.82), width = 0.78) +
-        # geom_text(
-        #     aes(label = n),
-        #     position = position_dodge(0.82),
-        #     vjust = -0.35,
-        #     size = 3
-        # ) +
         scale_fill_manual(
-            values = c(
-                "Before (non-overlapping CS)" = "#46b1c9",
-                setNames(
-                    "#d94b4f",
-                    sprintf("After (r\u00b2 > %.2f merged)", R2_THRESH)
-                )
-            )
+            values = setNames(c("#46b1c9", "#d94b4e"), plot_labels)
         ) +
         # scale_y_continuous(expand = expansion(c(0, .20))) +
         labs(
@@ -806,14 +826,8 @@ lapply(c("snv_eqtl", "snv_juqtl", "snv_tuqtl"), function(tmp_qtl_type) {
     ggsave(
         paste0(out_figure_dir, "ld_adjusted_loci_comparison.pdf"),
         width = 7,
-        height = 5,
+        height = 5
     )
 
-    ts_long_value <- reshape2::dcast(ts_long, tissue ~ Method, value.var = "n")
-    100 -
-        mean(
-            ts_long_value$`After (r² > 0.01 merged)` /
-                ts_long_value$`Before (non-overlapping CS)` *
-                100
-        ) # 36.43562
+    100 * mean(tissue_tbl$collapsed / tissue_tbl$before)
 })

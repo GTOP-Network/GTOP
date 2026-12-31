@@ -12,7 +12,7 @@ set -euo pipefail
 
 THREADS=$SLURM_CPUS_PER_TASK
 
-workdir="/path/to/myprojs/gtop/20251108-LR-RNAseq/isolaser"
+workdir="/PATH/TO/workdir"
 refg="${workdir}/ref/genome.fa"
 outdir="${workdir}/output/isolaser/concat"
 mkdir -p $outdir
@@ -37,7 +37,7 @@ function exec_joint() {
 
 # main func
 function main() {
-    source /path/to/software/anaconda/anaconda3-2019.10-py37/bin/activate /path/to/dir/.conda/envs/isoLASER
+    source /path/to/software/anaconda/anaconda3-2019.10-py37/bin/activate /path/to/.conda/envs/isoLASER
     module load samtools gatk
     combine_vcf
     exec_joint

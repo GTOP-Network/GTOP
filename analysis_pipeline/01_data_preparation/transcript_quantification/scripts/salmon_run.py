@@ -46,7 +46,7 @@ NASFS1_FASTQ_COPY_DIR='/path/to/raw_data/GTOP/RNA/SRS/fastq'
 COPY_CHUNK_SIZE=64*1024*1024
 COPY_WORKERS=4
 COPY_PROGRESS_INTERVAL=5
-UNPASSED_SRRNA_SAMPLE_TABLE=f'{RUN_LOG_DIR}/HPC/check/unpassed_srRNA_sample_ids.csv'
+UNPASSED_SRRNA_SAMPLE_TABLE=f'{RUN_LOG_DIR}/path/to/check/unpassed_srRNA_sample_ids.csv'
 MIN_PASS_FASTQ_SIZE=1024*1024*1024
 
 LOCAL_WDIR='/path/to/common_code/sync_data/srsRNA_fq'
@@ -57,7 +57,7 @@ SRC_FASTQ_UPLOAD_DIR='/path/to/GTOP_RNA_FQ'
 
 LFTP_REMOTE='sftp://szbl_hpc'
 LFTP_UPLOAD_PARALLEL=4
-SRC_FASTQ_SIZE_TABLE=f'{RUN_LOG_DIR}/HPC/check/src_fastq_file_sizes.csv'
+SRC_FASTQ_SIZE_TABLE=f'{RUN_LOG_DIR}/path/to/check/src_fastq_file_sizes.csv'
 
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -212,7 +212,7 @@ def _load_all_fastq():
     print(f'load {len(passed_samples)} passed samples. ')
     # passed_samples=[f'GTOP{x[5:]}' for x in passed_samples]
     # passed_samples=[]
-    check_dir = f'{RUN_LOG_DIR}/HPC/check'
+    check_dir = f'{RUN_LOG_DIR}/path/to/check'
     failed_out = f'{check_dir}/failed_sample_ids.txt'
     if os.path.isfile(failed_out):
         with open(failed_out, 'r') as f:
@@ -742,7 +742,7 @@ def _load_quant_conf():
 
 def _check_success_samples(ref_key=REF_TAG):
     passed_samples=pd.read_csv(passed_srRNA_sample_path)['sample_id'].tolist()
-    base_dir = f'{OUTPUT_DIR}/HPC/output/sample_based'
+    base_dir = f'{OUTPUT_DIR}/path/to/output/sample_based'
     success_count = 0
     total_count = 0
     failed_sample_ids = []
@@ -761,7 +761,7 @@ def _check_success_samples(ref_key=REF_TAG):
         else:
             failed_sample_ids.append(sample_id)
 
-    check_dir = f'{RUN_LOG_DIR}/HPC/check'
+    check_dir = f'{RUN_LOG_DIR}/path/to/check'
     os.makedirs(check_dir, exist_ok=True)
     failed_out = f'{check_dir}/failed_sample_ids.txt'
     with open(failed_out, 'w') as f:
@@ -775,7 +775,7 @@ def _check_success_samples(ref_key=REF_TAG):
 
 
 def _common_check_success_samples(ref_key=REF_TAG):
-    base_dir = f'{OUTPUT_DIR}/HPC/output/sample_based'
+    base_dir = f'{OUTPUT_DIR}/path/to/output/sample_based'
     success_count = 0
     if not os.path.isdir(base_dir):
         print(f'ERROR: sample base dir not found: {base_dir}')

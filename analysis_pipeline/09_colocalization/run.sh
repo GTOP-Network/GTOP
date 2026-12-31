@@ -7,7 +7,7 @@ main(){
     finemapping_for_QTL_GTOP
 
     coloc_for_GTOP_prior_combination
-    
+
     coloc_for_GTOP_LD_combination
 
     merge_coloc_res
@@ -17,7 +17,7 @@ main(){
 finemapping_for_GWAS_1KGP_EAS(){
 
     mkdir -p input/slurm/fmGWAS_1KGPEAS/log
-   
+
     tail -n+2 input/EAS_GWAS_noMHC_all_sentinal_loci.txt | while read line
     do
         GWAS_name=`echo ${line} | cut -f 1 -d " "`
@@ -30,7 +30,7 @@ finemapping_for_GWAS_1KGP_EAS(){
         files=(input/finemapping_GWAS_1KGP_EAS/${GWAS_name}_${sentinel_rsid}*.RData)
 
         if [[ ! -f "${files[0]}" ]]; then
-        
+
         echo $task
         echo "#!/bin/bash
 
@@ -45,7 +45,7 @@ Rscript a1.finemapping_for_GWAS.R ${GWAS_name} ${CHR_name} ${sentinel_rsid} ${lo
 
 " > input/slurm/fmGWAS_1KGPEAS/${task}.slurm
         sbatch input/slurm/fmGWAS_1KGPEAS/${task}.slurm
-    
+
         process=$(squeue|wc -l)
         while((process >= 200))
         do
@@ -111,7 +111,7 @@ EOF
 }
 
 
-## QTL: finemapping 
+## QTL: finemapping
 finemapping_for_QTL_GTOP(){
 
     mkdir input/slurm/run_data
@@ -122,7 +122,7 @@ finemapping_for_QTL_GTOP(){
     split -l 300 input/slurm/run_data/gtop_prepare_genes.txt input/slurm/run_data/gtop_prepare_genes/task_
 
     tasknum=task1
-    mkdir -p input/slurm/fmQTL_GTOP/${tasknum}/log 
+    mkdir -p input/slurm/fmQTL_GTOP/${tasknum}/log
 
     for f in `ls input/slurm/run_data/gtop_prepare_genes/task_* `
     do
@@ -142,7 +142,7 @@ do
     QTLTYPE=\`echo \$line | awk '{print \$1}'\`
     TISSUE=\`echo \$line | awk '{print \$2}'\`
     EGENE=\`echo \$line | awk '{print \$3}'\`
-    
+
     files=(input/finemapping_QTL_GTOP/\${QTLTYPE}/\${TISSUE}/\${EGENE}.*.RData)
 
     if [[ ! -f \"\${files[0]}\" ]]; then
@@ -236,7 +236,7 @@ coloc_for_GTOP_LD_combination(){
 #SBATCH --error=input/slurm/coloc/ld_combination/GTOP_xqtl_${gwas_ld}_${qtl_ld}/log/${task}.err
 #SBATCH --output=input/slurm/coloc/ld_combination/GTOP_xqtl_${gwas_ld}_${qtl_ld}/log/${task}.out
 
-Rscript a4.coloc.R $f finemapping_GWAS_${gwas_ld} finemapping_QTL_${qtl_ld} 1e-04 1e-04 5e-06 3 input/slurm/coloc/ld_combination/GTOP_xqtl_${gwas_ld}_${qtl_ld}/output/${task}.out
+Rscript a4.coloc.R $f finemapping_GWAS_${gwas_ld} finemapping_QTL_${qtl_ld} 1e-04 1e-04 1e-06 3 input/slurm/coloc/ld_combination/GTOP_xqtl_${gwas_ld}_${qtl_ld}/output/${task}.out
 
 "   >           input/slurm/coloc/ld_combination/GTOP_xqtl_${gwas_ld}_${qtl_ld}/${task}.slurm
 

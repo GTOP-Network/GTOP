@@ -62,7 +62,7 @@ cd $mapgenodir/$sample
 ./scripts/hap_aligner.sh -f $mapgenodir/$sample/$sample.fasta.gz -G $provcfdir/$ind -o $mapgenodir/$sample
 
 
-fi
+done
 
 
 }
@@ -160,7 +160,8 @@ ind=`echo $sample| cut -d- -f1-2`
 
 fileall=`realpath $wkpath/output/asts/*.clean.tsv|grep $sample|grep clean`
 
-
+# Post-LORALS read-count filters for downstream analyses:
+# Retain ASE results with total coverage >= 20 reads and ASTS results with total coverage >= 36 reads.
 mkdir -p  $wkpath/output/asts/${sample}_g10t10
 process_asts -i ${fileall[@]} -g $wkpath/input/GTOP_novel-GENCODE_v47.genes.tsv \
 -o $wkpath/output/${folder}/${sample}_g10t10 --multiple-snps

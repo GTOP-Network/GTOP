@@ -5,18 +5,16 @@ main(){
 }
 
 qtl_mapping(){
-    cd /path/to/dir/
 
-    tail -n+2 /path/to/input/gtop_gtex_tissues.txt | cut -f 2 | uniq | parallel -j 2 /path/to/anaconda3/envs/work/bin/python bin/scripts/cis_map.py -i input/gtexv8_eqtl_cellproportion -o input/gtexv8_eqtl_cellproportion -g /path/to/src/data/GTEx/v8/genotype/GTEx_Analysis_2017-06-05_v8_WholeGenomeSeq_838Indiv_Analysis_Freeze.SHAPEIT2_phased -w 1000000 -t {}
+    tail -n+2 /path/to/input/gtop_gtex_tissues.txt | cut -f 2 | uniq | parallel -j 2 /path/to/bin/python bin/scripts/cis_map.py -i input/gtexv8_eqtl_cellproportion -o input/gtexv8_eqtl_cellproportion -g /path/to/data/GTEx/v8/genotype/GTEx_Analysis_2017-06-05_v8_WholeGenomeSeq_838Indiv_Analysis_Freeze.SHAPEIT2_phased -w 1000000 -t {}
 
-    tail -n+2 /path/to/input/gtop_gtex_tissues.txt | cut -f 2 | uniq | parallel -j 2 /path/to/anaconda3/envs/work/bin/python /path/to/bin/qtl_process/calculate_qvalues.py -i input/gtexv8_eqtl_cellproportion/03_permutations/tmp_permutation -o input/gtexv8_eqtl_cellproportion/03_permutations -t {}
+    tail -n+2 /path/to/input/gtop_gtex_tissues.txt | cut -f 2 | uniq | parallel -j 2 /path/to/bin/python /path/to/bin/qtl_process/calculate_qvalues.py -i input/gtexv8_eqtl_cellproportion/03_permutations/tmp_permutation -o input/gtexv8_eqtl_cellproportion/03_permutations -t {}
 
-    tail -n+2 path/to/input/gtop_gtex_tissues.txt | cut -f 2 | uniq | parallel -j 2 path/to/anaconda3/envs/work/bin/python /path/to/bin/qtl_process/cis_nominal.py -i input/gtexv8_eqtl_cellproportion/05_nominal/tmp_nominal_parquet -o input/gtexv8_eqtl_cellproportion/05_nominal -t {}
+    tail -n+2 /path/to/input/gtop_gtex_tissues.txt | cut -f 2 | uniq | parallel -j 2 /path/to/bin/python /path/to/bin/qtl_process/cis_nominal.py -i input/gtexv8_eqtl_cellproportion/05_nominal/tmp_nominal_parquet -o input/gtexv8_eqtl_cellproportion/05_nominal -t {}
 }
 
 mash(){
     # GTEx data
-
 
     QTL_type=ct_eqtl
     QTL_type=noct_eqtl
