@@ -1,0 +1,1269 @@
+gtopt_id	mane_id	domain_category	tm_score_enst_norm	structure_status
+GTOPT000003267	ENST00000476993.2	Complex domain change	0.24423	Structure changed
+GTOPT000010524	ENST00000361221.8	No domain change	0.73879	No evident structure change
+GTOPT000012169	ENST00000337107.11	No domain change	0.33509	Structure changed
+GTOPT000012190	ENST00000337107.11	No domain change	0.87368	No evident structure change
+GTOPT000012236	ENST00000337107.11	No domain change	0.92437	No evident structure change
+GTOPT000013507	ENST00000400181.9	No domain change	0.80532	No evident structure change
+GTOPT000015852	ENST00000374168.7	No domain change	0.91496	No evident structure change
+GTOPT000016863	ENST00000373921.8	No domain change	0.52077	No evident structure change
+GTOPT000017646	ENST00000343067.9	Domain loss	0.40436	Structure changed
+GTOPT000018998	ENST00000336890.10	Domain loss	0.43978	Structure changed
+GTOPT000020146	ENST00000373191.9	Domain loss	0.72010	No evident structure change
+GTOPT000020455	ENST00000474796.2	Domain loss	0.07182	Structure changed
+GTOPT000020548	ENST00000354618.10	No domain change	0.08208	Structure changed
+GTOPT000025014	ENST00000361799.7	Domain loss	0.14836	Structure changed
+GTOPT000025959	ENST00000372003.6	No domain change	0.66889	No evident structure change
+GTOPT000027223	ENST00000428468.6	Domain loss	0.58151	No evident structure change
+GTOPT000028226	ENST00000343744.7	No domain change	0.93350	No evident structure change
+GTOPT000028268	ENST00000343744.7	No domain change	0.91215	No evident structure change
+GTOPT000031110	ENST00000401041.6	Domain loss	0.46149	Structure changed
+GTOPT000033045	ENST00000334785.12	Domain loss	0.27864	Structure changed
+GTOPT000033260	ENST00000334785.12	Domain loss	0.14304	Structure changed
+GTOPT000033276	ENST00000334785.12	No domain change	0.28194	Structure changed
+GTOPT000033413	ENST00000370763.6	Domain gain	0.47147	Structure changed
+GTOPT000033875	ENST00000686636.1	Domain loss	0.08144	Structure changed
+GTOPT000034089	ENST00000370685.7	No domain change	0.67309	No evident structure change
+GTOPT000036198	ENST00000271234.13	No domain change	0.52849	No evident structure change
+GTOPT000036355	ENST00000370214.9	Domain loss	0.24382	Structure changed
+GTOPT000039954	ENST00000309851.10	No domain change	0.84251	No evident structure change
+GTOPT000040009	ENST00000256593.8	No domain change	0.98696	No evident structure change
+GTOPT000040028	ENST00000256593.8	Domain loss	0.51872	No evident structure change
+GTOPT000042708	ENST00000349139.6	Domain loss	0.29567	Structure changed
+GTOPT000043080	ENST00000369413.8	No domain change	0.99403	No evident structure change
+GTOPT000046204	ENST00000695795.1	Domain loss	0.11046	Structure changed
+GTOPT000050074	ENST00000318967.7	Domain loss	0.12573	Structure changed
+GTOPT000052703	ENST00000368300.9	No domain change	0.33262	Structure changed
+GTOPT000053399	ENST00000368235.8	No domain change	0.52588	No evident structure change
+GTOPT000053405	ENST00000368235.8	No domain change	0.71172	No evident structure change
+GTOPT000054118	ENST00000295809.12	No domain change	0.71457	No evident structure change
+GTOPT000054435	ENST00000255040.3	No domain change	0.51409	No evident structure change
+GTOPT000054678	ENST00000361216.8	Domain loss	0.21421	Structure changed
+GTOPT000055616	ENST00000368003.6	No domain change	0.89259	No evident structure change
+GTOPT000056659	ENST00000358671.10	No domain change	0.69917	No evident structure change
+GTOPT000057647	ENST00000420696.7	No domain change	0.34146	Structure changed
+GTOPT000057758	ENST00000367889.8	No domain change	0.68070	No evident structure change
+GTOPT000059786	ENST00000617670.6	No domain change	0.75936	No evident structure change
+GTOPT000060111	ENST00000627582.3	Domain loss	0.10005	Structure changed
+GTOPT000060664	ENST00000681986.1	Domain loss	0.25718	Structure changed
+GTOPT000061741	ENST00000606911.7	No domain change	0.49082	Structure changed
+GTOPT000065780	ENST00000367385.9	No domain change	0.95623	No evident structure change
+GTOPT000066260	ENST00000442510.8	Domain loss	0.13424	Structure changed
+GTOPT000066503	ENST00000358823.7	Domain loss	0.27449	Structure changed
+GTOPT000067831	ENST00000608999.6	Domain loss	0.08738	Structure changed
+GTOPT000068699	ENST00000357681.10	Domain loss	0.23164	Structure changed
+GTOPT000068701	ENST00000357681.10	No domain change	0.90303	No evident structure change
+GTOPT000069754	ENST00000573034.8	No domain change	0.59334	No evident structure change
+GTOPT000078168	ENST00000366578.6	Domain loss	0.08485	Structure changed
+GTOPT000078253	ENST00000366577.10	Domain loss	0.09773	Structure changed
+GTOPT000082269	ENST00000433179.4	No domain change	0.18621	Structure changed
+GTOPT000083783	ENST00000341832.11	Domain loss	0.16223	Structure changed
+GTOPT000086667	ENST00000234590.10	No domain change	0.78497	No evident structure change
+GTOPT000087030	ENST00000377298.9	No domain change	0.83515	No evident structure change
+GTOPT000087898	ENST00000376936.9	Domain loss	0.36753	Structure changed
+GTOPT000092009	ENST00000438032.6	No domain change	0.52410	No evident structure change
+GTOPT000092794	ENST00000308271.14	No domain change	0.84080	No evident structure change
+GTOPT000093214	ENST00000302291.9	No domain change	0.17756	Structure changed
+GTOPT000093295	ENST00000302271.11	Domain loss	0.55318	No evident structure change
+GTOPT000093339	ENST00000302271.11	No domain change	0.63734	No evident structure change
+GTOPT000094430	ENST00000308873.11	Domain loss	0.24495	Structure changed
+GTOPT000096710	ENST00000263702.11	No domain change	0.88925	No evident structure change
+GTOPT000097292	ENST00000373713.7	No domain change	0.90740	No evident structure change
+GTOPT000097337	ENST00000373713.7	No domain change	0.59993	No evident structure change
+GTOPT000098698	ENST00000409190.8	Domain loss	0.43320	Structure changed
+GTOPT000099184	ENST00000683057.1	Domain loss	0.09537	Structure changed
+GTOPT000099524	ENST00000357214.6	No domain change	0.61145	No evident structure change
+GTOPT000101494	ENST00000486637.2	No domain change	0.99390	No evident structure change
+GTOPT000104906	ENST00000262741.10	Domain loss	0.50149	No evident structure change
+GTOPT000106863	ENST00000371655.4	No domain change	0.45831	Structure changed
+GTOPT000106864	ENST00000371655.4	No domain change	0.45831	Structure changed
+GTOPT000107653	ENST00000371470.8	No domain change	0.64538	No evident structure change
+GTOPT000108024	ENST00000234831.10	No domain change	0.41028	Structure changed
+GTOPT000114466	ENST00000370466.4	Domain loss	0.34339	Structure changed
+GTOPT000121578	ENST00000235521.5	No domain change	0.91676	No evident structure change
+GTOPT000123003	ENST00000641863.3	No domain change	0.23743	Structure changed
+GTOPT000124061	ENST00000355594.9	Domain loss	0.29309	Structure changed
+GTOPT000127478	ENST00000369155.4	No domain change	0.81528	No evident structure change
+GTOPT000129024	ENST00000683666.2	No domain change	0.38529	Structure changed
+GTOPT000129697	ENST00000368868.10	No domain change	0.92276	No evident structure change
+GTOPT000129699	ENST00000368868.10	No domain change	0.97298	No evident structure change
+GTOPT000129714	ENST00000368868.10	No domain change	0.57831	No evident structure change
+GTOPT000133519	ENST00000302631.8	No domain change	0.66810	No evident structure change
+GTOPT000133652	ENST00000342741.6	No domain change	0.88827	No evident structure change
+GTOPT000142143	ENST00000308284.11	Domain loss	0.16937	Structure changed
+GTOPT000150231	ENST00000315927.9	Domain loss	0.57292	No evident structure change
+GTOPT000153307	ENST00000414423.9	Domain loss	0.17339	Structure changed
+GTOPT000153507	ENST00000366843.7	Domain loss	0.29430	Structure changed
+GTOPT000153607	ENST00000366843.7	No domain change	0.51137	No evident structure change
+GTOPT000158217	ENST00000264187.7	Domain loss	0.23865	Structure changed
+GTOPT000160842	ENST00000298375.12	No domain change	0.61188	No evident structure change
+GTOPT000160992	ENST00000263126.3	No domain change	0.97054	No evident structure change
+GTOPT000161077	ENST00000315238.3	No domain change	0.69354	No evident structure change
+GTOPT000163293	ENST00000535784.7	No domain change	0.99809	No evident structure change
+GTOPT000163428	ENST00000544301.7	Domain loss	0.36122	Structure changed
+GTOPT000164787	ENST00000376236.9	Domain loss	0.39218	Structure changed
+GTOPT000164797	ENST00000376236.9	No domain change	0.62561	No evident structure change
+GTOPT000166519	ENST00000374704.8	No domain change	0.80486	No evident structure change
+GTOPT000168518	ENST00000651259.3	No domain change	0.38803	Structure changed
+GTOPT000168657	ENST00000282633.10	No domain change	0.10428	Structure changed
+GTOPT000168783	ENST00000373980.11	Domain loss	0.09834	Structure changed
+GTOPT000169842	ENST00000358913.10	Domain loss	0.11020	Structure changed
+GTOPT000170514	ENST00000643399.2	No domain change	0.86189	No evident structure change
+GTOPT000172098	ENST00000539909.6	No domain change	0.77488	No evident structure change
+GTOPT000172169	ENST00000539909.6	No domain change	0.91576	No evident structure change
+GTOPT000172175	ENST00000539909.6	No domain change	0.84042	No evident structure change
+GTOPT000175269	ENST00000361373.9	Domain loss	0.17107	Structure changed
+GTOPT000175409	ENST00000361373.9	Domain loss	0.17107	Structure changed
+GTOPT000175660	ENST00000372017.4	No domain change	0.36888	Structure changed
+GTOPT000176049	ENST00000456849.2	Domain loss	0.24938	Structure changed
+GTOPT000177111	ENST00000336126.6	Domain loss	0.47333	Structure changed
+GTOPT000177805	ENST00000225235.5	No domain change	0.52966	No evident structure change
+GTOPT000177962	ENST00000371321.9	No domain change	0.66486	No evident structure change
+GTOPT000178039	ENST00000260682.8	No domain change	0.96575	No evident structure change
+GTOPT000178180	ENST00000371205.5	Domain gain	0.40565	Structure changed
+GTOPT000180840	ENST00000369880.8	No domain change	0.87192	No evident structure change
+GTOPT000182048	ENST00000369519.4	No domain change	0.19980	Structure changed
+GTOPT000182776	ENST00000694986.1	No domain change	0.31417	Structure changed
+GTOPT000186990	ENST00000368594.8	Domain loss	0.49526	Structure changed
+GTOPT000188406	ENST00000380753.9	No domain change	0.88389	No evident structure change
+GTOPT000188450	ENST00000380753.9	No domain change	0.97111	No evident structure change
+GTOPT000189913	ENST00000357604.10	No domain change	0.40859	Structure changed
+GTOPT000190384	ENST00000357447.7	Domain loss	0.14715	Structure changed
+GTOPT000190707	ENST00000181796.7	Domain loss	0.12129	Structure changed
+GTOPT000192095	ENST00000377122.9	No domain change	0.23696	Structure changed
+GTOPT000195892	ENST00000374788.8	Domain gain	0.26118	Structure changed
+GTOPT000199288	ENST00000331173.6	Domain loss	0.15200	Structure changed
+GTOPT000201244	ENST00000433211.7	No domain change	0.09767	Structure changed
+GTOPT000202041	ENST00000373232.8	No domain change	0.83988	No evident structure change
+GTOPT000202422	ENST00000394957.8	Domain loss	0.26951	Structure changed
+GTOPT000203177	ENST00000373032.4	No domain change	0.90234	No evident structure change
+GTOPT000203859	ENST00000299432.7	Domain loss	0.27965	Structure changed
+GTOPT000204154	ENST00000359322.5	No domain change	0.14940	Structure changed
+GTOPT000204554	ENST00000423381.6	No domain change	0.78222	No evident structure change
+GTOPT000204560	ENST00000423381.6	No domain change	0.79441	No evident structure change
+GTOPT000207057	ENST00000372027.10	No domain change	0.15912	Structure changed
+GTOPT000208378	ENST00000336233.10	No domain change	0.99773	No evident structure change
+GTOPT000209955	ENST00000371247.7	Domain loss	0.12492	Structure changed
+GTOPT000209977	ENST00000371247.7	Domain loss	0.13302	Structure changed
+GTOPT000210268	ENST00000371247.7	Domain loss	0.08548	Structure changed
+GTOPT000210311	ENST00000371247.7	Domain loss	0.07248	Structure changed
+GTOPT000210451	ENST00000371247.7	Domain loss	0.08702	Structure changed
+GTOPT000210464	ENST00000371247.7	Domain loss	0.08061	Structure changed
+GTOPT000210550	ENST00000371247.7	Domain loss	0.04125	Structure changed
+GTOPT000212585	ENST00000354105.10	No domain change	0.41562	Structure changed
+GTOPT000213770	ENST00000370033.9	Domain loss	0.23133	Structure changed
+GTOPT000214206	ENST00000369887.4	No domain change	0.65800	No evident structure change
+GTOPT000215208	ENST00000502935.6	No domain change	0.87534	No evident structure change
+GTOPT000215831	ENST00000348367.9	Domain loss	0.27550	Structure changed
+GTOPT000217021	ENST00000533213.7	Domain loss	0.26623	Structure changed
+GTOPT000217113	ENST00000533213.7	Domain loss	0.14157	Structure changed
+GTOPT000217365	ENST00000369209.8	No domain change	0.07552	Structure changed
+GTOPT000218172	ENST00000298510.4	No domain change	0.38995	Structure changed
+GTOPT000218668	ENST00000224652.12	Domain loss	0.20464	Structure changed
+GTOPT000218795	ENST00000224652.12	Domain loss	0.42796	Structure changed
+GTOPT000219750	ENST00000337195.11	No domain change	0.80365	No evident structure change
+GTOPT000228440	ENST00000683283.1	No domain change	0.49752	Structure changed
+GTOPT000228464	ENST00000683283.1	Domain loss	0.26400	Structure changed
+GTOPT000228741	ENST00000334956.15	No domain change	0.62405	No evident structure change
+GTOPT000229142	ENST00000354817.8	Domain loss	0.24348	Structure changed
+GTOPT000229521	ENST00000228136.9	No domain change	0.26033	Structure changed
+GTOPT000229531	ENST00000228136.9	No domain change	0.26033	Structure changed
+GTOPT000230272	ENST00000265963.9	No domain change	0.45913	Structure changed
+GTOPT000232643	ENST00000241052.5	No domain change	0.43367	Structure changed
+GTOPT000232908	ENST00000428726.8	No domain change	0.24446	Structure changed
+GTOPT000232960	ENST00000428726.8	No domain change	0.16123	Structure changed
+GTOPT000234092	ENST00000617612.3	No domain change	0.57662	No evident structure change
+GTOPT000234545	ENST00000683152.1	Complex domain change	0.16412	Structure changed
+GTOPT000239692	ENST00000301761.7	No domain change	0.76377	No evident structure change
+GTOPT000239699	ENST00000301761.7	No domain change	0.79368	No evident structure change
+GTOPT000241048	ENST00000402010.8	No domain change	0.61851	No evident structure change
+GTOPT000244341	ENST00000270176.10	Domain loss	0.60019	No evident structure change
+GTOPT000245515	ENST00000394067.7	No domain change	0.55629	No evident structure change
+GTOPT000246885	ENST00000511455.7	Domain loss	0.16547	Structure changed
+GTOPT000248227	ENST00000393800.7	No domain change	0.21396	Structure changed
+GTOPT000248636	ENST00000255078.8	Domain loss	0.18241	Structure changed
+GTOPT000249107	ENST00000253925.12	Domain loss	0.20208	Structure changed
+GTOPT000249250	ENST00000253925.12	Domain loss	0.21372	Structure changed
+GTOPT000250850	ENST00000310571.8	No domain change	0.85505	No evident structure change
+GTOPT000252605	ENST00000313578.4	Domain loss	0.76258	No evident structure change
+GTOPT000252830	ENST00000529308.6	No domain change	0.62482	No evident structure change
+GTOPT000259541	ENST00000278935.8	Domain gain	0.09808	Structure changed
+GTOPT000259883	ENST00000252108.8	Domain loss	0.17721	Structure changed
+GTOPT000260507	ENST00000600882.6	Domain loss	0.09743	Structure changed
+GTOPT000261651	ENST00000328965.9	No domain change	0.49296	Structure changed
+GTOPT000262023	ENST00000527524.8	Domain loss	0.18806	Structure changed
+GTOPT000262756	ENST00000635736.2	No domain change	0.52079	No evident structure change
+GTOPT000269746	ENST00000335295.4	No domain change	0.93524	No evident structure change
+GTOPT000269821	ENST00000335295.4	No domain change	0.99516	No evident structure change
+GTOPT000270905	ENST00000299498.11	No domain change	0.67884	No evident structure change
+GTOPT000271644	ENST00000649792.2	No domain change	0.66288	No evident structure change
+GTOPT000272411	ENST00000423302.7	No domain change	0.05966	Structure changed
+GTOPT000275752	ENST00000278193.7	No domain change	0.47823	Structure changed
+GTOPT000277584	ENST00000676320.1	No domain change	0.29048	Structure changed
+GTOPT000278015	ENST00000311956.9	No domain change	0.70572	No evident structure change
+GTOPT000278706	ENST00000545968.6	No domain change	0.41098	Structure changed
+GTOPT000279801	ENST00000378460.7	Domain loss	0.24601	Structure changed
+GTOPT000280837	ENST00000287275.6	No domain change	0.79620	No evident structure change
+GTOPT000281037	ENST00000361050.4	No domain change	0.75187	No evident structure change
+GTOPT000281391	ENST00000528851.6	No domain change	0.39054	Structure changed
+GTOPT000281432	ENST00000528851.6	No domain change	0.82938	No evident structure change
+GTOPT000281837	ENST00000227880.8	No domain change	0.70804	No evident structure change
+GTOPT000281947	ENST00000301765.10	No domain change	0.41763	Structure changed
+GTOPT000281949	ENST00000301765.10	No domain change	0.41763	Structure changed
+GTOPT000282173	ENST00000301764.12	Domain loss	0.19519	Structure changed
+GTOPT000287031	ENST00000301873.11	Domain loss	0.11001	Structure changed
+GTOPT000287521	ENST00000308162.10	No domain change	0.86333	No evident structure change
+GTOPT000288710	ENST00000393960.7	Domain loss	0.38535	Structure changed
+GTOPT000290655	ENST00000393695.8	No domain change	0.04027	Structure changed
+GTOPT000291147	ENST00000334805.11	No domain change	0.48061	Structure changed
+GTOPT000291201	ENST00000334805.11	No domain change	0.75634	No evident structure change
+GTOPT000294635	ENST00000393346.8	Domain loss	0.09569	Structure changed
+GTOPT000295022	ENST00000543262.6	No domain change	0.66523	No evident structure change
+GTOPT000297977	ENST00000645495.2	Domain loss	0.56369	No evident structure change
+GTOPT000298603	ENST00000650687.2	No domain change	0.36457	Structure changed
+GTOPT000298953	ENST00000696973.1	No domain change	0.10062	Structure changed
+GTOPT000301335	ENST00000264036.6	No domain change	0.78738	No evident structure change
+GTOPT000301340	ENST00000264036.6	No domain change	0.75624	No evident structure change
+GTOPT000301672	ENST00000341846.10	Domain loss	0.32663	Structure changed
+GTOPT000301674	ENST00000341846.10	No domain change	0.55505	No evident structure change
+GTOPT000302602	ENST00000263593.8	Domain loss	0.41932	Structure changed
+GTOPT000302879	ENST00000306534.8	No domain change	0.62396	No evident structure change
+GTOPT000307910	ENST00000229239.10	No domain change	0.87401	No evident structure change
+GTOPT000311205	ENST00000396373.9	Domain loss	0.16699	Structure changed
+GTOPT000312553	ENST00000538779.6	Domain loss	0.24130	Structure changed
+GTOPT000314594	ENST00000228425.11	Domain loss	0.20161	Structure changed
+GTOPT000318264	ENST00000552918.6	No domain change	0.43115	Structure changed
+GTOPT000319988	ENST00000262055.9	No domain change	0.84016	No evident structure change
+GTOPT000320803	ENST00000331817.6	No domain change	0.40984	Structure changed
+GTOPT000321305	ENST00000301464.4	No domain change	0.48662	Structure changed
+GTOPT000323560	ENST00000243052.8	Domain loss	0.68758	No evident structure change
+GTOPT000325463	ENST00000322165.1	No domain change	0.58522	No evident structure change
+GTOPT000328407	ENST00000261233.9	Domain loss	0.17290	Structure changed
+GTOPT000328957	ENST00000250559.14	No domain change	0.68264	No evident structure change
+GTOPT000339837	ENST00000454402.7	No domain change	0.85289	No evident structure change
+GTOPT000340027	ENST00000281938.7	No domain change	0.37246	Structure changed
+GTOPT000340793	ENST00000228506.8	No domain change	0.68985	No evident structure change
+GTOPT000348036	ENST00000261407.9	No domain change	0.78041	No evident structure change
+GTOPT000348038	ENST00000261407.9	Domain gain	0.96288	No evident structure change
+GTOPT000348148	ENST00000261407.9	Domain loss	0.26384	Structure changed
+GTOPT000348183	ENST00000647956.2	No domain change	0.91762	No evident structure change
+GTOPT000349848	ENST00000318602.12	No domain change	0.96951	No evident structure change
+GTOPT000352484	ENST00000539261.6	No domain change	0.66397	No evident structure change
+GTOPT000352511	ENST00000539261.6	No domain change	0.68097	No evident structure change
+GTOPT000353454	ENST00000350669.5	No domain change	0.80854	No evident structure change
+GTOPT000355335	ENST00000256079.9	No domain change	0.92756	No evident structure change
+GTOPT000360958	ENST00000252242.9	Domain loss	0.27583	Structure changed
+GTOPT000361288	ENST00000252244.3	No domain change	0.38418	Structure changed
+GTOPT000361365	ENST00000252244.3	Domain loss	0.07181	Structure changed
+GTOPT000361700	ENST00000551956.2	Domain loss	0.38518	Structure changed
+GTOPT000361787	ENST00000330553.6	Complex domain change	0.24139	Structure changed
+GTOPT000361938	ENST00000692008.1	Domain loss	0.30794	Structure changed
+GTOPT000362857	ENST00000420353.7	Domain loss	0.16447	Structure changed
+GTOPT000365648	ENST00000311966.9	No domain change	0.94712	No evident structure change
+GTOPT000366229	ENST00000293502.2	Domain gain	0.95366	No evident structure change
+GTOPT000370995	ENST00000328827.9	No domain change	0.40090	Structure changed
+GTOPT000371050	ENST00000328827.9	No domain change	0.15279	Structure changed
+GTOPT000373814	ENST00000397809.10	No domain change	0.17043	Structure changed
+GTOPT000373817	ENST00000397809.10	No domain change	0.17043	Structure changed
+GTOPT000373952	ENST00000261226.9	No domain change	0.45789	Structure changed
+GTOPT000373981	ENST00000261226.9	No domain change	0.32782	Structure changed
+GTOPT000375244	ENST00000279907.12	No domain change	0.27728	Structure changed
+GTOPT000376297	ENST00000258494.14	No domain change	0.49925	Structure changed
+GTOPT000377723	ENST00000355312.8	Domain loss	0.20078	Structure changed
+GTOPT000378023	ENST00000228825.12	No domain change	0.99541	No evident structure change
+GTOPT000378413	ENST00000335007.10	No domain change	0.95219	No evident structure change
+GTOPT000378456	ENST00000335007.10	No domain change	0.94535	No evident structure change
+GTOPT000378549	ENST00000228841.15	No domain change	0.85228	No evident structure change
+GTOPT000378616	ENST00000228841.15	No domain change	0.73818	No evident structure change
+GTOPT000382021	ENST00000308366.9	No domain change	0.87072	No evident structure change
+GTOPT000382023	ENST00000308366.9	No domain change	0.88503	No evident structure change
+GTOPT000383145	ENST00000289004.8	Domain loss	0.68300	No evident structure change
+GTOPT000383162	ENST00000289004.8	Domain loss	0.88095	No evident structure change
+GTOPT000383242	ENST00000464942.7	No domain change	0.48932	Structure changed
+GTOPT000383532	ENST00000620786.5	Domain loss	0.11132	Structure changed
+GTOPT000385686	ENST00000308736.7	Domain loss	0.82451	No evident structure change
+GTOPT000386339	ENST00000690449.1	No domain change	0.38339	Structure changed
+GTOPT000386390	ENST00000392373.7	Domain loss	0.45596	Structure changed
+GTOPT000388239	ENST00000248484.9	No domain change	0.28572	Structure changed
+GTOPT000390151	ENST00000315596.15	No domain change	0.90735	No evident structure change
+GTOPT000391764	ENST00000325686.7	No domain change	0.72358	No evident structure change
+GTOPT000392501	ENST00000389797.8	Domain loss	0.22219	Structure changed
+GTOPT000394270	ENST00000219022.3	Domain loss	0.38161	Structure changed
+GTOPT000394550	ENST00000377881.8	Domain loss	0.29769	Structure changed
+GTOPT000397587	ENST00000319562.11	No domain change	0.79013	No evident structure change
+GTOPT000398404	ENST00000376052.5	Domain loss	0.43987	Structure changed
+GTOPT000399476	ENST00000360467.7	Domain loss	0.13785	Structure changed
+GTOPT000402833	ENST00000381989.4	Domain loss	0.19145	Structure changed
+GTOPT000403183	ENST00000282344.11	No domain change	0.65511	No evident structure change
+GTOPT000405183	ENST00000360631.8	Domain loss	0.18010	Structure changed
+GTOPT000405193	ENST00000360631.8	Domain loss	0.18090	Structure changed
+GTOPT000405979	ENST00000379747.9	Domain loss	0.26064	Structure changed
+GTOPT000410581	ENST00000378060.9	Domain loss	0.32153	Structure changed
+GTOPT000411340	ENST00000377636.8	Domain loss	0.24798	Structure changed
+GTOPT000411390	ENST00000377636.8	Domain loss	0.18996	Structure changed
+GTOPT000411398	ENST00000377636.8	Domain loss	0.25264	Structure changed
+GTOPT000413852	ENST00000267273.7	No domain change	0.63827	No evident structure change
+GTOPT000415570	ENST00000478244.6	No domain change	0.83991	No evident structure change
+GTOPT000416758	ENST00000339374.11	No domain change	0.90535	No evident structure change
+GTOPT000420375	ENST00000216780.9	No domain change	0.78806	No evident structure change
+GTOPT000420376	ENST00000216780.9	Domain loss	0.51211	No evident structure change
+GTOPT000421792	ENST00000458591.7	No domain change	0.87328	No evident structure change
+GTOPT000422173	ENST00000345122.8	Complex domain change	0.55238	No evident structure change
+GTOPT000423442	ENST00000640607.2	No domain change	0.27113	Structure changed
+GTOPT000425948	ENST00000395314.8	Domain loss	0.15354	Structure changed
+GTOPT000435933	ENST00000216487.12	Complex domain change	0.10477	Structure changed
+GTOPT000436268	ENST00000013070.11	No domain change	0.64717	No evident structure change
+GTOPT000440392	ENST00000429436.7	Domain loss	0.17534	Structure changed
+GTOPT000441963	ENST00000329146.9	No domain change	0.40451	Structure changed
+GTOPT000444484	ENST00000605057.6	Domain loss	0.10162	Structure changed
+GTOPT000446433	ENST00000216336.3	No domain change	0.93117	No evident structure change
+GTOPT000446442	ENST00000216338.9	No domain change	0.86036	No evident structure change
+GTOPT000446470	ENST00000216341.9	No domain change	0.94534	No evident structure change
+GTOPT000446743	ENST00000331968.11	Domain loss	0.15334	Structure changed
+GTOPT000448324	ENST00000331299.6	No domain change	0.93827	No evident structure change
+GTOPT000452390	ENST00000216446.9	No domain change	0.66074	No evident structure change
+GTOPT000452889	ENST00000394419.9	Domain loss	0.82607	No evident structure change
+GTOPT000453937	ENST00000334696.11	Domain gain	0.54042	No evident structure change
+GTOPT000455115	ENST00000261531.12	No domain change	0.55025	No evident structure change
+GTOPT000455358	ENST00000614646.5	Domain loss	0.65030	No evident structure change
+GTOPT000456321	ENST00000554943.6	Domain loss	0.10970	Structure changed
+GTOPT000457315	ENST00000238609.4	No domain change	0.25238	Structure changed
+GTOPT000470081	ENST00000299084.9	Domain loss	0.23553	Structure changed
+GTOPT000472228	ENST00000318010.13	Domain loss	0.39594	Structure changed
+GTOPT000475560	ENST00000307179.9	No domain change	0.35842	Structure changed
+GTOPT000475841	ENST00000308580.12	No domain change	0.62255	No evident structure change
+GTOPT000476946	ENST00000267853.10	No domain change	0.20777	Structure changed
+GTOPT000477719	ENST00000636159.2	Complex domain change	0.06085	Structure changed
+GTOPT000477723	ENST00000636159.2	Complex domain change	0.06085	Structure changed
+GTOPT000477727	ENST00000636159.2	Complex domain change	0.14894	Structure changed
+GTOPT000477760	ENST00000636159.2	Complex domain change	0.06085	Structure changed
+GTOPT000477773	ENST00000636159.2	Complex domain change	0.14894	Structure changed
+GTOPT000477851	ENST00000636159.2	Domain loss	0.04089	Structure changed
+GTOPT000478288	ENST00000403994.9	Domain loss	0.83768	No evident structure change
+GTOPT000480454	ENST00000261858.7	Domain loss	0.29746	Structure changed
+GTOPT000481389	ENST00000318443.10	Domain loss	0.46164	Structure changed
+GTOPT000484758	ENST00000683961.1	Domain loss	0.05852	Structure changed
+GTOPT000485961	ENST00000394553.6	No domain change	0.52858	No evident structure change
+GTOPT000486371	ENST00000394518.7	Domain loss	0.04308	Structure changed
+GTOPT000486470	ENST00000394518.7	Domain loss	0.16740	Structure changed
+GTOPT000486659	ENST00000394518.7	Domain loss	0.15841	Structure changed
+GTOPT000486667	ENST00000394518.7	Domain loss	0.12423	Structure changed
+GTOPT000486752	ENST00000394518.7	Domain loss	0.07002	Structure changed
+GTOPT000491179	ENST00000557942.6	No domain change	0.23436	Structure changed
+GTOPT000494862	ENST00000290378.6	No domain change	0.63853	No evident structure change
+GTOPT000495439	ENST00000561208.6	Domain loss	0.33298	Structure changed
+GTOPT000498008	ENST00000319359.8	No domain change	0.40083	Structure changed
+GTOPT000501722	ENST00000435532.8	Domain loss	0.22470	Structure changed
+GTOPT000505456	ENST00000220062.9	No domain change	0.51364	No evident structure change
+GTOPT000506443	ENST00000261880.10	No domain change	0.80916	No evident structure change
+GTOPT000506596	ENST00000249806.11	No domain change	0.84696	No evident structure change
+GTOPT000507338	ENST00000299213.10	No domain change	0.24921	Structure changed
+GTOPT000508497	ENST00000456471.3	No domain change	0.32562	Structure changed
+GTOPT000510120	ENST00000308508.5	Domain loss	0.11186	Structure changed
+GTOPT000511498	ENST00000220166.10	No domain change	0.88628	No evident structure change
+GTOPT000511544	ENST00000220166.10	No domain change	0.98686	No evident structure change
+GTOPT000514256	ENST00000268150.13	Domain loss	0.63466	No evident structure change
+GTOPT000514721	ENST00000300055.10	Domain gain	0.38899	Structure changed
+GTOPT000514748	ENST00000300055.10	No domain change	0.54070	No evident structure change
+GTOPT000515324	ENST00000330062.8	No domain change	0.91496	No evident structure change
+GTOPT000515334	ENST00000330062.8	No domain change	0.88565	No evident structure change
+GTOPT000515691	ENST00000333371.8	No domain change	0.98712	No evident structure change
+GTOPT000518348	ENST00000199708.3	No domain change	0.99036	No evident structure change
+GTOPT000520166	ENST00000338844.8	No domain change	0.79773	No evident structure change
+GTOPT000524784	ENST00000381920.8	No domain change	0.62023	No evident structure change
+GTOPT000527669	ENST00000417362.7	Domain loss	0.44573	Structure changed
+GTOPT000530803	ENST00000317058.8	No domain change	0.84496	No evident structure change
+GTOPT000531099	ENST00000684370.1	No domain change	0.29836	Structure changed
+GTOPT000532747	ENST00000308893.9	No domain change	0.33280	Structure changed
+GTOPT000532753	ENST00000308893.9	No domain change	0.37195	Structure changed
+GTOPT000533367	ENST00000642816.3	Domain gain	0.69629	No evident structure change
+GTOPT000535360	ENST00000268296.9	Domain loss	0.15324	Structure changed
+GTOPT000536953	ENST00000561678.7	No domain change	0.73741	No evident structure change
+GTOPT000538185	ENST00000471389.6	Domain loss	0.20768	Structure changed
+GTOPT000539212	ENST00000439977.7	No domain change	0.33073	Structure changed
+GTOPT000539290	ENST00000200676.8	Domain loss	0.47806	Structure changed
+GTOPT000539535	ENST00000290776.13	Domain loss	0.21137	Structure changed
+GTOPT000541397	ENST00000317091.10	Domain gain	0.76859	No evident structure change
+GTOPT000541793	ENST00000521374.6	No domain change	0.52169	No evident structure change
+GTOPT000542264	ENST00000326152.6	No domain change	0.69218	No evident structure change
+GTOPT000544357	ENST00000288050.9	Domain loss	0.20971	Structure changed
+GTOPT000545938	ENST00000355906.10	No domain change	0.78554	No evident structure change
+GTOPT000545940	ENST00000355906.10	No domain change	0.79857	No evident structure change
+GTOPT000545973	ENST00000355906.10	No domain change	0.77611	No evident structure change
+GTOPT000546997	ENST00000248248.8	No domain change	0.98609	No evident structure change
+GTOPT000547844	ENST00000564138.6	Domain loss	0.38807	Structure changed
+GTOPT000548136	ENST00000567109.6	Domain loss	0.34460	Structure changed
+GTOPT000548316	ENST00000262430.6	No domain change	0.63265	No evident structure change
+GTOPT000552000	ENST00000611875.5	No domain change	0.31900	Structure changed
+GTOPT000552859	ENST00000609261.6	Domain loss	0.64751	No evident structure change
+GTOPT000553357	ENST00000606293.5	No domain change	0.43996	Structure changed
+GTOPT000553387	ENST00000606293.5	No domain change	0.79679	No evident structure change
+GTOPT000553954	ENST00000397356.8	No domain change	0.77953	No evident structure change
+GTOPT000565085	ENST00000289968.11	No domain change	0.55018	No evident structure change
+GTOPT000566131	ENST00000314752.12	No domain change	0.98876	No evident structure change
+GTOPT000567159	ENST00000279392.8	Domain loss	0.21117	Structure changed
+GTOPT000567317	ENST00000406256.8	No domain change	0.82327	No evident structure change
+GTOPT000567331	ENST00000263025.9	No domain change	0.69637	No evident structure change
+GTOPT000567835	ENST00000478753.5	No domain change	0.73132	No evident structure change
+GTOPT000569043	ENST00000299138.12	No domain change	0.32015	Structure changed
+GTOPT000569314	ENST00000394809.9	No domain change	0.26374	Structure changed
+GTOPT000569467	ENST00000320640.11	Domain loss	0.51157	No evident structure change
+GTOPT000571678	ENST00000219207.10	No domain change	0.53041	No evident structure change
+GTOPT000573643	ENST00000258201.9	No domain change	0.73390	No evident structure change
+GTOPT000576276	ENST00000299980.9	Domain loss	0.65572	No evident structure change
+GTOPT000578157	ENST00000302445.8	No domain change	0.94339	No evident structure change
+GTOPT000578171	ENST00000302445.8	No domain change	0.95999	No evident structure change
+GTOPT000578204	ENST00000302445.8	No domain change	0.44834	Structure changed
+GTOPT000578737	ENST00000315467.9	No domain change	0.75075	No evident structure change
+GTOPT000579390	ENST00000343629.11	Domain loss	0.27942	Structure changed
+GTOPT000580373	ENST00000261623.8	No domain change	0.39362	Structure changed
+GTOPT000580690	ENST00000268695.10	No domain change	0.64348	No evident structure change
+GTOPT000583688	ENST00000355280.11	No domain change	0.53826	No evident structure change
+GTOPT000584062	ENST00000519602.6	No domain change	0.78499	No evident structure change
+GTOPT000586785	ENST00000293831.13	No domain change	0.69660	No evident structure change
+GTOPT000587692	ENST00000380183.9	Domain loss	0.34466	Structure changed
+GTOPT000588573	ENST00000353533.10	No domain change	0.57588	No evident structure change
+GTOPT000589733	ENST00000651222.2	Domain loss	0.11659	Structure changed
+GTOPT000590262	ENST00000399138.5	Domain loss	0.61162	No evident structure change
+GTOPT000590804	ENST00000314728.10	No domain change	0.35455	Structure changed
+GTOPT000592306	ENST00000644974.2	Domain loss	0.26051	Structure changed
+GTOPT000592674	ENST00000585482.6	Domain loss	0.23731	Structure changed
+GTOPT000592685	ENST00000585482.6	Domain loss	0.25427	Structure changed
+GTOPT000595538	ENST00000261712.8	No domain change	0.51958	No evident structure change
+GTOPT000602462	ENST00000321854.13	No domain change	0.55240	No evident structure change
+GTOPT000602889	ENST00000262410.10	No domain change	0.24950	Structure changed
+GTOPT000603614	ENST00000559488.7	Domain loss	0.15011	Structure changed
+GTOPT000607892	ENST00000284061.8	No domain change	0.89381	No evident structure change
+GTOPT000609514	ENST00000300900.9	No domain change	0.87992	No evident structure change
+GTOPT000612785	ENST00000590474.7	No domain change	0.89068	No evident structure change
+GTOPT000613168	ENST00000299886.9	Domain loss	0.80470	No evident structure change
+GTOPT000613557	ENST00000360141.8	No domain change	0.59262	No evident structure change
+GTOPT000614450	ENST00000392550.8	Domain loss	0.28052	Structure changed
+GTOPT000614960	ENST00000200181.8	Domain loss	0.09675	Structure changed
+GTOPT000616197	ENST00000427177.6	No domain change	0.53248	No evident structure change
+GTOPT000618186	ENST00000306801.8	Domain loss	0.16936	Structure changed
+GTOPT000621286	ENST00000302538.10	Domain loss	0.17179	Structure changed
+GTOPT000626461	ENST00000360325.11	No domain change	0.75738	No evident structure change
+GTOPT000635958	ENST00000318217.10	Domain loss	0.28378	Structure changed
+GTOPT000636018	ENST00000318217.10	Domain loss	0.30683	Structure changed
+GTOPT000636597	ENST00000225873.9	No domain change	0.35376	Structure changed
+GTOPT000637321	ENST00000612223.5	Complex domain change	0.15524	Structure changed
+GTOPT000639471	ENST00000269576.6	No domain change	0.61032	No evident structure change
+GTOPT000639959	ENST00000167588.4	No domain change	0.46628	Structure changed
+GTOPT000639977	ENST00000167588.4	No domain change	0.57099	No evident structure change
+GTOPT000639978	ENST00000167588.4	No domain change	0.62990	No evident structure change
+GTOPT000640580	ENST00000254043.8	No domain change	0.41979	Structure changed
+GTOPT000640998	ENST00000311208.13	No domain change	0.28506	Structure changed
+GTOPT000642664	ENST00000357037.6	No domain change	0.37853	Structure changed
+GTOPT000648753	ENST00000612501.2	Domain loss	0.21822	Structure changed
+GTOPT000649075	ENST00000225969.9	No domain change	0.79066	No evident structure change
+GTOPT000649350	ENST00000262013.12	Domain loss	0.06533	Structure changed
+GTOPT000649426	ENST00000262013.12	Domain loss	0.17847	Structure changed
+GTOPT000649436	ENST00000262013.12	Domain loss	0.07156	Structure changed
+GTOPT000649514	ENST00000262013.12	Domain loss	0.09985	Structure changed
+GTOPT000651913	ENST00000360793.8	No domain change	0.74068	No evident structure change
+GTOPT000655018	ENST00000586539.6	Domain loss	0.09487	Structure changed
+GTOPT000657997	ENST00000207549.9	Domain loss	0.26445	Structure changed
+GTOPT000658675	ENST00000293217.10	Domain loss	0.47438	Structure changed
+GTOPT000661959	ENST00000374741.4	No domain change	0.52014	No evident structure change
+GTOPT000662457	ENST00000269321.12	No domain change	0.93548	No evident structure change
+GTOPT000663301	ENST00000306796.10	No domain change	0.83532	No evident structure change
+GTOPT000663939	ENST00000312648.8	Domain loss	0.20310	Structure changed
+GTOPT000664075	ENST00000306645.10	No domain change	0.78456	No evident structure change
+GTOPT000666441	ENST00000649141.2	No domain change	0.52816	No evident structure change
+GTOPT000667397	ENST00000400000.7	Domain loss	0.27180	Structure changed
+GTOPT000668012	ENST00000269159.8	No domain change	0.96220	No evident structure change
+GTOPT000668807	ENST00000383314.7	No domain change	0.53069	No evident structure change
+GTOPT000669973	ENST00000284202.9	No domain change	0.89057	No evident structure change
+GTOPT000670972	ENST00000444659.6	No domain change	0.42617	Structure changed
+GTOPT000670997	ENST00000444659.6	No domain change	0.42034	Structure changed
+GTOPT000671188	ENST00000444659.6	Domain loss	0.18503	Structure changed
+GTOPT000675787	ENST00000358821.8	No domain change	0.97761	No evident structure change
+GTOPT000676735	ENST00000261600.11	No domain change	0.24983	Structure changed
+GTOPT000677884	ENST00000315677.8	No domain change	0.24461	Structure changed
+GTOPT000678021	ENST00000341928.7	No domain change	0.37946	Structure changed
+GTOPT000678040	ENST00000341928.7	Domain loss	0.10238	Structure changed
+GTOPT000679775	ENST00000399799.3	Domain loss	0.14489	Structure changed
+GTOPT000684333	ENST00000285093.15	No domain change	0.99623	No evident structure change
+GTOPT000687168	ENST00000299608.7	Domain loss	0.12671	Structure changed
+GTOPT000687197	ENST00000299608.7	Domain loss	0.45832	Structure changed
+GTOPT000687515	ENST00000340533.9	No domain change	0.67799	No evident structure change
+GTOPT000688871	ENST00000166139.9	No domain change	0.93698	No evident structure change
+GTOPT000688874	ENST00000166139.9	Domain loss	0.60182	No evident structure change
+GTOPT000694071	ENST00000668164.2	No domain change	0.52031	No evident structure change
+GTOPT000695271	ENST00000251363.10	No domain change	0.80254	No evident structure change
+GTOPT000695451	ENST00000301455.7	No domain change	0.67334	No evident structure change
+GTOPT000697394	ENST00000389253.9	No domain change	0.51630	No evident structure change
+GTOPT000697446	ENST00000389253.9	No domain change	0.62001	No evident structure change
+GTOPT000699543	ENST00000222214.10	No domain change	0.93987	No evident structure change
+GTOPT000700048	ENST00000592199.6	Domain loss	0.11491	Structure changed
+GTOPT000701005	ENST00000242786.6	Domain loss	0.72589	No evident structure change
+GTOPT000701247	ENST00000242783.11	No domain change	0.84781	No evident structure change
+GTOPT000704578	ENST00000407280.4	Domain loss	0.35070	Structure changed
+GTOPT000705539	ENST00000535612.6	No domain change	0.83301	No evident structure change
+GTOPT000709980	ENST00000085219.10	Domain loss	0.70328	No evident structure change
+GTOPT000710819	ENST00000221855.8	No domain change	0.65327	No evident structure change
+GTOPT000712468	ENST00000252699.7	Domain gain	0.85627	No evident structure change
+GTOPT000718522	ENST00000592954.2	No domain change	0.67889	No evident structure change
+GTOPT000720133	ENST00000270225.12	No domain change	0.95012	No evident structure change
+GTOPT000720245	ENST00000270225.12	Domain loss	0.29297	Structure changed
+GTOPT000720353	ENST00000355085.4	No domain change	0.59435	No evident structure change
+GTOPT000720370	ENST00000355085.4	No domain change	0.59435	No evident structure change
+GTOPT000720520	ENST00000263277.8	Domain loss	0.42804	Structure changed
+GTOPT000727309	ENST00000326764.10	No domain change	0.40876	Structure changed
+GTOPT000734398	ENST00000262948.10	No domain change	0.98803	No evident structure change
+GTOPT000734728	ENST00000301281.11	No domain change	0.58364	No evident structure change
+GTOPT000735733	ENST00000252542.9	No domain change	0.40179	Structure changed
+GTOPT000736382	ENST00000252674.9	No domain change	0.40074	Structure changed
+GTOPT000737232	ENST00000264080.12	No domain change	0.70305	No evident structure change
+GTOPT000738342	ENST00000644032.2	No domain change	0.95277	No evident structure change
+GTOPT000738458	ENST00000644032.2	Domain loss	0.49144	Structure changed
+GTOPT000741090	ENST00000252445.8	No domain change	0.79757	No evident structure change
+GTOPT000742808	ENST00000588872.3	Complex domain change	0.68263	No evident structure change
+GTOPT000742952	ENST00000308677.9	No domain change	0.83453	No evident structure change
+GTOPT000744797	ENST00000455140.7	Domain loss	0.44004	Structure changed
+GTOPT000744846	ENST00000455140.7	Domain loss	0.12649	Structure changed
+GTOPT000745638	ENST00000252590.9	No domain change	0.70197	No evident structure change
+GTOPT000747068	ENST00000162044.14	No domain change	0.94676	No evident structure change
+GTOPT000749833	ENST00000498907.3	No domain change	0.41746	Structure changed
+GTOPT000754004	ENST00000221859.9	Domain loss	0.77413	No evident structure change
+GTOPT000755214	ENST00000221418.9	No domain change	0.73083	No evident structure change
+GTOPT000755719	ENST00000292852.9	No domain change	0.72102	No evident structure change
+GTOPT000757337	ENST00000221930.6	No domain change	0.60630	No evident structure change
+GTOPT000757996	ENST00000648268.1	Domain gain	0.96508	No evident structure change
+GTOPT000758213	ENST00000222330.8	Domain loss	0.19805	Structure changed
+GTOPT000758622	ENST00000244336.10	No domain change	0.86366	No evident structure change
+GTOPT000760385	ENST00000221476.4	No domain change	0.95476	No evident structure change
+GTOPT000762385	ENST00000263280.11	Domain loss	0.45625	Structure changed
+GTOPT000762470	ENST00000542575.6	No domain change	0.82070	No evident structure change
+GTOPT000766307	ENST00000301420.3	No domain change	0.69518	No evident structure change
+GTOPT000769002	ENST00000391759.6	No domain change	0.64100	No evident structure change
+GTOPT000770835	ENST00000588981.6	Domain gain	0.37212	Structure changed
+GTOPT000774358	ENST00000281419.8	Domain loss	0.12565	Structure changed
+GTOPT000775111	ENST00000295083.8	No domain change	0.74053	No evident structure change
+GTOPT000777825	ENST00000317799.10	No domain change	0.83540	No evident structure change
+GTOPT000783736	ENST00000318522.10	Domain loss	0.09015	Structure changed
+GTOPT000783766	ENST00000318522.10	Complex domain change	0.47008	Structure changed
+GTOPT000783951	ENST00000405094.2	No domain change	0.45903	Structure changed
+GTOPT000784145	ENST00000282406.9	Domain loss	0.09667	Structure changed
+GTOPT000785297	ENST00000319190.11	Domain loss	0.41938	Structure changed
+GTOPT000787962	ENST00000311832.6	No domain change	0.52159	No evident structure change
+GTOPT000788141	ENST00000431489.6	Domain loss	0.21743	Structure changed
+GTOPT000788442	ENST00000337130.10	No domain change	0.92544	No evident structure change
+GTOPT000788509	ENST00000337130.10	No domain change	0.75906	No evident structure change
+GTOPT000788562	ENST00000337130.10	No domain change	0.67895	No evident structure change
+GTOPT000789791	ENST00000263657.7	No domain change	0.65583	No evident structure change
+GTOPT000791135	ENST00000244204.11	Domain loss	0.56426	No evident structure change
+GTOPT000791312	ENST00000264447.9	Domain loss	0.11723	Structure changed
+GTOPT000791553	ENST00000264447.9	Domain loss	0.07997	Structure changed
+GTOPT000792369	ENST00000345517.8	No domain change	0.97920	No evident structure change
+GTOPT000793463	ENST00000393909.7	No domain change	0.84482	No evident structure change
+GTOPT000793587	ENST00000272324.10	No domain change	0.63446	No evident structure change
+GTOPT000793608	ENST00000272324.10	No domain change	0.63446	No evident structure change
+GTOPT000794554	ENST00000306368.9	No domain change	0.71695	No evident structure change
+GTOPT000799033	ENST00000324219.9	Domain loss	0.28017	Structure changed
+GTOPT000801413	ENST00000544547.6	Domain loss	0.71889	No evident structure change
+GTOPT000803977	ENST00000410059.6	No domain change	0.91308	No evident structure change
+GTOPT000804167	ENST00000327097.5	Domain gain	0.41140	Structure changed
+GTOPT000806427	ENST00000321253.7	Domain loss	0.54679	No evident structure change
+GTOPT000809573	ENST00000288670.14	Domain loss	0.37192	Structure changed
+GTOPT000815546	ENST00000431877.7	No domain change	0.27557	Structure changed
+GTOPT000817149	ENST00000320717.8	Domain loss	0.50121	No evident structure change
+GTOPT000818345	ENST00000409140.8	Domain gain	0.44919	Structure changed
+GTOPT000818601	ENST00000374700.7	Domain loss	0.09909	Structure changed
+GTOPT000819499	ENST00000673742.1	Domain loss	0.39727	Structure changed
+GTOPT000820429	ENST00000356079.9	No domain change	0.76841	No evident structure change
+GTOPT000823695	ENST00000233202.11	No domain change	0.41005	Structure changed
+GTOPT000824315	ENST00000359273.8	Domain loss	0.60079	No evident structure change
+GTOPT000825646	ENST00000373960.4	No domain change	0.59131	No evident structure change
+GTOPT000828096	ENST00000340126.9	Domain loss	0.15972	Structure changed
+GTOPT000829308	ENST00000409115.8	No domain change	0.27152	Structure changed
+GTOPT000831391	ENST00000264605.8	Domain loss	0.43794	Structure changed
+GTOPT000831550	ENST00000308482.14	Domain loss	0.24416	Structure changed
+GTOPT000831590	ENST00000308482.14	Domain loss	0.26027	Structure changed
+GTOPT000832077	ENST00000308482.14	Domain loss	0.24214	Structure changed
+GTOPT000833477	ENST00000307503.4	No domain change	0.90517	No evident structure change
+GTOPT000833710	ENST00000307503.4	No domain change	0.50419	No evident structure change
+GTOPT000843068	ENST00000447944.7	Domain loss	0.75855	No evident structure change
+GTOPT000843098	ENST00000355426.8	Domain loss	0.49060	Structure changed
+GTOPT000847430	ENST00000519937.7	Domain loss	0.28643	Structure changed
+GTOPT000859189	ENST00000310015.12	No domain change	0.40268	Structure changed
+GTOPT000859347	ENST00000679041.1	Domain loss	0.19017	Structure changed
+GTOPT000865208	ENST00000248450.9	Domain loss	0.75050	No evident structure change
+GTOPT000870380	ENST00000428216.4	No domain change	0.28836	Structure changed
+GTOPT000874865	ENST00000201979.3	No domain change	0.83096	No evident structure change
+GTOPT000876120	ENST00000253354.2	No domain change	0.83380	No evident structure change
+GTOPT000876133	ENST00000253354.2	Domain loss	0.80896	No evident structure change
+GTOPT000876233	ENST00000253354.2	No domain change	0.95925	No evident structure change
+GTOPT000878052	ENST00000338074.7	Domain loss	0.09683	Structure changed
+GTOPT000878473	ENST00000344795.8	No domain change	0.74904	No evident structure change
+GTOPT000879154	ENST00000217407.3	Domain gain	0.83410	No evident structure change
+GTOPT000879162	ENST00000217407.3	No domain change	0.77591	No evident structure change
+GTOPT000879173	ENST00000217407.3	Domain loss	0.47642	Structure changed
+GTOPT000879477	ENST00000262879.11	Domain loss	0.08244	Structure changed
+GTOPT000882489	ENST00000372285.8	No domain change	0.86192	No evident structure change
+GTOPT000883472	ENST00000303004.5	No domain change	0.27978	Structure changed
+GTOPT000887879	ENST00000346249.9	No domain change	0.41860	Structure changed
+GTOPT000889841	ENST00000381342.7	No domain change	0.66451	No evident structure change
+GTOPT000891055	ENST00000338244.6	No domain change	0.44003	Structure changed
+GTOPT000892624	ENST00000377813.6	Domain loss	0.28388	Structure changed
+GTOPT000899129	ENST00000361475.7	No domain change	0.98320	No evident structure change
+GTOPT000899904	ENST00000372980.4	No domain change	0.48135	Structure changed
+GTOPT000899919	ENST00000372980.4	Domain loss	0.33878	Structure changed
+GTOPT000901141	ENST00000372431.8	No domain change	0.99476	No evident structure change
+GTOPT000901696	ENST00000471951.7	No domain change	0.32679	Structure changed
+GTOPT000904689	ENST00000252996.9	Domain loss	0.11506	Structure changed
+GTOPT000905820	ENST00000354216.11	No domain change	0.88861	No evident structure change
+GTOPT000908282	ENST00000480456.6	No domain change	0.88179	No evident structure change
+GTOPT000908536	ENST00000399976.7	No domain change	0.50596	No evident structure change
+GTOPT000908736	ENST00000399928.6	No domain change	0.65005	No evident structure change
+GTOPT000912124	ENST00000649170.1	No domain change	0.49915	Structure changed
+GTOPT000914554	ENST00000348831.9	No domain change	0.69434	No evident structure change
+GTOPT000914823	ENST00000651438.1	Domain gain	0.30111	Structure changed
+GTOPT000921172	ENST00000309117.11	No domain change	0.39706	Structure changed
+GTOPT000925400	ENST00000317582.10	No domain change	0.40517	Structure changed
+GTOPT000926330	ENST00000327374.9	No domain change	0.34628	Structure changed
+GTOPT000929438	ENST00000448514.3	No domain change	0.76429	No evident structure change
+GTOPT000934430	ENST00000314328.14	Domain loss	0.05347	Structure changed
+GTOPT000936750	ENST00000401950.7	Domain loss	0.17891	Structure changed
+GTOPT000937310	ENST00000333137.12	No domain change	0.33596	Structure changed
+GTOPT000940265	ENST00000248901.11	No domain change	0.33683	Structure changed
+GTOPT000941076	ENST00000248924.11	No domain change	0.98897	No evident structure change
+GTOPT000941457	ENST00000338483.7	No domain change	0.75009	No evident structure change
+GTOPT000942115	ENST00000328933.10	No domain change	0.73689	No evident structure change
+GTOPT000944589	ENST00000337554.8	No domain change	0.52014	No evident structure change
+GTOPT000944989	ENST00000444313.8	Domain loss	0.53310	No evident structure change
+GTOPT000945457	ENST00000441876.7	Domain loss	0.47926	Structure changed
+GTOPT000945657	ENST00000327858.11	Domain loss	0.62422	No evident structure change
+GTOPT000948814	ENST00000263202.15	No domain change	0.68932	No evident structure change
+GTOPT000951149	ENST00000327365.10	No domain change	0.99066	No evident structure change
+GTOPT000952973	ENST00000490103.6	No domain change	0.67761	No evident structure change
+GTOPT000954641	ENST00000266086.6	No domain change	0.88120	No evident structure change
+GTOPT000956718	ENST00000249071.11	No domain change	0.79985	No evident structure change
+GTOPT000956930	ENST00000215886.6	No domain change	0.93026	No evident structure change
+GTOPT000957689	ENST00000403230.3	Domain loss	0.48070	Structure changed
+GTOPT000959271	ENST00000216259.8	No domain change	0.89558	No evident structure change
+GTOPT000959304	ENST00000216259.8	No domain change	0.80594	No evident structure change
+GTOPT000959428	ENST00000401959.6	Domain loss	0.48318	Structure changed
+GTOPT000966858	ENST00000693202.1	No domain change	0.52952	No evident structure change
+GTOPT000967334	ENST00000170447.12	No domain change	0.56455	No evident structure change
+GTOPT000967775	ENST00000306077.5	No domain change	0.61721	No evident structure change
+GTOPT000968744	ENST00000615277.5	No domain change	0.88009	No evident structure change
+GTOPT000972689	ENST00000207870.8	No domain change	0.96607	No evident structure change
+GTOPT000975393	ENST00000296142.4	No domain change	0.58156	No evident structure change
+GTOPT000977587	ENST00000616701.5	No domain change	0.92881	No evident structure change
+GTOPT000978451	ENST00000636358.2	No domain change	0.85659	No evident structure change
+GTOPT000980263	ENST00000288266.8	Domain loss	0.29349	Structure changed
+GTOPT000980390	ENST00000671191.1	No domain change	0.36598	Structure changed
+GTOPT000980658	ENST00000671191.1	Domain loss	0.28753	Structure changed
+GTOPT000982261	ENST00000273258.4	No domain change	0.79915	No evident structure change
+GTOPT000982426	ENST00000352241.9	No domain change	0.43224	Structure changed
+GTOPT000982678	ENST00000389617.9	No domain change	0.65773	No evident structure change
+GTOPT000985640	ENST00000306107.9	Domain loss	0.21597	Structure changed
+GTOPT000986664	ENST00000431670.7	Domain loss	0.16669	Structure changed
+GTOPT000986750	ENST00000431670.7	Domain loss	0.12339	Structure changed
+GTOPT000988882	ENST00000316218.12	Domain loss	0.50710	No evident structure change
+GTOPT000988934	ENST00000316218.12	No domain change	0.74948	No evident structure change
+GTOPT000991515	ENST00000510168.6	Domain loss	0.67936	No evident structure change
+GTOPT000991664	ENST00000521288.2	No domain change	0.73736	No evident structure change
+GTOPT000994399	ENST00000286364.9	Domain loss	0.19654	Structure changed
+GTOPT000995266	ENST00000315691.8	Domain loss	0.52951	No evident structure change
+GTOPT000995459	ENST00000282957.9	No domain change	0.85793	No evident structure change
+GTOPT000996608	ENST00000688009.1	Domain loss	0.10425	Structure changed
+GTOPT000997024	ENST00000232892.12	No domain change	0.91935	No evident structure change
+GTOPT000997444	ENST00000323534.5	No domain change	0.66268	No evident structure change
+GTOPT001002467	ENST00000323116.10	Domain loss	0.08067	Structure changed
+GTOPT001005145	ENST00000644859.2	Domain loss	0.21567	Structure changed
+GTOPT001005736	ENST00000617246.5	Domain loss	0.13965	Structure changed
+GTOPT001007177	ENST00000361510.8	Domain loss	0.12032	Structure changed
+GTOPT001007182	ENST00000361510.8	Domain loss	0.22297	Structure changed
+GTOPT001011111	ENST00000350697.8	No domain change	0.96667	No evident structure change
+GTOPT001011115	ENST00000350697.8	No domain change	0.90157	No evident structure change
+GTOPT001011167	ENST00000350697.8	Domain loss	0.88750	No evident structure change
+GTOPT001013494	ENST00000696125.1	No domain change	0.41176	Structure changed
+GTOPT001013768	ENST00000295824.14	Domain loss	0.17697	Structure changed
+GTOPT001014513	ENST00000454389.6	Domain loss	0.22056	Structure changed
+GTOPT001015464	ENST00000682230.1	Domain loss	0.40643	Structure changed
+GTOPT001015519	ENST00000682230.1	Domain loss	0.19373	Structure changed
+GTOPT001015523	ENST00000682230.1	Domain loss	0.12279	Structure changed
+GTOPT001015708	ENST00000322716.8	Domain loss	0.37804	Structure changed
+GTOPT001015713	ENST00000322716.8	No domain change	0.82676	No evident structure change
+GTOPT001018949	ENST00000683445.1	No domain change	0.51051	No evident structure change
+GTOPT001022199	ENST00000265560.9	Domain loss	0.23827	Structure changed
+GTOPT001026539	ENST00000394549.7	No domain change	0.79943	No evident structure change
+GTOPT001032208	ENST00000394030.8	Domain loss	0.11460	Structure changed
+GTOPT001036292	ENST00000291458.9	No domain change	0.91314	No evident structure change
+GTOPT001036621	ENST00000306103.3	Domain loss	0.23856	Structure changed
+GTOPT001038231	ENST00000360370.9	No domain change	0.87360	No evident structure change
+GTOPT001042142	ENST00000232217.6	No domain change	0.99527	No evident structure change
+GTOPT001043678	ENST00000264613.11	No domain change	0.99441	No evident structure change
+GTOPT001043683	ENST00000264613.11	No domain change	0.94087	No evident structure change
+GTOPT001043832	ENST00000264613.11	Domain loss	0.45554	Structure changed
+GTOPT001047822	ENST00000241261.7	No domain change	0.63214	No evident structure change
+GTOPT001048762	ENST00000265594.9	No domain change	0.84223	No evident structure change
+GTOPT001048774	ENST00000265594.9	Domain loss	0.91473	No evident structure change
+GTOPT001051837	ENST00000326793.11	No domain change	0.89049	No evident structure change
+GTOPT001052863	ENST00000431016.6	No domain change	0.45076	Structure changed
+GTOPT001054284	ENST00000453061.7	Domain loss	0.27333	Structure changed
+GTOPT001060564	ENST00000698857.1	Domain loss	0.30364	Structure changed
+GTOPT001060629	ENST00000698857.1	Domain loss	0.31020	Structure changed
+GTOPT001061835	ENST00000503057.6	Complex domain change	0.16748	Structure changed
+GTOPT001061870	ENST00000503057.6	Domain loss	0.07395	Structure changed
+GTOPT001061999	ENST00000503057.6	Domain loss	0.12743	Structure changed
+GTOPT001062148	ENST00000503057.6	Domain loss	0.15695	Structure changed
+GTOPT001062186	ENST00000503057.6	Domain loss	0.07992	Structure changed
+GTOPT001062859	ENST00000264313.11	No domain change	0.48575	Structure changed
+GTOPT001063753	ENST00000257290.10	No domain change	0.43668	Structure changed
+GTOPT001064090	ENST00000381334.10	No domain change	0.46449	Structure changed
+GTOPT001064174	ENST00000381295.7	No domain change	0.87088	No evident structure change
+GTOPT001064714	ENST00000314595.6	Complex domain change	0.17692	Structure changed
+GTOPT001064773	ENST00000314595.6	Domain loss	0.18731	Structure changed
+GTOPT001065152	ENST00000265403.12	No domain change	0.59874	No evident structure change
+GTOPT001065476	ENST00000381006.8	No domain change	0.43489	Structure changed
+GTOPT001065689	ENST00000286648.10	No domain change	0.91825	No evident structure change
+GTOPT001065739	ENST00000264485.11	No domain change	0.87907	No evident structure change
+GTOPT001065765	ENST00000264485.11	No domain change	0.36600	Structure changed
+GTOPT001066133	ENST00000295897.9	No domain change	0.85975	No evident structure change
+GTOPT001066684	ENST00000325278.7	No domain change	0.68872	No evident structure change
+GTOPT001067136	ENST00000355810.9	No domain change	0.66705	No evident structure change
+GTOPT001067184	ENST00000355810.9	No domain change	0.69356	No evident structure change
+GTOPT001069699	ENST00000237596.7	Domain loss	0.43490	Structure changed
+GTOPT001070948	ENST00000408927.8	Domain loss	0.42205	Structure changed
+GTOPT001072204	ENST00000332884.11	No domain change	0.93720	No evident structure change
+GTOPT001077402	ENST00000262994.9	No domain change	0.27150	Structure changed
+GTOPT001081408	ENST00000505667.6	Domain loss	0.12159	Structure changed
+GTOPT001085338	ENST00000398516.3	Domain loss	0.21736	Structure changed
+GTOPT001087550	ENST00000447017.7	Domain loss	0.17683	Structure changed
+GTOPT001091157	ENST00000349703.7	No domain change	0.67808	No evident structure change
+GTOPT001091354	ENST00000316423.11	No domain change	0.96737	No evident structure change
+GTOPT001092384	ENST00000381668.9	Domain loss	0.28486	Structure changed
+GTOPT001092618	ENST00000273857.9	Domain loss	0.40063	Structure changed
+GTOPT001092656	ENST00000273857.9	Domain loss	0.14288	Structure changed
+GTOPT001094091	ENST00000295666.6	Domain loss	0.74089	No evident structure change
+GTOPT001094105	ENST00000295666.6	No domain change	0.48253	Structure changed
+GTOPT001094694	ENST00000322244.10	Complex domain change	0.30718	Structure changed
+GTOPT001094958	ENST00000344157.9	No domain change	0.36966	Structure changed
+GTOPT001095949	ENST00000358602.9	Domain loss	0.03558	Structure changed
+GTOPT001095957	ENST00000358602.9	Domain loss	0.11742	Structure changed
+GTOPT001099330	ENST00000641462.2	No domain change	0.80823	No evident structure change
+GTOPT001104767	ENST00000511664.6	No domain change	0.88644	No evident structure change
+GTOPT001104770	ENST00000511664.6	No domain change	0.88896	No evident structure change
+GTOPT001107231	ENST00000398955.2	No domain change	0.27861	Structure changed
+GTOPT001107820	ENST00000262992.9	Domain loss	0.38902	Structure changed
+GTOPT001107828	ENST00000262992.9	Domain loss	0.38748	Structure changed
+GTOPT001108649	ENST00000651943.2	Domain loss	0.26115	Structure changed
+GTOPT001109899	ENST00000336098.8	Domain gain	0.69363	No evident structure change
+GTOPT001112284	ENST00000296522.11	No domain change	0.82783	No evident structure change
+GTOPT001114708	ENST00000695409.1	No domain change	0.13891	Structure changed
+GTOPT001114720	ENST00000695409.1	No domain change	0.14129	Structure changed
+GTOPT001115227	ENST00000695409.1	Domain loss	0.07240	Structure changed
+GTOPT001116707	ENST00000274137.10	No domain change	0.70310	No evident structure change
+GTOPT001122466	ENST00000282588.7	Domain loss	0.29485	Structure changed
+GTOPT001122624	ENST00000282588.7	Complex domain change	0.18649	Structure changed
+GTOPT001124147	ENST00000325324.11	No domain change	0.89735	No evident structure change
+GTOPT001130265	ENST00000254035.9	No domain change	0.84530	No evident structure change
+GTOPT001132433	ENST00000675179.1	Domain loss	0.33082	Structure changed
+GTOPT001133296	ENST00000675179.1	Domain loss	0.07109	Structure changed
+GTOPT001136019	ENST00000504771.3	No domain change	0.82161	No evident structure change
+GTOPT001136719	ENST00000696905.1	Domain gain	0.53339	No evident structure change
+GTOPT001140243	ENST00000302763.12	No domain change	0.64107	No evident structure change
+GTOPT001143015	ENST00000645722.2	Domain loss	0.25748	Structure changed
+GTOPT001144085	ENST00000256084.8	Domain loss	0.12770	Structure changed
+GTOPT001144249	ENST00000340253.10	Domain loss	0.28378	Structure changed
+GTOPT001144253	ENST00000340253.10	No domain change	0.24686	Structure changed
+GTOPT001145725	ENST00000307662.5	No domain change	0.06163	Structure changed
+GTOPT001145804	ENST00000307662.5	No domain change	0.16654	Structure changed
+GTOPT001146073	ENST00000388825.9	No domain change	0.53771	No evident structure change
+GTOPT001147940	ENST00000518297.6	Domain loss	0.10907	Structure changed
+GTOPT001148773	ENST00000231238.10	No domain change	0.70896	No evident structure change
+GTOPT001150213	ENST00000393784.8	Domain loss	0.39306	Structure changed
+GTOPT001150748	ENST00000265085.10	No domain change	0.37846	Structure changed
+GTOPT001152095	ENST00000408923.8	No domain change	0.72141	No evident structure change
+GTOPT001152875	ENST00000358344.8	Domain loss	0.32424	Structure changed
+GTOPT001154338	ENST00000327705.14	Domain loss	0.44006	Structure changed
+GTOPT001154823	ENST00000264930.10	Domain loss	0.21682	Structure changed
+GTOPT001157469	ENST00000382142.8	Domain loss	0.43081	Structure changed
+GTOPT001158364	ENST00000296603.5	No domain change	0.43906	Structure changed
+GTOPT001158383	ENST00000381937.9	No domain change	0.95494	No evident structure change
+GTOPT001159541	ENST00000263408.5	No domain change	0.91684	No evident structure change
+GTOPT001160397	ENST00000514985.6	No domain change	0.12382	Structure changed
+GTOPT001161396	ENST00000396954.8	No domain change	0.75373	No evident structure change
+GTOPT001162630	ENST00000340635.11	No domain change	0.56782	No evident structure change
+GTOPT001166531	ENST00000255194.11	Domain loss	0.28627	Structure changed
+GTOPT001167569	ENST00000274341.9	No domain change	0.90963	No evident structure change
+GTOPT001167771	ENST00000256897.9	No domain change	0.80985	No evident structure change
+GTOPT001168379	ENST00000283122.8	Domain loss	0.66705	No evident structure change
+GTOPT001170053	ENST00000443439.7	Domain loss	0.31866	Structure changed
+GTOPT001171601	ENST00000456936.4	No domain change	0.47675	Structure changed
+GTOPT001174061	ENST00000378679.8	Domain loss	0.13598	Structure changed
+GTOPT001175297	ENST00000314940.7	No domain change	0.70085	No evident structure change
+GTOPT001175610	ENST00000265191.4	No domain change	0.81252	No evident structure change
+GTOPT001176115	ENST00000394817.7	Domain loss	0.65355	No evident structure change
+GTOPT001176254	ENST00000434752.4	Domain loss	0.19615	Structure changed
+GTOPT001178416	ENST00000343218.10	Domain loss	0.05970	Structure changed
+GTOPT001179334	ENST00000671881.1	Domain loss	0.30816	Structure changed
+GTOPT001183111	ENST00000517395.6	No domain change	0.85743	No evident structure change
+GTOPT001183282	ENST00000176763.10	Domain loss	0.22305	Structure changed
+GTOPT001183357	ENST00000311601.6	Domain loss	0.20190	Structure changed
+GTOPT001184759	ENST00000253496.4	Domain loss	0.48693	Structure changed
+GTOPT001184940	ENST00000355841.7	No domain change	0.56249	No evident structure change
+GTOPT001185012	ENST00000355841.7	Domain loss	0.52166	No evident structure change
+GTOPT001185025	ENST00000355841.7	No domain change	0.61033	No evident structure change
+GTOPT001185026	ENST00000355841.7	No domain change	0.70064	No evident structure change
+GTOPT001185204	ENST00000355841.7	Domain loss	0.21197	Structure changed
+GTOPT001185819	ENST00000274606.8	No domain change	0.64865	No evident structure change
+GTOPT001186797	ENST00000355235.8	Domain loss	0.23507	Structure changed
+GTOPT001188121	ENST00000380773.9	Domain loss	0.14976	Structure changed
+GTOPT001194278	ENST00000359193.4	No domain change	0.80742	No evident structure change
+GTOPT001194899	ENST00000259951.12	No domain change	0.70029	No evident structure change
+GTOPT001194963	ENST00000259951.12	No domain change	0.58223	No evident structure change
+GTOPT001195442	ENST00000376809.10	No domain change	0.59709	No evident structure change
+GTOPT001195450	ENST00000376809.10	No domain change	0.91136	No evident structure change
+GTOPT001198444	ENST00000375651.7	No domain change	0.92647	No evident structure change
+GTOPT001200196	ENST00000374859.3	No domain change	0.76760	No evident structure change
+GTOPT001200222	ENST00000374859.3	No domain change	0.64425	No evident structure change
+GTOPT001201410	ENST00000360359.5	Domain loss	0.17097	Structure changed
+GTOPT001204040	ENST00000372977.8	Domain loss	0.35920	Structure changed
+GTOPT001205258	ENST00000265354.6	No domain change	0.25110	Structure changed
+GTOPT001206832	ENST00000359314.5	No domain change	0.19058	Structure changed
+GTOPT001208291	ENST00000259782.9	No domain change	0.78509	No evident structure change
+GTOPT001210626	ENST00000320393.9	No domain change	0.81904	No evident structure change
+GTOPT001215156	ENST00000368564.7	No domain change	0.83745	No evident structure change
+GTOPT001216363	ENST00000392477.7	Domain loss	0.07482	Structure changed
+GTOPT001216374	ENST00000392477.7	Domain loss	0.12990	Structure changed
+GTOPT001217500	ENST00000647893.1	Domain loss	0.73174	No evident structure change
+GTOPT001221211	ENST00000367321.8	No domain change	0.31957	Structure changed
+GTOPT001221269	ENST00000367321.8	Domain loss	0.27536	Structure changed
+GTOPT001228070	ENST00000379757.9	Domain loss	0.30940	Structure changed
+GTOPT001229087	ENST00000379287.4	Domain loss	0.27367	Structure changed
+GTOPT001232645	ENST00000377034.9	Domain loss	0.08324	Structure changed
+GTOPT001234627	ENST00000412585.7	No domain change	0.57687	No evident structure change
+GTOPT001234960	ENST00000429299.3	No domain change	0.64089	No evident structure change
+GTOPT001236413	ENST00000644971.2	Domain loss	0.14446	Structure changed
+GTOPT001237996	ENST00000692443.1	No domain change	0.62207	No evident structure change
+GTOPT001239896	ENST00000357266.9	Domain loss	0.72399	No evident structure change
+GTOPT001240764	ENST00000373825.7	Domain loss	0.28751	Structure changed
+GTOPT001243850	ENST00000230431.11	No domain change	0.89192	No evident structure change
+GTOPT001247323	ENST00000281156.5	Domain loss	0.62706	No evident structure change
+GTOPT001248120	ENST00000309268.11	Domain loss	0.53685	No evident structure change
+GTOPT001248127	ENST00000309268.11	Domain gain	0.76466	No evident structure change
+GTOPT001248520	ENST00000322507.13	Domain loss	0.02462	Structure changed
+GTOPT001248562	ENST00000322507.13	Domain loss	0.04304	Structure changed
+GTOPT001250462	ENST00000369622.8	No domain change	0.73161	No evident structure change
+GTOPT001252014	ENST00000369303.9	Domain loss	0.50449	No evident structure change
+GTOPT001252044	ENST00000369303.9	Domain loss	0.26237	Structure changed
+GTOPT001253182	ENST00000369063.8	No domain change	0.73615	No evident structure change
+GTOPT001255135	ENST00000354650.7	No domain change	0.90740	No evident structure change
+GTOPT001255232	ENST00000354650.7	No domain change	0.77842	No evident structure change
+GTOPT001255253	ENST00000354650.7	Domain loss	0.44681	Structure changed
+GTOPT001255468	ENST00000230538.12	Domain loss	0.07588	Structure changed
+GTOPT001255504	ENST00000230538.12	Domain loss	0.11614	Structure changed
+GTOPT001255979	ENST00000368608.4	No domain change	0.55020	No evident structure change
+GTOPT001257903	ENST00000483725.8	No domain change	0.21957	Structure changed
+GTOPT001258048	ENST00000368226.9	Domain loss	0.07963	Structure changed
+GTOPT001258084	ENST00000368226.9	Domain loss	0.31555	Structure changed
+GTOPT001258105	ENST00000368226.9	Domain loss	0.19364	Structure changed
+GTOPT001258211	ENST00000368149.3	No domain change	0.85976	No evident structure change
+GTOPT001258515	ENST00000337057.8	Domain loss	0.06352	Structure changed
+GTOPT001258727	ENST00000367976.4	Domain loss	0.44032	Structure changed
+GTOPT001260316	ENST00000531224.6	No domain change	0.11294	Structure changed
+GTOPT001260655	ENST00000359015.5	Domain loss	0.42518	Structure changed
+GTOPT001261376	ENST00000450536.7	Domain loss	0.17929	Structure changed
+GTOPT001262691	ENST00000340413.7	No domain change	0.79478	No evident structure change
+GTOPT001264100	ENST00000367089.8	No domain change	0.75787	No evident structure change
+GTOPT001264168	ENST00000367075.4	No domain change	0.82384	No evident structure change
+GTOPT001266719	ENST00000617924.6	Domain loss	0.19847	Structure changed
+GTOPT001267508	ENST00000401592.6	No domain change	0.52179	No evident structure change
+GTOPT001267509	ENST00000401592.6	No domain change	0.28864	Structure changed
+GTOPT001271979	ENST00000466681.2	No domain change	0.30380	Structure changed
+GTOPT001274829	ENST00000350320.11	No domain change	0.82920	No evident structure change
+GTOPT001277689	ENST00000395564.9	No domain change	0.53277	No evident structure change
+GTOPT001281956	ENST00000252034.12	No domain change	0.17960	Structure changed
+GTOPT001287847	ENST00000305866.10	Domain loss	0.46225	Structure changed
+GTOPT001288726	ENST00000297293.6	No domain change	0.09916	Structure changed
+GTOPT001292179	ENST00000397912.3	No domain change	0.79446	No evident structure change
+GTOPT001292391	ENST00000413034.3	Domain loss	0.66334	No evident structure change
+GTOPT001292403	ENST00000413034.3	Domain loss	0.30322	Structure changed
+GTOPT001292455	ENST00000413034.3	No domain change	0.65803	No evident structure change
+GTOPT001293610	ENST00000496166.6	No domain change	0.90179	No evident structure change
+GTOPT001294991	ENST00000222693.5	Domain gain	0.32707	Structure changed
+GTOPT001295339	ENST00000323984.8	No domain change	0.85161	No evident structure change
+GTOPT001297879	ENST00000222481.9	Domain loss	0.78504	No evident structure change
+GTOPT001297946	ENST00000222481.9	No domain change	0.82259	No evident structure change
+GTOPT001298471	ENST00000011292.8	Domain loss	0.25512	Structure changed
+GTOPT001299372	ENST00000361675.7	No domain change	0.27262	Structure changed
+GTOPT001299658	ENST00000361675.7	No domain change	0.29497	Structure changed
+GTOPT001299746	ENST00000361675.7	Domain loss	0.37076	Structure changed
+GTOPT001299778	ENST00000361675.7	Domain loss	0.19169	Structure changed
+GTOPT001303373	ENST00000311737.12	No domain change	0.88705	No evident structure change
+GTOPT001303858	ENST00000539842.6	No domain change	0.68018	No evident structure change
+GTOPT001310012	ENST00000646664.1	No domain change	0.34488	Structure changed
+GTOPT001314450	ENST00000265395.7	Domain loss	0.55794	No evident structure change
+GTOPT001315663	ENST00000610140.7	No domain change	0.56663	No evident structure change
+GTOPT001317282	ENST00000356264.7	Complex domain change	0.14536	Structure changed
+GTOPT001323139	ENST00000333149.7	No domain change	0.66017	No evident structure change
+GTOPT001323439	ENST00000313375.8	No domain change	0.40737	Structure changed
+GTOPT001324630	ENST00000336926.11	Domain loss	0.29837	Structure changed
+GTOPT001325766	ENST00000265361.8	Domain loss	0.12730	Structure changed
+GTOPT001326864	ENST00000380079.9	Domain loss	0.31617	Structure changed
+GTOPT001327937	ENST00000222381.8	No domain change	0.75283	No evident structure change
+GTOPT001327968	ENST00000265627.10	No domain change	0.99744	No evident structure change
+GTOPT001329849	ENST00000651514.1	No domain change	0.26928	Structure changed
+GTOPT001331806	ENST00000223136.5	No domain change	0.77367	No evident structure change
+GTOPT001333098	ENST00000379263.8	Domain loss	0.42129	Structure changed
+GTOPT001334045	ENST00000222553.8	No domain change	0.86016	No evident structure change
+GTOPT001334490	ENST00000297135.9	Domain loss	0.18564	Structure changed
+GTOPT001337201	ENST00000223073.6	Domain loss	0.31606	Structure changed
+GTOPT001337309	ENST00000338791.11	No domain change	0.85289	No evident structure change
+GTOPT001339119	ENST00000285930.9	No domain change	0.54149	No evident structure change
+GTOPT001342712	ENST00000485972.6	No domain change	0.99134	No evident structure change
+GTOPT001348168	ENST00000325083.13	Domain loss	0.09565	Structure changed
+GTOPT001348187	ENST00000325083.13	No domain change	0.24727	Structure changed
+GTOPT001348379	ENST00000325083.13	Domain loss	0.04913	Structure changed
+GTOPT001349261	ENST00000252512.14	No domain change	0.97210	No evident structure change
+GTOPT001351306	ENST00000240139.10	No domain change	0.23461	Structure changed
+GTOPT001353841	ENST00000301904.4	Domain loss	0.30935	Structure changed
+GTOPT001357238	ENST00000520810.6	Domain loss	0.17426	Structure changed
+GTOPT001357364	ENST00000520810.6	Domain loss	0.18181	Structure changed
+GTOPT001359265	ENST00000519728.6	Domain loss	0.41361	Structure changed
+GTOPT001359457	ENST00000519728.6	Domain loss	0.26739	Structure changed
+GTOPT001362125	ENST00000240285.10	No domain change	0.78812	No evident structure change
+GTOPT001363475	ENST00000285379.10	No domain change	0.99250	No evident structure change
+GTOPT001368037	ENST00000332843.3	No domain change	0.56834	No evident structure change
+GTOPT001368090	ENST00000259526.4	Domain loss	0.42717	Structure changed
+GTOPT001368095	ENST00000259526.4	Domain loss	0.31752	Structure changed
+GTOPT001368143	ENST00000286234.6	No domain change	0.66372	No evident structure change
+GTOPT001368199	ENST00000286234.6	Domain loss	0.17765	Structure changed
+GTOPT001376797	ENST00000693296.1	No domain change	0.13200	Structure changed
+GTOPT001376910	ENST00000693296.1	Domain loss	0.15070	Structure changed
+GTOPT001377546	ENST00000637790.2	No domain change	0.97170	No evident structure change
+GTOPT001378002	ENST00000327040.13	Domain loss	0.14561	Structure changed
+GTOPT001379286	ENST00000380871.5	Domain loss	0.11880	Structure changed
+GTOPT001379697	ENST00000305364.9	Complex domain change	0.16926	Structure changed
+GTOPT001380505	ENST00000354914.8	No domain change	0.24308	Structure changed
+GTOPT001388982	ENST00000276585.9	No domain change	0.64601	No evident structure change
+GTOPT001389356	ENST00000379071.4	No domain change	0.99837	No evident structure change
+GTOPT001393551	ENST00000297578.9	Domain loss	0.22505	Structure changed
+GTOPT001394034	ENST00000239690.9	No domain change	0.87333	No evident structure change
+GTOPT001396001	ENST00000419625.6	No domain change	0.90740	No evident structure change
+GTOPT001398867	ENST00000696786.1	No domain change	0.71507	No evident structure change
+GTOPT001398919	ENST00000696786.1	Domain loss	0.10283	Structure changed
+GTOPT001398944	ENST00000696786.1	Domain loss	0.42018	Structure changed
+GTOPT001399028	ENST00000696786.1	Domain loss	0.15702	Structure changed
+GTOPT001401702	ENST00000331890.6	No domain change	0.83509	No evident structure change
+GTOPT001403299	ENST00000382297.7	Domain loss	0.28311	Structure changed
+GTOPT001403434	ENST00000382297.7	Domain loss	0.16563	Structure changed
+GTOPT001403683	ENST00000349721.8	Domain loss	0.22278	Structure changed
+GTOPT001406216	ENST00000380062.10	No domain change	0.30418	Structure changed
+GTOPT001406219	ENST00000380062.10	No domain change	0.43224	Structure changed
+GTOPT001407434	ENST00000378842.8	No domain change	0.98654	No evident structure change
+GTOPT001407647	ENST00000378842.8	No domain change	0.87261	No evident structure change
+GTOPT001409203	ENST00000318158.11	Domain gain	0.90947	No evident structure change
+GTOPT001409223	ENST00000318158.11	No domain change	0.74908	No evident structure change
+GTOPT001412924	ENST00000396396.6	No domain change	0.91787	No evident structure change
+GTOPT001413471	ENST00000377182.5	No domain change	0.78792	No evident structure change
+GTOPT001413478	ENST00000377182.5	No domain change	0.68425	No evident structure change
+GTOPT001414211	ENST00000257497.11	No domain change	0.97638	No evident structure change
+GTOPT001416884	ENST00000375754.9	No domain change	0.91869	No evident structure change
+GTOPT001417758	ENST00000359246.9	No domain change	0.50960	No evident structure change
+GTOPT001419285	ENST00000375001.8	No domain change	0.44475	Structure changed
+GTOPT001420458	ENST00000481272.6	No domain change	0.59353	No evident structure change
+GTOPT001421081	ENST00000374530.8	Domain loss	0.16927	Structure changed
+GTOPT001421750	ENST00000398805.8	Domain loss	0.27490	Structure changed
+GTOPT001422495	ENST00000259396.9	No domain change	0.99468	No evident structure change
+GTOPT001423226	ENST00000432226.7	No domain change	0.99942	No evident structure change
+GTOPT001423818	ENST00000408936.8	Domain loss	0.35980	Structure changed
+GTOPT001424922	ENST00000297933.11	Domain loss	0.22349	Structure changed
+GTOPT001427062	ENST00000322030.13	No domain change	0.82911	No evident structure change
+GTOPT001428966	ENST00000372358.10	Domain loss	0.55009	No evident structure change
+GTOPT001431307	ENST00000651351.2	Domain loss	0.23911	Structure changed
+GTOPT001431509	ENST00000481739.2	No domain change	0.51693	No evident structure change
+GTOPT001431803	ENST00000291744.11	Domain loss	0.48125	Structure changed
+GTOPT001432202	ENST00000440944.6	Domain loss	0.11463	Structure changed
+GTOPT001433952	ENST00000460843.6	Domain loss	0.14684	Structure changed
+GTOPT001435612	ENST00000319217.12	Domain loss	0.11400	Structure changed
+GTOPT001435640	ENST00000319217.12	Domain loss	0.11645	Structure changed
+GTOPT001436409	ENST00000380733.9	Domain loss	0.23965	Structure changed
+GTOPT001436428	ENST00000380733.9	No domain change	0.48393	Structure changed
+GTOPT001440318	ENST00000645482.3	No domain change	0.67779	No evident structure change
+GTOPT001441271	ENST00000358127.9	Domain loss	0.35333	Structure changed
+GTOPT001445415	ENST00000297785.8	No domain change	0.97382	No evident structure change
+GTOPT001445420	ENST00000297785.8	No domain change	0.98143	No evident structure change
+GTOPT001449478	ENST00000344604.10	Complex domain change	0.17011	Structure changed
+GTOPT001449757	ENST00000375446.5	No domain change	0.90432	No evident structure change
+GTOPT001452458	ENST00000374647.10	Domain loss	0.13251	Structure changed
+GTOPT001452995	ENST00000374517.6	No domain change	0.94146	No evident structure change
+GTOPT001454319	ENST00000409155.8	No domain change	0.99311	No evident structure change
+GTOPT001458233	ENST00000644144.2	Complex domain change	0.59316	No evident structure change
+GTOPT001459527	ENST00000302586.8	No domain change	0.95727	No evident structure change
+GTOPT001460133	ENST00000446176.7	No domain change	0.53411	No evident structure change
+GTOPT001460480	ENST00000683357.1	No domain change	0.62693	No evident structure change
+GTOPT001461467	ENST00000371974.8	No domain change	0.87021	No evident structure change
+GTOPT001461768	ENST00000439388.6	Domain loss	0.28064	Structure changed
+GTOPT001472784	ENST00000381127.6	Domain gain	0.87700	No evident structure change
+GTOPT001476204	ENST00000039007.5	No domain change	0.88435	No evident structure change
+GTOPT001478231	ENST00000326194.11	No domain change	0.81753	No evident structure change
+GTOPT001480663	ENST00000342972.3	No domain change	0.66614	No evident structure change
+GTOPT001483230	ENST00000373316.5	No domain change	0.93168	No evident structure change
+GTOPT001483243	ENST00000373316.5	No domain change	0.98194	No evident structure change
+GTOPT001486063	ENST00000372007.10	Domain loss	0.15516	Structure changed
+GTOPT001486862	ENST00000217971.8	No domain change	0.74441	No evident structure change
+GTOPT001487372	ENST00000371199.8	Domain loss	0.17148	Structure changed
+GTOPT001487896	ENST00000371106.4	Domain loss	0.87053	No evident structure change
+GTOPT001490926	ENST00000263519.5	No domain change	0.85814	No evident structure change
+GTOPT001491442	ENST00000369817.7	No domain change	0.75909	No evident structure change
+GTOPT001491500	ENST00000369817.7	No domain change	0.75909	No evident structure change
+GTOPT001494676	ENST00000359276.9	Domain loss	0.20909	Structure changed
+GTOPT001496161	ENST00000288422.4	Domain loss	0.15682	Structure changed
+GTOPT001497291	ENST00000378163.7	No domain change	0.48497	Structure changed
+GTOPT001500513	ENST00000434397.3	No domain change	0.85443	No evident structure change
+GTOPT001501835	ENST00000316084.10	No domain change	0.93088	No evident structure change
+GTOPT001502887	ENST00000373344.11	Domain loss	0.11596	Structure changed
+GTOPT001507534	ENST00000370853.8	Domain loss	0.46218	Structure changed
+GTOPT001508215	ENST00000320676.11	No domain change	0.32532	Structure changed
+GTOPT001510167	ENST00000393700.8	No domain change	0.96731	No evident structure change
+GTOPT001510962	ENST00000447601.7	No domain change	0.82065	No evident structure change
+GTOPT001512327	ENST00000250784.13	Domain loss	0.59919	No evident structure change
+GTOPT000004899	ENST00000645284.1	Domain loss	0.16867	Structure changed
+GTOPT000009557	ENST00000375766.8	Domain loss	0.39791	Structure changed
+GTOPT000012554	ENST00000290122.8	No domain change	0.88527	No evident structure change
+GTOPT000012909	ENST00000375647.5	Domain loss	0.21167	Structure changed
+GTOPT000014230	ENST00000323848.14	No domain change	0.15265	Structure changed
+GTOPT000027128	ENST00000428468.6	Domain loss	0.18458	Structure changed
+GTOPT000029062	ENST00000303721.12	Domain loss	0.45668	Structure changed
+GTOPT000031836	ENST00000370938.8	No domain change	0.72990	No evident structure change
+GTOPT000035196	ENST00000370456.5	Complex domain change	0.16800	Structure changed
+GTOPT000041982	ENST00000426820.7	Domain loss	0.06431	Structure changed
+GTOPT000042499	ENST00000369466.9	No domain change	0.63510	No evident structure change
+GTOPT000046129	ENST00000695795.1	Domain loss	0.09995	Structure changed
+GTOPT000053814	ENST00000674085.2	No domain change	0.63695	No evident structure change
+GTOPT000053832	ENST00000674085.2	No domain change	0.63695	No evident structure change
+GTOPT000057879	ENST00000367876.9	Domain loss	0.45619	Structure changed
+GTOPT000059352	ENST00000239461.11	Domain loss	0.37230	Structure changed
+GTOPT000059420	ENST00000367755.9	No domain change	0.86308	No evident structure change
+GTOPT000060193	ENST00000263688.4	No domain change	0.51997	No evident structure change
+GTOPT000061333	ENST00000367635.8	Domain loss	0.18757	Structure changed
+GTOPT000073849	ENST00000445590.4	No domain change	0.33156	Structure changed
+GTOPT000096891	ENST00000294507.4	No domain change	0.86324	No evident structure change
+GTOPT000099221	ENST00000683057.1	Domain loss	0.09273	Structure changed
+GTOPT000102957	ENST00000361346.6	No domain change	0.15693	Structure changed
+GTOPT000114167	ENST00000370481.9	No domain change	0.68167	No evident structure change
+GTOPT000118027	ENST00000256637.8	Domain loss	0.08318	Structure changed
+GTOPT000121429	ENST00000369443.10	Domain loss	0.36692	Structure changed
+GTOPT000137641	ENST00000326245.4	No domain change	0.81668	No evident structure change
+GTOPT000148200	ENST00000367229.6	No domain change	0.73047	No evident structure change
+GTOPT000151791	ENST00000366935.8	Domain loss	0.19177	Structure changed
+GTOPT000152934	ENST00000366872.10	Domain loss	0.45973	Structure changed
+GTOPT000154228	ENST00000429204.6	No domain change	0.31819	Structure changed
+GTOPT000154571	ENST00000272139.5	No domain change	0.44290	Structure changed
+GTOPT000157549	ENST00000264183.9	Domain loss	0.19713	Structure changed
+GTOPT000169663	ENST00000358913.10	Domain loss	0.24326	Structure changed
+GTOPT000172952	ENST00000225174.8	No domain change	0.50663	No evident structure change
+GTOPT000172966	ENST00000225174.8	No domain change	0.50663	No evident structure change
+GTOPT000179534	ENST00000370355.3	No domain change	0.92053	No evident structure change
+GTOPT000184920	ENST00000263461.11	Domain loss	0.08812	Structure changed
+GTOPT000204218	ENST00000359322.5	No domain change	0.17543	Structure changed
+GTOPT000208865	ENST00000238994.6	No domain change	0.57431	No evident structure change
+GTOPT000216934	ENST00000533213.7	Domain loss	0.07472	Structure changed
+GTOPT000218437	ENST00000369077.4	Domain gain	0.86347	No evident structure change
+GTOPT000228488	ENST00000683283.1	Domain loss	0.08656	Structure changed
+GTOPT000230265	ENST00000265963.9	Domain loss	0.75913	No evident structure change
+GTOPT000233107	ENST00000317811.6	No domain change	0.94730	No evident structure change
+GTOPT000255263	ENST00000263464.9	Domain loss	0.33362	Structure changed
+GTOPT000259579	ENST00000278935.8	No domain change	0.31808	Structure changed
+GTOPT000265792	ENST00000382743.9	No domain change	0.75489	No evident structure change
+GTOPT000274259	ENST00000339994.5	No domain change	0.68329	No evident structure change
+GTOPT000276576	ENST00000265651.8	Domain loss	0.20107	Structure changed
+GTOPT000276618	ENST00000257818.3	No domain change	0.64713	No evident structure change
+GTOPT000279547	ENST00000263773.10	Domain loss	0.09567	Structure changed
+GTOPT000279650	ENST00000263773.10	Domain loss	0.13501	Structure changed
+GTOPT000280625	ENST00000287156.9	No domain change	0.77855	No evident structure change
+GTOPT000282423	ENST00000539008.6	No domain change	0.35928	Structure changed
+GTOPT000282424	ENST00000539008.6	No domain change	0.35928	Structure changed
+GTOPT000302367	ENST00000448775.4	Domain loss	0.17575	Structure changed
+GTOPT000307950	ENST00000229239.10	No domain change	0.97437	No evident structure change
+GTOPT000312439	ENST00000396210.8	No domain change	0.98757	No evident structure change
+GTOPT000318011	ENST00000301050.7	Domain loss	0.40905	Structure changed
+GTOPT000318021	ENST00000301050.7	Domain loss	0.40905	Structure changed
+GTOPT000318030	ENST00000301050.7	Domain loss	0.40905	Structure changed
+GTOPT000318038	ENST00000301050.7	Domain loss	0.40905	Structure changed
+GTOPT000318047	ENST00000301050.7	Domain loss	0.40905	Structure changed
+GTOPT000334611	ENST00000361466.7	Domain loss	0.39043	Structure changed
+GTOPT000336555	ENST00000412830.8	Domain loss	0.71692	No evident structure change
+GTOPT000339151	ENST00000548759.2	Complex domain change	0.44200	Structure changed
+GTOPT000365830	ENST00000262030.8	No domain change	0.84358	No evident structure change
+GTOPT000378044	ENST00000228825.12	No domain change	0.79897	No evident structure change
+GTOPT000378429	ENST00000335007.10	No domain change	0.88927	No evident structure change
+GTOPT000382679	ENST00000404169.8	No domain change	0.74108	No evident structure change
+GTOPT000384577	ENST00000602398.3	Domain loss	0.32069	Structure changed
+GTOPT000387035	ENST00000450056.7	No domain change	0.80744	No evident structure change
+GTOPT000387285	ENST00000361479.10	Domain loss	0.18148	Structure changed
+GTOPT000387628	ENST00000610343.5	Domain loss	0.07004	Structure changed
+GTOPT000387635	ENST00000610343.5	Domain loss	0.07004	Structure changed
+GTOPT000389042	ENST00000302979.5	Complex domain change	0.22654	Structure changed
+GTOPT000394592	ENST00000377881.8	No domain change	0.27359	Structure changed
+GTOPT000406839	ENST00000239882.7	No domain change	0.26176	Structure changed
+GTOPT000411375	ENST00000377636.8	Domain loss	0.18245	Structure changed
+GTOPT000424872	ENST00000344768.10	Domain loss	0.44738	Structure changed
+GTOPT000427564	ENST00000360909.8	Domain loss	0.13291	Structure changed
+GTOPT000437964	ENST00000392920.8	No domain change	0.36880	Structure changed
+GTOPT000437995	ENST00000392920.8	No domain change	0.36880	Structure changed
+GTOPT000438022	ENST00000392920.8	No domain change	0.36880	Structure changed
+GTOPT000438026	ENST00000392920.8	No domain change	0.36880	Structure changed
+GTOPT000439432	ENST00000359520.12	Domain loss	0.27109	Structure changed
+GTOPT000445700	ENST00000261789.9	No domain change	0.38366	Structure changed
+GTOPT000455080	ENST00000216484.7	Domain loss	0.18654	Structure changed
+GTOPT000473025	ENST00000562188.7	Domain gain	0.81050	No evident structure change
+GTOPT000479221	ENST00000326648.5	No domain change	0.10837	Structure changed
+GTOPT000481539	ENST00000268058.8	Complex domain change	0.44100	Structure changed
+GTOPT000484256	ENST00000261749.11	Domain loss	0.25623	Structure changed
+GTOPT000486430	ENST00000394518.7	Domain loss	0.05375	Structure changed
+GTOPT000493991	ENST00000616417.5	No domain change	0.22443	Structure changed
+GTOPT000525557	ENST00000409790.6	No domain change	0.35147	Structure changed
+GTOPT000527384	ENST00000355377.7	No domain change	0.46635	Structure changed
+GTOPT000532649	ENST00000308748.10	No domain change	0.27414	Structure changed
+GTOPT000554011	ENST00000397356.8	No domain change	0.84213	No evident structure change
+GTOPT000564114	ENST00000268389.6	No domain change	0.81865	No evident structure change
+GTOPT000576216	ENST00000568954.5	Domain loss	0.11935	Structure changed
+GTOPT000580218	ENST00000261622.5	No domain change	0.35866	Structure changed
+GTOPT000598235	ENST00000269582.3	No domain change	0.82984	No evident structure change
+GTOPT000598487	ENST00000301659.9	No domain change	0.63763	No evident structure change
+GTOPT000601788	ENST00000538716.7	No domain change	0.66896	No evident structure change
+GTOPT000601799	ENST00000538716.7	No domain change	0.66896	No evident structure change
+GTOPT000601803	ENST00000538716.7	No domain change	0.66896	No evident structure change
+GTOPT000618010	ENST00000518137.6	No domain change	0.94648	No evident structure change
+GTOPT000649209	ENST00000285243.7	Domain loss	0.37257	Structure changed
+GTOPT000668647	ENST00000359446.11	Domain loss	0.27888	Structure changed
+GTOPT000668717	ENST00000359446.11	Domain loss	0.27888	Structure changed
+GTOPT000668729	ENST00000359446.11	Domain loss	0.27888	Structure changed
+GTOPT000668753	ENST00000359446.11	Domain loss	0.27888	Structure changed
+GTOPT000669364	ENST00000327155.10	Domain loss	0.22417	Structure changed
+GTOPT000669372	ENST00000327155.10	Domain loss	0.22417	Structure changed
+GTOPT000670285	ENST00000257192.5	Domain loss	0.47823	Structure changed
+GTOPT000673001	ENST00000400384.7	No domain change	0.30502	Structure changed
+GTOPT000680610	ENST00000592179.6	Domain loss	0.30409	Structure changed
+GTOPT000683853	ENST00000262160.11	Domain loss	0.20055	Structure changed
+GTOPT000686255	ENST00000439986.9	Domain loss	0.15876	Structure changed
+GTOPT000692661	ENST00000221847.6	No domain change	0.93042	No evident structure change
+GTOPT000693156	ENST00000159111.9	Domain loss	0.40382	Structure changed
+GTOPT000695673	ENST00000215555.7	No domain change	0.59558	No evident structure change
+GTOPT000701197	ENST00000242786.6	Domain loss	0.15113	Structure changed
+GTOPT000705243	ENST00000358607.11	No domain change	0.83162	No evident structure change
+GTOPT000705558	ENST00000535612.6	No domain change	0.93394	No evident structure change
+GTOPT000710594	ENST00000221891.9	No domain change	0.43108	Structure changed
+GTOPT000720597	ENST00000263277.8	Domain loss	0.72855	No evident structure change
+GTOPT000735518	ENST00000221957.9	No domain change	0.57696	No evident structure change
+GTOPT000737411	ENST00000245908.11	Domain loss	0.61038	No evident structure change
+GTOPT000746281	ENST00000608443.6	No domain change	0.67160	No evident structure change
+GTOPT000750511	ENST00000339686.8	No domain change	0.16028	Structure changed
+GTOPT000750531	ENST00000339686.8	No domain change	0.16028	Structure changed
+GTOPT000750672	ENST00000339686.8	No domain change	0.16028	Structure changed
+GTOPT000763143	ENST00000599921.6	Domain loss	0.15981	Structure changed
+GTOPT000768207	ENST00000595646.6	Domain loss	0.49110	Structure changed
+GTOPT000773446	ENST00000308624.10	No domain change	0.62559	No evident structure change
+GTOPT000773474	ENST00000308624.10	No domain change	0.62559	No evident structure change
+GTOPT000784747	ENST00000306156.8	Domain loss	0.12367	Structure changed
+GTOPT000785456	ENST00000263735.9	No domain change	0.97385	No evident structure change
+GTOPT000787101	ENST00000407595.3	No domain change	0.42246	Structure changed
+GTOPT000805965	ENST00000175756.10	No domain change	0.48040	Structure changed
+GTOPT000810021	ENST00000389759.8	Domain loss	0.22310	Structure changed
+GTOPT000810096	ENST00000389759.8	Domain loss	0.17565	Structure changed
+GTOPT000818352	ENST00000409140.8	No domain change	0.14159	Structure changed
+GTOPT000829927	ENST00000373563.9	Domain loss	0.10390	Structure changed
+GTOPT000830015	ENST00000373563.9	Domain loss	0.10390	Structure changed
+GTOPT000830042	ENST00000373563.9	Domain loss	0.10390	Structure changed
+GTOPT000830724	ENST00000354728.5	No domain change	0.54869	No evident structure change
+GTOPT000842660	ENST00000337526.11	No domain change	0.15968	Structure changed
+GTOPT000853389	ENST00000263341.7	No domain change	0.80886	No evident structure change
+GTOPT000871010	ENST00000460006.6	No domain change	0.67649	No evident structure change
+GTOPT000877321	ENST00000246186.8	Domain loss	0.19303	Structure changed
+GTOPT000891062	ENST00000338244.6	Domain loss	0.07361	Structure changed
+GTOPT000892610	ENST00000377813.6	Domain loss	0.24292	Structure changed
+GTOPT000899662	ENST00000683867.1	No domain change	0.71011	No evident structure change
+GTOPT000901849	ENST00000471951.7	Domain loss	0.09995	Structure changed
+GTOPT000910918	ENST00000400485.6	Domain loss	0.08764	Structure changed
+GTOPT000920065	ENST00000381815.9	Domain loss	0.21659	Structure changed
+GTOPT000921167	ENST00000309117.11	No domain change	0.58067	No evident structure change
+GTOPT000948988	ENST00000329517.11	Domain loss	0.54940	No evident structure change
+GTOPT000954878	ENST00000397394.8	Domain loss	0.36874	Structure changed
+GTOPT000986808	ENST00000431670.7	No domain change	0.12466	Structure changed
+GTOPT000988145	ENST00000393716.8	Domain loss	0.64890	No evident structure change
+GTOPT000994698	ENST00000286371.8	Domain gain	0.99050	No evident structure change
+GTOPT000995453	ENST00000282957.9	No domain change	0.99394	No evident structure change
+GTOPT000997442	ENST00000323534.5	No domain change	0.56693	No evident structure change
+GTOPT001023211	ENST00000417626.8	Domain loss	0.17634	Structure changed
+GTOPT001023290	ENST00000417626.8	Domain loss	0.17634	Structure changed
+GTOPT001025377	ENST00000394752.8	Domain loss	0.53845	No evident structure change
+GTOPT001026864	ENST00000358781.7	No domain change	0.93251	No evident structure change
+GTOPT001026882	ENST00000358781.7	No domain change	0.93251	No evident structure change
+GTOPT001047260	ENST00000495893.7	Domain loss	0.09519	Structure changed
+GTOPT001057390	ENST00000245105.8	Domain loss	0.23310	Structure changed
+GTOPT001060029	ENST00000695919.1	Domain loss	0.41429	Structure changed
+GTOPT001064506	ENST00000642900.1	Domain loss	0.74890	No evident structure change
+GTOPT001069225	ENST00000395146.9	Domain loss	0.10008	Structure changed
+GTOPT001072860	ENST00000265162.10	Domain loss	0.28601	Structure changed
+GTOPT001081547	ENST00000505667.6	Domain loss	0.24260	Structure changed
+GTOPT001085526	ENST00000290902.10	No domain change	0.93222	No evident structure change
+GTOPT001087695	ENST00000356406.10	Domain loss	0.21609	Structure changed
+GTOPT001088036	ENST00000264784.8	No domain change	0.92406	No evident structure change
+GTOPT001096083	ENST00000358602.9	Domain loss	0.08604	Structure changed
+GTOPT001100480	ENST00000608933.6	No domain change	0.31697	Structure changed
+GTOPT001102748	ENST00000647097.2	Domain loss	0.17545	Structure changed
+GTOPT001111755	ENST00000507142.6	No domain change	0.11913	Structure changed
+GTOPT001117759	ENST00000274134.5	No domain change	0.68695	No evident structure change
+GTOPT001129045	ENST00000264917.10	Domain loss	0.67059	No evident structure change
+GTOPT001130006	ENST00000282226.5	No domain change	0.36878	Structure changed
+GTOPT001136590	ENST00000261369.9	No domain change	0.56548	No evident structure change
+GTOPT001166145	ENST00000428202.7	No domain change	0.46363	Structure changed
+GTOPT001190944	ENST00000379153.4	No domain change	0.57843	No evident structure change
+GTOPT001201765	ENST00000322203.7	No domain change	0.59136	No evident structure change
+GTOPT001201784	ENST00000322203.7	No domain change	0.59136	No evident structure change
+GTOPT001201789	ENST00000322203.7	No domain change	0.59136	No evident structure change
+GTOPT001201790	ENST00000322203.7	No domain change	0.59136	No evident structure change
+GTOPT001201792	ENST00000322203.7	No domain change	0.59136	No evident structure change
+GTOPT001216586	ENST00000334379.11	No domain change	0.76187	No evident structure change
+GTOPT001216716	ENST00000368314.6	No domain change	0.86582	No evident structure change
+GTOPT001216717	ENST00000368314.6	No domain change	0.86582	No evident structure change
+GTOPT001216719	ENST00000368314.6	No domain change	0.86582	No evident structure change
+GTOPT001216747	ENST00000368314.6	No domain change	0.86582	No evident structure change
+GTOPT001216758	ENST00000368314.6	No domain change	0.86582	No evident structure change
+GTOPT001222564	ENST00000355585.9	Domain loss	0.16618	Structure changed
+GTOPT001230417	ENST00000324607.8	No domain change	0.38713	Structure changed
+GTOPT001231159	ENST00000643898.2	No domain change	0.32703	Structure changed
+GTOPT001231750	ENST00000377850.8	No domain change	0.87468	No evident structure change
+GTOPT001258282	ENST00000368149.3	Domain loss	0.36236	Structure changed
+GTOPT001267727	ENST00000265857.8	No domain change	0.35237	Structure changed
+GTOPT001271733	ENST00000339077.10	Domain loss	0.51984	No evident structure change
+GTOPT001275346	ENST00000199447.9	Domain loss	0.10594	Structure changed
+GTOPT001277030	ENST00000222673.6	Domain loss	0.52568	No evident structure change
+GTOPT001277667	ENST00000348904.4	No domain change	0.38864	Structure changed
+GTOPT001286724	ENST00000222511.11	Domain loss	0.44126	Structure changed
+GTOPT001288283	ENST00000433360.6	No domain change	0.43072	Structure changed
+GTOPT001288336	ENST00000433360.6	Domain loss	0.13535	Structure changed
+GTOPT001305377	ENST00000223210.5	Domain loss	0.07893	Structure changed
+GTOPT001310113	ENST00000646664.1	No domain change	0.97597	No evident structure change
+GTOPT001327338	ENST00000248633.9	Domain loss	0.22734	Structure changed
+GTOPT001330087	ENST00000299667.9	No domain change	0.55448	No evident structure change
+GTOPT001332801	ENST00000440067.4	Domain loss	0.55628	No evident structure change
+GTOPT001336632	ENST00000324698.11	Domain loss	0.42383	Structure changed
+GTOPT001337006	ENST00000265827.8	No domain change	0.33736	Structure changed
+GTOPT001337008	ENST00000265827.8	No domain change	0.33736	Structure changed
+GTOPT001340235	ENST00000397560.7	Domain loss	0.48489	Structure changed
+GTOPT001345337	ENST00000262113.9	Domain loss	0.09128	Structure changed
+GTOPT001353088	ENST00000330560.8	Domain loss	0.07980	Structure changed
+GTOPT001368220	ENST00000286234.6	Domain loss	0.29326	Structure changed
+GTOPT001378588	ENST00000381418.9	No domain change	0.61340	No evident structure change
+GTOPT001380647	ENST00000344423.10	Domain loss	0.41616	Structure changed
+GTOPT001398570	ENST00000438773.4	Domain loss	0.17267	Structure changed
+GTOPT001398588	ENST00000438773.4	Domain loss	0.17267	Structure changed
+GTOPT001399525	ENST00000292427.10	No domain change	0.95007	No evident structure change
+GTOPT001428424	ENST00000372469.6	No domain change	0.48024	Structure changed
+GTOPT001429059	ENST00000318560.6	Domain loss	0.12890	Structure changed
+GTOPT001460899	ENST00000372159.8	Domain loss	0.17100	Structure changed
+GTOPT001479146	ENST00000603986.6	No domain change	0.33031	Structure changed
+GTOPT001485077	ENST00000372627.10	No domain change	0.21689	Structure changed
+GTOPT001485079	ENST00000372627.10	No domain change	0.21689	Structure changed
+GTOPT001486955	ENST00000317881.9	No domain change	0.76163	No evident structure change
+GTOPT001502104	ENST00000373542.9	Domain loss	0.07330	Structure changed
+GTOPT001502105	ENST00000373542.9	Domain loss	0.07330	Structure changed
+GTOPT001508593	ENST00000370526.5	No domain change	0.71972	No evident structure change

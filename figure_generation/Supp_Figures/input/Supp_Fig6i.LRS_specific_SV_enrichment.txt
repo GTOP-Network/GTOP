@@ -1,0 +1,7 @@
+region	group	prop	sig_label
+low_mapp	shared	0.118869321922317	***
+low_mapp	specific	0.355342426141019	***
+sd	shared	0.0454657669519421	***
+sd	specific	0.139203495750799	***
+tr	shared	0.443630678077683	***
+tr	specific	0.785804938390605	***

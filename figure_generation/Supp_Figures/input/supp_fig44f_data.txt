@@ -1,0 +1,7 @@
+type	type2	value
+All fine-mapped QTL signals	Single eGene	16880
+All fine-mapped QTL signals	Multiple eGenes	4574
+All colocalized fine-mapped GWAS loci	Single eGene	149
+All colocalized fine-mapped GWAS loci	Multiple eGenes	31
+All colocalized GWAS loci	Single eGene	246
+All colocalized GWAS loci	Multiple eGenes	39

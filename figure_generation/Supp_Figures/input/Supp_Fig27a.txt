@@ -1,0 +1,133 @@
+tissue	method	category	count	proportion	gtype
+Adipose	TensorQTL	Tensor-QTL Unique	249	6.66845206213176	SNP
+Adrenal_Gland	TensorQTL	Tensor-QTL Unique	272	7.16355017118778	SNP
+Gallbladder	TensorQTL	Tensor-QTL Unique	268	7.95960795960796	SNP
+Liver	TensorQTL	Tensor-QTL Unique	214	6.5144596651446	SNP
+Muscle	TensorQTL	Tensor-QTL Unique	92	6.45161290322581	SNP
+Pancreas_Body	TensorQTL	Tensor-QTL Unique	261	7.63381105586429	SNP
+Pancreas_Head	TensorQTL	Tensor-QTL Unique	251	7.21679125934445	SNP
+Pancreas_Tail	TensorQTL	Tensor-QTL Unique	253	6.97161752548912	SNP
+Skin	TensorQTL	Tensor-QTL Unique	47	3.53915662650602	SNP
+Spleen	TensorQTL	Tensor-QTL Unique	71	4.43472829481574	SNP
+Whole_Blood	TensorQTL	Tensor-QTL Unique	182	6.4424778761062	SNP
+Adipose	TensorQTL	Overlap	3485	93.3315479378682	SNP
+Adrenal_Gland	TensorQTL	Overlap	3525	92.8364498288122	SNP
+Gallbladder	TensorQTL	Overlap	3099	92.040392040392	SNP
+Liver	TensorQTL	Overlap	3071	93.4855403348554	SNP
+Muscle	TensorQTL	Overlap	1334	93.5483870967742	SNP
+Pancreas_Body	TensorQTL	Overlap	3158	92.3661889441357	SNP
+Pancreas_Head	TensorQTL	Overlap	3227	92.7832087406555	SNP
+Pancreas_Tail	TensorQTL	Overlap	3376	93.0283824745109	SNP
+Skin	TensorQTL	Overlap	1281	96.460843373494	SNP
+Spleen	TensorQTL	Overlap	1530	95.5652717051843	SNP
+Whole_Blood	TensorQTL	Overlap	2643	93.5575221238938	SNP
+Adipose	majiQTL	majiQTL Unique	1241	-26.2589928057554	SNP
+Adrenal_Gland	majiQTL	majiQTL Unique	1212	-25.5858138062065	SNP
+Gallbladder	majiQTL	majiQTL Unique	1271	-29.0846681922197	SNP
+Liver	majiQTL	majiQTL Unique	1315	-29.9817601459188	SNP
+Muscle	majiQTL	majiQTL Unique	945	-41.4655550680123	SNP
+Pancreas_Body	majiQTL	majiQTL Unique	1124	-26.2494161606726	SNP
+Pancreas_Head	majiQTL	majiQTL Unique	1286	-28.4954575670286	SNP
+Pancreas_Tail	majiQTL	majiQTL Unique	1230	-26.7042987407729	SNP
+Skin	majiQTL	majiQTL Unique	1071	-45.5357142857143	SNP
+Spleen	majiQTL	majiQTL Unique	1284	-45.6289978678038	SNP
+Whole_Blood	majiQTL	majiQTL Unique	850	-24.3343830518179	SNP
+Adipose	majiQTL	Overlap	3485	-73.7410071942446	SNP
+Adrenal_Gland	majiQTL	Overlap	3525	-74.4141861937936	SNP
+Gallbladder	majiQTL	Overlap	3099	-70.9153318077803	SNP
+Liver	majiQTL	Overlap	3071	-70.0182398540812	SNP
+Muscle	majiQTL	Overlap	1334	-58.5344449319877	SNP
+Pancreas_Body	majiQTL	Overlap	3158	-73.7505838393274	SNP
+Pancreas_Head	majiQTL	Overlap	3227	-71.5045424329714	SNP
+Pancreas_Tail	majiQTL	Overlap	3376	-73.2957012592271	SNP
+Skin	majiQTL	Overlap	1281	-54.4642857142857	SNP
+Spleen	majiQTL	Overlap	1530	-54.3710021321962	SNP
+Whole_Blood	majiQTL	Overlap	2643	-75.6656169481821	SNP
+Adipose	TensorQTL	Tensor-QTL Unique	94	7.45440126883426	SV
+Adrenal_Gland	TensorQTL	Tensor-QTL Unique	93	7.09923664122137	SV
+Gallbladder	TensorQTL	Tensor-QTL Unique	139	12.7289377289377	SV
+Liver	TensorQTL	Tensor-QTL Unique	110	9.80392156862745	SV
+Muscle	TensorQTL	Tensor-QTL Unique	36	8.1447963800905	SV
+Pancreas_Body	TensorQTL	Tensor-QTL Unique	111	9.34343434343434	SV
+Pancreas_Head	TensorQTL	Tensor-QTL Unique	115	9.6964586846543	SV
+Pancreas_Tail	TensorQTL	Tensor-QTL Unique	139	10.5542900531511	SV
+Skin	TensorQTL	Tensor-QTL Unique	38	9.69387755102041	SV
+Spleen	TensorQTL	Tensor-QTL Unique	59	13.4396355353075	SV
+Whole_Blood	TensorQTL	Tensor-QTL Unique	97	10.4413347685684	SV
+Adipose	TensorQTL	Overlap	1167	92.5455987311658	SV
+Adrenal_Gland	TensorQTL	Overlap	1217	92.9007633587786	SV
+Gallbladder	TensorQTL	Overlap	953	87.2710622710623	SV
+Liver	TensorQTL	Overlap	1012	90.1960784313726	SV
+Muscle	TensorQTL	Overlap	406	91.8552036199095	SV
+Pancreas_Body	TensorQTL	Overlap	1077	90.6565656565657	SV
+Pancreas_Head	TensorQTL	Overlap	1071	90.3035413153457	SV
+Pancreas_Tail	TensorQTL	Overlap	1178	89.4457099468489	SV
+Skin	TensorQTL	Overlap	354	90.3061224489796	SV
+Spleen	TensorQTL	Overlap	380	86.5603644646925	SV
+Whole_Blood	TensorQTL	Overlap	832	89.5586652314317	SV
+Adipose	majiQTL	majiQTL Unique	358	-23.4754098360656	SV
+Adrenal_Gland	majiQTL	majiQTL Unique	364	-23.0234029095509	SV
+Gallbladder	majiQTL	majiQTL Unique	338	-26.1812548412084	SV
+Liver	majiQTL	majiQTL Unique	326	-24.3647234678625	SV
+Muscle	majiQTL	majiQTL Unique	184	-31.1864406779661	SV
+Pancreas_Body	majiQTL	majiQTL Unique	302	-21.8999274836838	SV
+Pancreas_Head	majiQTL	majiQTL Unique	326	-23.3357193987115	SV
+Pancreas_Tail	majiQTL	majiQTL Unique	376	-24.1956241956242	SV
+Skin	majiQTL	majiQTL Unique	181	-33.8317757009346	SV
+Spleen	majiQTL	majiQTL Unique	251	-39.7781299524564	SV
+Whole_Blood	majiQTL	majiQTL Unique	273	-24.7058823529412	SV
+Adipose	majiQTL	Overlap	1167	-76.5245901639344	SV
+Adrenal_Gland	majiQTL	Overlap	1217	-76.9765970904491	SV
+Gallbladder	majiQTL	Overlap	953	-73.8187451587916	SV
+Liver	majiQTL	Overlap	1012	-75.6352765321375	SV
+Muscle	majiQTL	Overlap	406	-68.8135593220339	SV
+Pancreas_Body	majiQTL	Overlap	1077	-78.1000725163162	SV
+Pancreas_Head	majiQTL	Overlap	1071	-76.6642806012885	SV
+Pancreas_Tail	majiQTL	Overlap	1178	-75.8043758043758	SV
+Skin	majiQTL	Overlap	354	-66.1682242990654	SV
+Spleen	majiQTL	Overlap	380	-60.2218700475436	SV
+Whole_Blood	majiQTL	Overlap	832	-75.2941176470588	SV
+Adipose	TensorQTL	Tensor-QTL Unique	240	7.30371272063299	TR
+Adrenal_Gland	TensorQTL	Tensor-QTL Unique	249	7.48422001803427	TR
+Gallbladder	TensorQTL	Tensor-QTL Unique	210	7.48930099857347	TR
+Liver	TensorQTL	Tensor-QTL Unique	231	7.93541738234284	TR
+Muscle	TensorQTL	Tensor-QTL Unique	82	6.59694288012872	TR
+Pancreas_Body	TensorQTL	Tensor-QTL Unique	247	8.41280653950954	TR
+Pancreas_Head	TensorQTL	Tensor-QTL Unique	235	7.8674255105457	TR
+Pancreas_Tail	TensorQTL	Tensor-QTL Unique	255	8.06962025316456	TR
+Skin	TensorQTL	Tensor-QTL Unique	62	5.7354301572618	TR
+Spleen	TensorQTL	Tensor-QTL Unique	58	4.4039483675019	TR
+Whole_Blood	TensorQTL	Tensor-QTL Unique	213	8.81257757550683	TR
+Adipose	TensorQTL	Overlap	3046	92.696287279367	TR
+Adrenal_Gland	TensorQTL	Overlap	3078	92.5157799819657	TR
+Gallbladder	TensorQTL	Overlap	2594	92.5106990014265	TR
+Liver	TensorQTL	Overlap	2680	92.0645826176572	TR
+Muscle	TensorQTL	Overlap	1161	93.4030571198713	TR
+Pancreas_Body	TensorQTL	Overlap	2689	91.5871934604905	TR
+Pancreas_Head	TensorQTL	Overlap	2752	92.1325744894543	TR
+Pancreas_Tail	TensorQTL	Overlap	2905	91.9303797468354	TR
+Skin	TensorQTL	Overlap	1019	94.2645698427382	TR
+Spleen	TensorQTL	Overlap	1259	95.5960516324981	TR
+Whole_Blood	TensorQTL	Overlap	2204	91.1874224244932	TR
+Adipose	majiQTL	majiQTL Unique	720	-19.1184280403611	TR
+Adrenal_Gland	majiQTL	majiQTL Unique	695	-18.420355155049	TR
+Gallbladder	majiQTL	majiQTL Unique	657	-20.2091664103353	TR
+Liver	majiQTL	majiQTL Unique	737	-21.5686274509804	TR
+Muscle	majiQTL	majiQTL Unique	487	-29.5509708737864	TR
+Pancreas_Body	majiQTL	majiQTL Unique	715	-21.0047003525264	TR
+Pancreas_Head	majiQTL	majiQTL Unique	731	-20.9876543209877	TR
+Pancreas_Tail	majiQTL	majiQTL Unique	682	-19.0131028714803	TR
+Skin	majiQTL	majiQTL Unique	629	-38.1674757281554	TR
+Spleen	majiQTL	majiQTL Unique	762	-37.7041068777833	TR
+Whole_Blood	majiQTL	majiQTL Unique	487	-18.0973615756224	TR
+Adipose	majiQTL	Overlap	3046	-80.8815719596389	TR
+Adrenal_Gland	majiQTL	Overlap	3078	-81.579644844951	TR
+Gallbladder	majiQTL	Overlap	2594	-79.7908335896647	TR
+Liver	majiQTL	Overlap	2680	-78.4313725490196	TR
+Muscle	majiQTL	Overlap	1161	-70.4490291262136	TR
+Pancreas_Body	majiQTL	Overlap	2689	-78.9952996474736	TR
+Pancreas_Head	majiQTL	Overlap	2752	-79.0123456790123	TR
+Pancreas_Tail	majiQTL	Overlap	2905	-80.9868971285197	TR
+Skin	majiQTL	Overlap	1019	-61.8325242718447	TR
+Spleen	majiQTL	Overlap	1259	-62.2958931222167	TR
+Whole_Blood	majiQTL	Overlap	2204	-81.9026384243776	TR

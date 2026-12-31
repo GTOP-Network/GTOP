@@ -1,0 +1,34 @@
+tissue	combo_group	n_pairs	total_pairs_tissue	proportion
+Adipose	Overlap (all)	646	1347	0.479584261321455
+Adipose	Specific_HighLD	479	1347	0.355605048255382
+Adipose	Specific_LowLD	222	1347	0.164810690423163
+Adrenal_Gland	Overlap (all)	796	1633	0.487446417636252
+Adrenal_Gland	Specific_HighLD	560	1633	0.342927127985303
+Adrenal_Gland	Specific_LowLD	277	1633	0.169626454378445
+Gallbladder	Overlap (all)	478	1002	0.477045908183633
+Gallbladder	Specific_HighLD	363	1002	0.362275449101796
+Gallbladder	Specific_LowLD	161	1002	0.160678642714571
+Liver	Overlap (all)	712	1462	0.487004103967168
+Liver	Specific_HighLD	501	1462	0.342681258549932
+Liver	Specific_LowLD	249	1462	0.1703146374829
+Muscle	Overlap (all)	180	348	0.517241379310345
+Muscle	Specific_HighLD	126	348	0.362068965517241
+Muscle	Specific_LowLD	42	348	0.120689655172414
+Pancreas_Body	Overlap (all)	778	1627	0.478180700676091
+Pancreas_Body	Specific_HighLD	568	1627	0.349108789182545
+Pancreas_Body	Specific_LowLD	281	1627	0.172710510141365
+Pancreas_Head	Overlap (all)	838	1711	0.489772063120982
+Pancreas_Head	Specific_HighLD	595	1711	0.347749853886616
+Pancreas_Head	Specific_LowLD	278	1711	0.162478082992402
+Pancreas_Tail	Overlap (all)	845	1708	0.494730679156909
+Pancreas_Tail	Specific_HighLD	580	1708	0.339578454332553
+Pancreas_Tail	Specific_LowLD	283	1708	0.165690866510539
+Skin	Overlap (all)	137	291	0.470790378006873
+Skin	Specific_HighLD	106	291	0.36426116838488
+Skin	Specific_LowLD	48	291	0.164948453608247
+Spleen	Overlap (all)	265	548	0.483576642335766
+Spleen	Specific_HighLD	210	548	0.383211678832117
+Spleen	Specific_LowLD	73	548	0.133211678832117
+Whole_Blood	Overlap (all)	918	1841	0.498642042368278
+Whole_Blood	Specific_HighLD	638	1841	0.346550787615426
+Whole_Blood	Specific_LowLD	285	1841	0.154807170016296
